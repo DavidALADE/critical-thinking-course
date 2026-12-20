@@ -191,3 +191,34 @@ export function talkItThroughPrompt(drill, chosenText, reason) {
     "Ask me up to three questions, one at a time, that help me test my own reasoning.",
   ].filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n");
 }
+
+// ---------- starting and final checks ----------
+// Two matched forms. Which one a learner takes first is random, so a harder form can't
+// masquerade as learning (or hide it). The other form is the final check.
+export function checkForms(state, random = Math.random) {
+  if (!state.checks) state.checks = {};
+  if (!state.checks.first) state.checks.first = random() < 0.5 ? "A" : "B";
+  return { start: state.checks.first, end: state.checks.first === "A" ? "B" : "A" };
+}
+
+export function recordCheck(state, kind, form, answers, now = Date.now()) {
+  checkForms(state);
+  state.checks[kind] = { form, answers, at: now };
+}
+
+export function checkScore(answers, items) {
+  const byMove = {};
+  let right = 0;
+  for (const item of items) {
+    const a = answers.find((x) => x.id === item.id);
+    const ok = !!(a && a.correct);
+    byMove[item.move] = byMove[item.move] || { right: 0, of: 0 };
+    byMove[item.move].of++;
+    if (ok) { byMove[item.move].right++; right++; }
+  }
+  return { right, of: items.length, byMove };
+}
+
+export function launchMovesDone(state, moveIds) {
+  return moveIds.length > 0 && moveIds.every((id) => state.moves[id] && state.moves[id].completedAt);
+}

@@ -84,9 +84,28 @@ try {
     await page.getByText(`Move ${move.number} · Done`).waitFor();
   }
 
+  async function takeCheck(hash, heading) {
+    await page.goto(`http://localhost:${PORT}/#${hash}`);
+    for (let i = 0; i < 12; i++) {
+      await page.locator(".option").first().click();
+      await page.getByRole("button", { name: "Unsure" }).click();
+      await page.getByRole("button", { name: i < 11 ? "Next" : "Finish" }).click();
+    }
+    await page.getByRole("heading", { name: heading }).waitFor();
+    await page.getByText(/You got \d+ of 12/).waitFor();
+  }
+
   const index = await (await fetch(`http://localhost:${PORT}/content/index.json`)).json();
   const results = [];
+  await page.goto(`http://localhost:${PORT}/`);
+  await page.getByText("Before you start: a quick check").waitFor();
+  await takeCheck("check-start", "Your starting point");
   for (const move of index.moves.filter((m) => m.available)) await walk(move);
+  await page.goto(`http://localhost:${PORT}/`);
+  await page.getByRole("link", { name: "Take the final check" }).waitFor();
+  await takeCheck("check-end", "What changed");
+  assert.equal(await page.locator("th", { hasText: "End" }).count(), 1);
+  await page.screenshot({ path: "/tmp/ctc-checks.png", fullPage: true });
 
   // Progress page shows calibration and survives a reload.
   await page.goto(`http://localhost:${PORT}/#progress`);

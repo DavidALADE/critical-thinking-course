@@ -102,6 +102,34 @@ for (const entry of index.moves.filter((m) => m.available)) {
   console.log(`${w}: ${move.drills.length} drills, ${Math.round(sound * 100)}% sound, levels ${levels.join("/")}, answer positions ${[0,1,2,3,4].map((p) => pos.filter((x) => x === p).length).join("/")}`);
 }
 
+// Starting and final checks: two matched forms, pair by pair.
+const checks = JSON.parse(readFileSync(join(root, "content/checks.json"), "utf8"));
+const { A, B } = checks.forms;
+if (A.length !== B.length) err("checks", `forms differ in length (${A.length} and ${B.length})`);
+const moveIds = new Set(index.moves.filter((m) => m.available).map((m) => m.id));
+for (const [form, items] of Object.entries(checks.forms)) {
+  for (const d of items) {
+    const where = `check ${form} ${d.id}`;
+    if (allIds.has(d.id)) err(where, "duplicate id");
+    allIds.add(d.id);
+    if (d.type !== "choice") err(where, "check items must be multiple choice");
+    if (!moveIds.has(d.move)) err(where, `unknown or unavailable move ${d.move}`);
+    checkDrill(d, where);
+  }
+  for (const m of moveIds) if (!items.some((d) => d.move === m)) err(`check ${form}`, `no items for ${m}`);
+}
+for (const a of A) {
+  const b = B.find((x) => x.id === a.pair);
+  if (!b || b.pair !== a.id) { err(`check ${a.id}`, "has no matching item in form B"); continue; }
+  if (a.move !== b.move || a.sub !== b.sub) err(`check ${a.id}`, `pair ${b.id} tests a different move or sub-skill`);
+}
+for (const [form, items] of Object.entries(checks.forms)) {
+  const pos = items.map((d) => d.options.findIndex((o) => o.correct));
+  const top = Math.max(...[0, 1, 2, 3].map((p) => pos.filter((x) => x === p).length));
+  if (top / pos.length > 0.5) err(`check ${form}`, "more than half of the right answers sit in one position");
+}
+console.log(`checks: ${A.length} matched pairs`);
+
 if (errors.length) {
   console.error(`\n${errors.length} problem(s):\n- ` + errors.join("\n- "));
   process.exit(1);

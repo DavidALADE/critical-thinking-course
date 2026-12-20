@@ -3,6 +3,7 @@ import * as E from "./engine.js";
 const STORE_KEY = "ctc.v1";
 const app = document.getElementById("app");
 let index = null;
+let checks = null;
 const moves = {};
 
 // ---------- small DOM helper: text is always set as text, never as HTML ----------
@@ -47,6 +48,7 @@ async function loadContent() {
   for (const m of index.moves.filter((m) => m.available)) {
     moves[m.id] = await (await fetch(`content/${m.file}`)).json();
   }
+  checks = await (await fetch("content/checks.json")).json();
 }
 
 function findDrill(drillId) {
@@ -221,6 +223,7 @@ function home() {
     el("h1", { text: "Think clearly about what you read, hear and ask AI." }),
     el("p", { class: "muted", text: "Each move is one question worth asking. You learn it by trying real cases, seeing why each answer is right or wrong, and practising until you get four of your last five right. About 15 minutes a day." }),
     days ? el("p", { class: "small", text: `You've practised ${days} day${days === 1 ? "" : "s"} in a row.` }) : null,
+    checkCard(),
     due ? el("div", { class: "card" }, el("p", { text: `${due} review case${due === 1 ? " is" : "s are"} due.` }), el("a", { class: "btn", href: "#review", text: "Do your review" })) : null,
     el("h2", { text: "The moves" }),
     index.moves.map((m) => {
@@ -232,6 +235,110 @@ function home() {
         el("p", { class: "muted", text: m.question }));
     }),
   );
+}
+
+// ---------- starting and final checks ----------
+function launchIds() { return index.moves.filter((m) => m.available).map((m) => m.id); }
+function moveName(id) { const m = index.moves.find((x) => x.id === id); return m ? `Move ${m.number}: ${m.title}` : id; }
+
+function checkCard() {
+  const c = state.checks || {};
+  if (!c.start && !c.skipped) {
+    const skip = el("button", { class: "btn secondary", type: "button", text: "Skip for now" });
+    skip.addEventListener("click", () => { E.checkForms(state); state.checks.skipped = true; save(); home(); });
+    return el("div", { class: "card" },
+      el("p", { class: "prompt", text: "Before you start: a quick check" }),
+      el("p", { class: "muted", text: "12 questions, about 8 minutes. It isn't marked as you go. It shows where you're starting from, so you can see what changed at the end." }),
+      el("div", { class: "actions" }, el("a", { class: "btn", href: "#check-start", text: "Take the starting check" }), skip));
+  }
+  if (!c.end && E.launchMovesDone(state, launchIds())) {
+    return el("div", { class: "card" },
+      el("p", { class: "prompt", text: "You've learned every move so far" }),
+      el("p", { class: "muted", text: "Take the final check: 12 new questions, matched to the starting check, to see what changed." }),
+      el("a", { class: "btn", href: "#check-end", text: "Take the final check" }));
+  }
+  return null;
+}
+
+function runCheck(kind) {
+  const forms = E.checkForms(state); save();
+  const form = forms[kind];
+  const items = checks.forms[form];
+  const answers = [];
+  const title = kind === "start" ? "Starting check" : "Final check";
+
+  const step = (i) => {
+    if (i >= items.length) {
+      E.recordCheck(state, kind, form, answers); save();
+      return checkResult(kind);
+    }
+    const item = items[i];
+    let chosen = null;
+    let confidence = null;
+    const next = el("button", { class: "btn", type: "button", disabled: true, text: i + 1 < items.length ? "Next" : "Finish" });
+    const ready = () => { next.disabled = !(chosen && confidence !== null); };
+    const opts = item.options.map((o) => {
+      const b = el("button", { class: "option", type: "button", "aria-pressed": "false", "data-id": o.id }, el("span", { class: "key", text: o.id }), el("span", { text: o.text }));
+      b.addEventListener("click", () => { chosen = o; opts.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); ready(); });
+      return b;
+    });
+    const chips = E.CONFIDENCE_LEVELS.map((c) => {
+      const b = el("button", { class: "chip", type: "button", "aria-pressed": "false", text: c.label });
+      b.addEventListener("click", () => { confidence = c.value; chips.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); ready(); });
+      return b;
+    });
+    next.addEventListener("click", () => {
+      answers.push({ id: item.id, chosen: chosen.id, correct: chosen.correct === true, confidence });
+      step(i + 1);
+    });
+    show(el("p", { class: "stage", text: `${title} · ${i + 1} of ${items.length}` }),
+      el("section", { class: "drill" },
+        el("p", { class: "stem", text: item.stem }),
+        el("p", { class: "prompt", text: item.prompt }),
+        el("div", { class: "options", role: "group", "aria-label": "Answer options" }, opts),
+        el("div", { class: "confidence", role: "group", "aria-labelledby": "conf-label" }, el("span", { id: "conf-label", class: "prompt", text: "How sure are you?" }), el("div", { class: "row" }, chips)),
+        el("div", { class: "actions" }, next)));
+  };
+  step(0);
+}
+
+function scoreTable(kinds) {
+  const ids = launchIds();
+  const scores = kinds.map((k) => E.checkScore(state.checks[k].answers, checks.forms[state.checks[k].form]));
+  return el("table", {},
+    el("thead", {}, el("tr", {}, el("th", { text: "Move" }), kinds.map((k) => el("th", { text: k === "start" ? "Start" : "End" })))),
+    el("tbody", {},
+      ids.map((id) => el("tr", {}, el("td", { text: moveName(id) }), scores.map((sc) => el("td", { class: "num", text: sc.byMove[id] ? `${sc.byMove[id].right} of ${sc.byMove[id].of}` : "–" })))),
+      el("tr", {}, el("td", { text: "Total" }), scores.map((sc) => el("td", { class: "num", text: `${sc.right} of ${sc.of}` })))));
+}
+
+function checkAnswers(kind) {
+  const c = state.checks[kind];
+  return el("details", {}, el("summary", { text: "See the answers" }),
+    checks.forms[c.form].map((item) => {
+      const a = c.answers.find((x) => x.id === item.id);
+      const right = item.options.find((o) => o.correct);
+      const mine = a ? item.options.find((o) => o.id === a.chosen) : null;
+      return el("div", { class: "card" },
+        el("p", { class: "stem", text: item.stem }),
+        el("p", { class: "small", text: `${a && a.correct ? "You got this right" : "Not quite"}. Best answer: ${right.text}` }),
+        mine && !a.correct ? el("p", { class: "small muted", text: `You chose: ${mine.text} ${mine.feedback}` }) : null,
+        el("p", { class: "small", text: right.feedback }));
+    }));
+}
+
+function checkResult(kind) {
+  const both = state.checks.start && state.checks.end;
+  const sc = E.checkScore(state.checks[kind].answers, checks.forms[state.checks[kind].form]);
+  show(el("h1", { text: kind === "start" ? "Your starting point" : "What changed" }),
+    el("p", { text: `You got ${sc.right} of ${sc.of}.` }),
+    kind === "start"
+      ? el("p", { class: "muted", text: "This is only a starting point, so don't worry about the score. When you've learned the moves, you'll take a matched check with new questions and see what changed." })
+      : null,
+    scoreTable(both ? ["start", "end"] : [kind]),
+    both ? el("p", { class: "muted small", text: "The two checks use different questions, written in matched pairs, so a change reflects what you learned rather than remembered answers. With three questions per move, treat each row as a rough guide; the total says more." }) : null,
+    checkAnswers(kind),
+    el("div", { class: "actions" }, el("a", { class: "btn", href: kind === "start" ? `#move-${launchIds()[0]}` : "#home", text: kind === "start" ? "Start move 1" : "Back to the moves" })));
 }
 
 function lesson(moveId) {
@@ -356,6 +463,7 @@ function progress() {
       el("thead", {}, el("tr", {}, el("th", { text: "When you said" }), el("th", { text: "Cases" }), el("th", { text: "You were right" }))),
       el("tbody", {}, cal.map((c) => el("tr", {}, el("td", { text: `${c.label} (${pct(c.value)})` }), el("td", { text: String(c.count) }), el("td", { text: pct(c.accuracy) }))))),
     gap === null ? el("p", { class: "muted", text: `After ${E.MIN_FOR_GAP} answers you'll see whether you tend to be over- or under-confident.` }) : el("p", { text: gap > 0.05 ? `Overall you were ${pct(gap)} more confident than accurate.` : gap < -0.05 ? `Overall you were ${pct(-gap)} less confident than your accuracy deserves.` : "Overall your confidence matches your accuracy well." }),
+    state.checks && state.checks.start ? [el("h2", { text: "Starting and final checks" }), scoreTable(state.checks.end ? ["start", "end"] : ["start"])] : null,
     el("h2", { text: "Move to another device" }),
     el("p", { class: "muted small", text: "Your progress is stored only on this device. Copy this code and paste it on another device to carry it over." }),
     code,
@@ -374,6 +482,8 @@ function route() {
   const hash = location.hash.replace(/^#/, "");
   if (hash.startsWith("move-")) return lesson(hash.slice(5));
   const page = hash;
+  if (page === "check-start") return state.checks && state.checks.start ? checkResult("start") : runCheck("start");
+  if (page === "check-end") return state.checks && state.checks.end ? checkResult("end") : runCheck("end");
   if (page === "review") return review();
   if (page === "progress") return progress();
   if (page === "about") return about();

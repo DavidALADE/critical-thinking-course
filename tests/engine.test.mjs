@@ -140,3 +140,28 @@ test("talk-it-through prompt never asks the AI for the answer", () => {
   assert.ok(p.includes(d.stem));
   assert.ok(!/correct answer is/i.test(p));
 });
+
+test("check forms: first is random, the final check is the other form, and the choice sticks", () => {
+  const s = E.emptyState();
+  assert.deepEqual(E.checkForms(s, () => 0.9), { start: "B", end: "A" });
+  assert.deepEqual(E.checkForms(s, () => 0.1), { start: "B", end: "A" });
+  const t = E.emptyState();
+  assert.deepEqual(E.checkForms(t, () => 0.1), { start: "A", end: "B" });
+});
+
+test("check score counts right answers per move, treating unanswered as wrong", () => {
+  const items = [{ id: "a", move: "m1" }, { id: "b", move: "m1" }, { id: "c", move: "m2" }];
+  const sc = E.checkScore([{ id: "a", correct: true }, { id: "c", correct: false }], items);
+  assert.equal(sc.right, 1);
+  assert.equal(sc.of, 3);
+  assert.deepEqual(sc.byMove, { m1: { right: 1, of: 2 }, m2: { right: 0, of: 1 } });
+});
+
+test("launch moves are done only when every one is completed", () => {
+  const s = E.emptyState();
+  assert.equal(E.launchMovesDone(s, ["m1", "m2"]), false);
+  E.moveState(s, "m1").completedAt = 1;
+  assert.equal(E.launchMovesDone(s, ["m1", "m2"]), false);
+  E.moveState(s, "m2").completedAt = 2;
+  assert.equal(E.launchMovesDone(s, ["m1", "m2"]), true);
+});

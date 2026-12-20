@@ -1,0 +1,921 @@
+{
+  "note": "Two matched forms. Each learner takes one before starting and the other after finishing the launch moves; which comes first is random.",
+  "forms": {
+    "A": [
+      {
+        "id": "chk-a01",
+        "type": "choice",
+        "sub": "conclusion",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "\"We should leave earlier on Saturday. The motorway gets busy after 9am, and the match starts at noon.\"",
+        "prompt": "What is the main claim?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The motorway gets busy after 9am.",
+            "correct": false,
+            "feedback": "This is a reason offered for leaving earlier, not the point being argued."
+          },
+          {
+            "id": "B",
+            "text": "The match starts at noon.",
+            "correct": false,
+            "feedback": "This is a reason too. The speaker is persuading you to leave earlier."
+          },
+          {
+            "id": "C",
+            "text": "We should leave earlier on Saturday.",
+            "correct": true,
+            "feedback": "Right. The other two statements are reasons for it."
+          },
+          {
+            "id": "D",
+            "text": "Busy motorways make journeys slower and more stressful.",
+            "correct": false,
+            "feedback": "The speaker may believe this, but never says it. It's an unstated assumption."
+          }
+        ],
+        "move": "m1",
+        "pair": "chk-b01"
+      },
+      {
+        "id": "chk-a02",
+        "type": "choice",
+        "sub": "vague",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "A shampoo bottle says: \"Clinically proven to reduce frizz.\"",
+        "prompt": "Which question would best pin down the claim?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Is the bottle made from recycled plastic?",
+            "correct": false,
+            "feedback": "That's about the packaging, not the claim."
+          },
+          {
+            "id": "B",
+            "text": "Reduce frizz by how much, compared with what, in what test?",
+            "correct": true,
+            "feedback": "Right. \"Clinically proven\" and \"reduce\" mean little until you know the size of the effect, the comparison and the test."
+          },
+          {
+            "id": "C",
+            "text": "Do my friends like the smell of this particular shampoo?",
+            "correct": false,
+            "feedback": "Liking the smell doesn't tell you what the frizz claim means."
+          },
+          {
+            "id": "D",
+            "text": "Is it sold in most of the big supermarkets?",
+            "correct": false,
+            "feedback": "Where it's sold doesn't pin down what is being claimed."
+          }
+        ],
+        "move": "m1",
+        "pair": "chk-b02"
+      },
+      {
+        "id": "chk-a03",
+        "type": "choice",
+        "sub": "scope",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "A headline says: \"Study: teenagers who use social media more are less happy, on average.\"",
+        "prompt": "Which statement goes further than the headline?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Using social media makes teenagers less happy.",
+            "correct": true,
+            "feedback": "Right. The headline reports a link on average. Saying social media causes unhappiness claims more than that."
+          },
+          {
+            "id": "B",
+            "text": "The study found a link between social media use and happiness.",
+            "correct": false,
+            "feedback": "The headline does say this, so it doesn't go further."
+          },
+          {
+            "id": "C",
+            "text": "Heavier users were, on average, less happy than lighter users.",
+            "correct": false,
+            "feedback": "This is what the headline says, in other words."
+          },
+          {
+            "id": "D",
+            "text": "The study looked at teenagers rather than adults.",
+            "correct": false,
+            "feedback": "The headline says this too, so it stays within it."
+          }
+        ],
+        "move": "m1",
+        "pair": "chk-b03"
+      },
+      {
+        "id": "chk-a04",
+        "type": "choice",
+        "sub": "gap",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "Priya says: \"This hotel is right by the beach, so it's perfect for our family holiday.\"",
+        "prompt": "What is Priya taking for granted?",
+        "options": [
+          {
+            "id": "A",
+            "text": "That the hotel is the most expensive one in the town.",
+            "correct": false,
+            "feedback": "Price isn't part of her argument."
+          },
+          {
+            "id": "B",
+            "text": "That every beach in the area is clean and safe for children to swim at.",
+            "correct": false,
+            "feedback": "Too strong. She doesn't need every beach to be anything."
+          },
+          {
+            "id": "C",
+            "text": "That she has stayed at this hotel before.",
+            "correct": false,
+            "feedback": "Her argument works the same whether or not she has."
+          },
+          {
+            "id": "D",
+            "text": "That being by the beach is what matters most to her family.",
+            "correct": true,
+            "feedback": "Right. The reason is about location; the conclusion is about the whole holiday. If her family cares more about price or a pool, it doesn't follow."
+          }
+        ],
+        "move": "m2",
+        "pair": "chk-b04"
+      },
+      {
+        "id": "chk-a05",
+        "type": "choice",
+        "sub": "negation",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "\"The bakery will sell more bread if it opens at 7am instead of 8am, because lots of commuters walk past between 7 and 8.\"",
+        "prompt": "Which of these must be true for the argument to work?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Some of those commuters would stop to buy bread.",
+            "correct": true,
+            "feedback": "Right. Turn it round: \"None of them would buy bread.\" Then opening early sells nothing extra."
+          },
+          {
+            "id": "B",
+            "text": "Every commuter who walks past will buy something from the bakery.",
+            "correct": false,
+            "feedback": "Too strong. Some buying is enough for the argument."
+          },
+          {
+            "id": "C",
+            "text": "The bakery's bread is cheaper than the supermarket's.",
+            "correct": false,
+            "feedback": "Not needed. Commuters might buy for convenience."
+          },
+          {
+            "id": "D",
+            "text": "The bakery's staff are happy to start an hour earlier.",
+            "correct": false,
+            "feedback": "Useful, but the argument is about whether sales rise, not staffing."
+          }
+        ],
+        "move": "m2",
+        "pair": "chk-b05"
+      },
+      {
+        "id": "chk-a06",
+        "type": "choice",
+        "sub": "follows",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "\"Everyone who won the award had worked here for over five years. Sam has worked here for seven years. So Sam will win the award.\"",
+        "prompt": "Does the conclusion follow?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Yes. Sam has worked here longer than the five years every winner had.",
+            "correct": false,
+            "feedback": "This is the trap: treating something needed as if it were enough."
+          },
+          {
+            "id": "B",
+            "text": "No. Five years seems to be needed, but that doesn't make it enough.",
+            "correct": true,
+            "feedback": "Right. Every winner had five years; that doesn't mean everyone with five years wins."
+          },
+          {
+            "id": "C",
+            "text": "Yes, as long as Sam's work has been good.",
+            "correct": false,
+            "feedback": "Good work might help, but the argument as given still mixes up needed and enough."
+          },
+          {
+            "id": "D",
+            "text": "No, because Sam may not want the award.",
+            "correct": false,
+            "feedback": "Not the real problem. Even if Sam wants it, the logic has a hole."
+          }
+        ],
+        "move": "m2",
+        "pair": "chk-b06"
+      },
+      {
+        "id": "chk-a07",
+        "type": "choice",
+        "sub": "rivals",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "\"Since the café added free wifi, it's had more customers. So the wifi brought them in.\"",
+        "prompt": "What is the most useful question to ask?",
+        "options": [
+          {
+            "id": "A",
+            "text": "What else changed at the same time?",
+            "correct": true,
+            "feedback": "Right. A new menu, the season, a rival closing or roadworks ending could explain it."
+          },
+          {
+            "id": "B",
+            "text": "How fast is the wifi in the café?",
+            "correct": false,
+            "feedback": "Speed doesn't test whether the wifi caused the rise."
+          },
+          {
+            "id": "C",
+            "text": "Do customers say they enjoy using free wifi when they're out?",
+            "correct": false,
+            "feedback": "Enjoying wifi doesn't show it's why more people came."
+          },
+          {
+            "id": "D",
+            "text": "How much does free wifi cost the café each month?",
+            "correct": false,
+            "feedback": "Cost matters for whether it's worth it, not whether it caused the rise."
+          }
+        ],
+        "move": "m3",
+        "pair": "chk-b07"
+      },
+      {
+        "id": "chk-a08",
+        "type": "choice",
+        "sub": "reverse",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "\"People who own dogs are more active. So owning a dog makes you more active.\"",
+        "prompt": "Which explanation turns cause and effect around?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Some dog owners rarely take their dogs for walks.",
+            "correct": false,
+            "feedback": "That's an exception, not an explanation of the pattern."
+          },
+          {
+            "id": "B",
+            "text": "Dogs need feeding, grooming and visits to the vet.",
+            "correct": false,
+            "feedback": "True, but it doesn't turn the cause around."
+          },
+          {
+            "id": "C",
+            "text": "Walking a dog is a form of exercise for the owner.",
+            "correct": false,
+            "feedback": "This supports the claim rather than reversing it."
+          },
+          {
+            "id": "D",
+            "text": "Active people are more likely to choose to get a dog.",
+            "correct": true,
+            "feedback": "Right. Being active could lead to owning a dog, rather than the other way round. Both may be partly true."
+          }
+        ],
+        "move": "m3",
+        "pair": "chk-b08"
+      },
+      {
+        "id": "chk-a09",
+        "type": "choice",
+        "sub": "chance",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "A primary school with 15 pupils in its top year had the best test results in the county this year.",
+        "prompt": "What should you rule out before praising the school's teaching?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The tests may have been easier this year for every school.",
+            "correct": false,
+            "feedback": "That would lift every school, so it can't explain why this one came top."
+          },
+          {
+            "id": "B",
+            "text": "The school's head teacher may be popular with parents.",
+            "correct": false,
+            "feedback": "A popular head teacher doesn't explain the results."
+          },
+          {
+            "id": "C",
+            "text": "With only 15 pupils, a few strong ones could explain it.",
+            "correct": true,
+            "feedback": "Right. Small groups swing a lot from year to year. Several years of results would tell you more."
+          },
+          {
+            "id": "D",
+            "text": "The school may have a new building.",
+            "correct": false,
+            "feedback": "A building doesn't explain top results on its own."
+          }
+        ],
+        "move": "m3",
+        "pair": "chk-b09"
+      },
+      {
+        "id": "chk-a10",
+        "type": "choice",
+        "sub": "access",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "On a sports podcast, a former footballer says interest rates will definitely fall next month.",
+        "prompt": "What's the main reason to be cautious?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The podcast is very popular.",
+            "correct": false,
+            "feedback": "Popularity doesn't tell you whether the claim is right."
+          },
+          {
+            "id": "B",
+            "text": "Football gives them no special way to know about interest rates.",
+            "correct": true,
+            "feedback": "Right. Fame in one field isn't knowledge in another. And nobody can know \"definitely\"."
+          },
+          {
+            "id": "C",
+            "text": "They sounded relaxed and spoke quite slowly.",
+            "correct": false,
+            "feedback": "How someone sounds isn't evidence either way."
+          },
+          {
+            "id": "D",
+            "text": "Interest rates affect mortgages and savings.",
+            "correct": false,
+            "feedback": "True, but that doesn't tell you whether this source would know."
+          }
+        ],
+        "move": "m5",
+        "pair": "chk-b10"
+      },
+      {
+        "id": "chk-a11",
+        "type": "choice",
+        "sub": "interest",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "A company that sells water filters says tap water in your town is unsafe to drink.",
+        "prompt": "What's the most sensible response?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Check independent test results: they gain if you're worried.",
+            "correct": true,
+            "feedback": "Right. The company gains from the claim, so you look for someone without that stake, such as the water supplier's published tests or the regulator."
+          },
+          {
+            "id": "B",
+            "text": "Dismiss it completely, since companies always exaggerate.",
+            "correct": false,
+            "feedback": "Too far. A stake is a reason to check, not proof of a lie."
+          },
+          {
+            "id": "C",
+            "text": "Buy a filter straight away to be on the safe side.",
+            "correct": false,
+            "feedback": "That acts on the claim before checking it, which is what the company hopes for."
+          },
+          {
+            "id": "D",
+            "text": "Read the reviews on the company's own website.",
+            "correct": false,
+            "feedback": "The company chooses what appears there, so those reviews share its stake."
+          }
+        ],
+        "move": "m5",
+        "pair": "chk-b11"
+      },
+      {
+        "id": "chk-a12",
+        "type": "choice",
+        "sub": "ai",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "You ask an AI for a quote to use in a speech. It gives you one and says a famous scientist said it.",
+        "prompt": "What should you do before using it?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Use it: the AI named who said it.",
+            "correct": false,
+            "feedback": "Naming someone isn't evidence they said it."
+          },
+          {
+            "id": "B",
+            "text": "Ask the AI whether it's sure the scientist said it.",
+            "correct": false,
+            "feedback": "It may simply confirm its own mistake. Check outside the AI."
+          },
+          {
+            "id": "C",
+            "text": "Change a few words so it's not an exact quote.",
+            "correct": false,
+            "feedback": "That still credits the scientist with something they may never have said."
+          },
+          {
+            "id": "D",
+            "text": "Find the quote in a reliable source yourself.",
+            "correct": true,
+            "feedback": "Right. AI tools sometimes misattribute quotes or invent them. If you can't find it, don't use it."
+          }
+        ],
+        "move": "m5",
+        "pair": "chk-b12"
+      }
+    ],
+    "B": [
+      {
+        "id": "chk-b01",
+        "type": "choice",
+        "sub": "conclusion",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "\"The council should fix the streetlight on Elm Road. It's been out for a month, and two people have tripped there.\"",
+        "prompt": "What is the main claim?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The council should fix the streetlight on Elm Road.",
+            "correct": true,
+            "feedback": "Right. The other two statements are reasons for it."
+          },
+          {
+            "id": "B",
+            "text": "The streetlight has been out for a month.",
+            "correct": false,
+            "feedback": "This is a reason offered for fixing it, not the point being argued."
+          },
+          {
+            "id": "C",
+            "text": "Two people have tripped on Elm Road.",
+            "correct": false,
+            "feedback": "This is a reason too. The speaker is persuading the council to act."
+          },
+          {
+            "id": "D",
+            "text": "Dark streets are more dangerous for people walking at night.",
+            "correct": false,
+            "feedback": "The speaker may believe this, but never says it. It's an unstated assumption."
+          }
+        ],
+        "move": "m1",
+        "pair": "chk-a01"
+      },
+      {
+        "id": "chk-b02",
+        "type": "choice",
+        "sub": "vague",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "A phone advert says: \"Our battery lasts all day.\"",
+        "prompt": "Which question would best pin down the claim?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Is the phone available in more than one colour?",
+            "correct": false,
+            "feedback": "Colour has nothing to do with the battery claim."
+          },
+          {
+            "id": "B",
+            "text": "Do my friends think this brand makes good-looking phones?",
+            "correct": false,
+            "feedback": "Looks don't tell you what the battery claim means."
+          },
+          {
+            "id": "C",
+            "text": "Is it sold in most of the big phone shops?",
+            "correct": false,
+            "feedback": "Where it's sold doesn't pin down what is being claimed."
+          },
+          {
+            "id": "D",
+            "text": "All day doing what: how many hours, with what kind of use?",
+            "correct": true,
+            "feedback": "Right. \"All day\" could mean 8 hours of light use or 16 of heavy use. Until you know, there's nothing to check."
+          }
+        ],
+        "move": "m1",
+        "pair": "chk-a02"
+      },
+      {
+        "id": "chk-b03",
+        "type": "choice",
+        "sub": "scope",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "A report says: \"Workers who cycle to work take fewer sick days, on average.\"",
+        "prompt": "Which statement goes further than the report?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The report found a link between cycling to work and sick days.",
+            "correct": false,
+            "feedback": "The report does say this, so it doesn't go further."
+          },
+          {
+            "id": "B",
+            "text": "On average, cyclists took fewer sick days than other workers.",
+            "correct": false,
+            "feedback": "This is what the report says, in other words."
+          },
+          {
+            "id": "C",
+            "text": "Cycling to work will cut your sick days.",
+            "correct": true,
+            "feedback": "Right. The report describes a link on average. Saying cycling will cut your sick days claims cause, and for you personally."
+          },
+          {
+            "id": "D",
+            "text": "The report looked at people who work rather than students.",
+            "correct": false,
+            "feedback": "The report says this too, so it stays within it."
+          }
+        ],
+        "move": "m1",
+        "pair": "chk-a03"
+      },
+      {
+        "id": "chk-b04",
+        "type": "choice",
+        "sub": "gap",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "Tom says: \"This car does the most miles per gallon, so it's the right car for us.\"",
+        "prompt": "What is Tom taking for granted?",
+        "options": [
+          {
+            "id": "A",
+            "text": "That the car is the most expensive one in the showroom.",
+            "correct": false,
+            "feedback": "Price isn't part of his argument."
+          },
+          {
+            "id": "B",
+            "text": "That fuel economy matters most to them in a car.",
+            "correct": true,
+            "feedback": "Right. The reason is about fuel; the conclusion is about the whole car. If space or safety matter more, it doesn't follow."
+          },
+          {
+            "id": "C",
+            "text": "That every car with good fuel economy is also cheap to insure and repair.",
+            "correct": false,
+            "feedback": "Too strong. He doesn't need every economical car to be anything."
+          },
+          {
+            "id": "D",
+            "text": "That he has driven this car before.",
+            "correct": false,
+            "feedback": "His argument works the same whether or not he has."
+          }
+        ],
+        "move": "m2",
+        "pair": "chk-a04"
+      },
+      {
+        "id": "chk-b05",
+        "type": "choice",
+        "sub": "negation",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "\"The gym will get more members if it opens on Sundays, because lots of people nearby are free on Sundays.\"",
+        "prompt": "Which of these must be true for the argument to work?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Every person nearby who is free on Sundays will join the gym.",
+            "correct": false,
+            "feedback": "Too strong. Some joining is enough for the argument."
+          },
+          {
+            "id": "B",
+            "text": "The gym is cheaper than the leisure centre.",
+            "correct": false,
+            "feedback": "Not needed. People might join for convenience."
+          },
+          {
+            "id": "C",
+            "text": "Some of those people would want to use a gym on Sundays.",
+            "correct": true,
+            "feedback": "Right. Turn it round: \"None of them would want to.\" Then Sunday opening adds no members."
+          },
+          {
+            "id": "D",
+            "text": "The gym's staff are happy to work on Sundays.",
+            "correct": false,
+            "feedback": "Useful, but the argument is about members, not staffing."
+          }
+        ],
+        "move": "m2",
+        "pair": "chk-a05"
+      },
+      {
+        "id": "chk-b06",
+        "type": "choice",
+        "sub": "follows",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "\"All the finalists live in Leeds. Jo lives in Leeds. So Jo is a finalist.\"",
+        "prompt": "Does the conclusion follow?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Yes. Jo lives in the same city as every one of the finalists.",
+            "correct": false,
+            "feedback": "This is the trap: treating something true of all finalists as enough to be one."
+          },
+          {
+            "id": "B",
+            "text": "Yes, as long as Jo entered the competition.",
+            "correct": false,
+            "feedback": "Entering still wouldn't make Jo a finalist. The logic has a hole."
+          },
+          {
+            "id": "C",
+            "text": "No, because Jo may have moved away from Leeds.",
+            "correct": false,
+            "feedback": "Not the real problem. Even if Jo still lives there, the conclusion doesn't follow."
+          },
+          {
+            "id": "D",
+            "text": "No. Every finalist lives in Leeds, but not everyone in Leeds is a finalist.",
+            "correct": true,
+            "feedback": "Right. Living in Leeds is true of every finalist, but it doesn't make someone a finalist."
+          }
+        ],
+        "move": "m2",
+        "pair": "chk-a06"
+      },
+      {
+        "id": "chk-b07",
+        "type": "choice",
+        "sub": "rivals",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "\"Since the shop put up a new sign, sales have gone up. So the sign worked.\"",
+        "prompt": "What is the most useful question to ask?",
+        "options": [
+          {
+            "id": "A",
+            "text": "How big is the new sign?",
+            "correct": false,
+            "feedback": "Size doesn't test whether the sign caused the rise."
+          },
+          {
+            "id": "B",
+            "text": "Do customers say they like the look of the new sign?",
+            "correct": false,
+            "feedback": "Liking the sign doesn't show it's why sales rose."
+          },
+          {
+            "id": "C",
+            "text": "What else changed at the same time?",
+            "correct": true,
+            "feedback": "Right. The season, a sale, a rival closing or roadworks ending could explain it."
+          },
+          {
+            "id": "D",
+            "text": "How much did the new sign cost the shop to make?",
+            "correct": false,
+            "feedback": "Cost matters for whether it's worth it, not whether it caused the rise."
+          }
+        ],
+        "move": "m3",
+        "pair": "chk-a07"
+      },
+      {
+        "id": "chk-b08",
+        "type": "choice",
+        "sub": "reverse",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "\"Shops with more security guards have more shoplifting. So guards encourage shoplifting.\"",
+        "prompt": "Which explanation turns cause and effect around?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Some shops with guards have hardly any shoplifting.",
+            "correct": false,
+            "feedback": "That's an exception, not an explanation of the pattern."
+          },
+          {
+            "id": "B",
+            "text": "Shops with a lot of shoplifting hire more guards.",
+            "correct": true,
+            "feedback": "Right. Shoplifting leads to guards being hired, rather than guards causing shoplifting."
+          },
+          {
+            "id": "C",
+            "text": "Security guards need training and uniforms.",
+            "correct": false,
+            "feedback": "True, but it doesn't turn the cause around."
+          },
+          {
+            "id": "D",
+            "text": "Guards may catch more of the shoplifting that happens.",
+            "correct": false,
+            "feedback": "That's a different explanation, about what gets recorded. It doesn't reverse the cause."
+          }
+        ],
+        "move": "m3",
+        "pair": "chk-a08"
+      },
+      {
+        "id": "chk-b09",
+        "type": "choice",
+        "sub": "chance",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "A village of 300 people had the highest rate of lottery winners in the country last year.",
+        "prompt": "What is the most likely explanation?",
+        "options": [
+          {
+            "id": "A",
+            "text": "With so few people, one or two wins make the rate look huge.",
+            "correct": true,
+            "feedback": "Right. Tiny places produce extreme rates by chance. Next year it will probably look ordinary."
+          },
+          {
+            "id": "B",
+            "text": "The village shop sells luckier lottery tickets than other shops.",
+            "correct": false,
+            "feedback": "Tickets are drawn at random, so where they're sold can't make them luckier."
+          },
+          {
+            "id": "C",
+            "text": "People in the village buy many more tickets than people elsewhere.",
+            "correct": false,
+            "feedback": "Possible, but you'd need evidence. Small numbers explain it without any special cause."
+          },
+          {
+            "id": "D",
+            "text": "The village has a new post office.",
+            "correct": false,
+            "feedback": "A post office doesn't explain winning."
+          }
+        ],
+        "move": "m3",
+        "pair": "chk-a09"
+      },
+      {
+        "id": "chk-b10",
+        "type": "choice",
+        "sub": "access",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "On a chat show, a famous actor says a new law will ban wood-burning stoves next year.",
+        "prompt": "What's the main reason to be cautious?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The chat show is very popular.",
+            "correct": false,
+            "feedback": "Popularity doesn't tell you whether the claim is right."
+          },
+          {
+            "id": "B",
+            "text": "They sounded relaxed and spoke quite slowly.",
+            "correct": false,
+            "feedback": "How someone sounds isn't evidence either way."
+          },
+          {
+            "id": "C",
+            "text": "Wood-burning stoves can affect air quality.",
+            "correct": false,
+            "feedback": "True, but that doesn't tell you whether this source would know."
+          },
+          {
+            "id": "D",
+            "text": "Acting gives them no special way to know what the law will say.",
+            "correct": true,
+            "feedback": "Right. Fame in one field isn't knowledge in another. The law itself, or the government's announcement, is the source that knows."
+          }
+        ],
+        "move": "m5",
+        "pair": "chk-a10"
+      },
+      {
+        "id": "chk-b11",
+        "type": "choice",
+        "sub": "interest",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "A company that sells burglar alarms says burglaries in your area have doubled this year.",
+        "prompt": "What's the most sensible response?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Dismiss it completely, since companies always exaggerate.",
+            "correct": false,
+            "feedback": "Too far. A stake is a reason to check, not proof of a lie."
+          },
+          {
+            "id": "B",
+            "text": "Buy an alarm straight away to be on the safe side.",
+            "correct": false,
+            "feedback": "That acts on the claim before checking it, which is what the company hopes for."
+          },
+          {
+            "id": "C",
+            "text": "Check police figures: they gain if you're worried.",
+            "correct": true,
+            "feedback": "Right. The company gains from the claim, so you look for someone without that stake, such as published police crime figures."
+          },
+          {
+            "id": "D",
+            "text": "Read the reviews on the company's own website.",
+            "correct": false,
+            "feedback": "The company chooses what appears there, so those reviews share its stake."
+          }
+        ],
+        "move": "m5",
+        "pair": "chk-a11"
+      },
+      {
+        "id": "chk-b12",
+        "type": "choice",
+        "sub": "ai",
+        "difficulty": 2,
+        "sound": false,
+        "fictional": true,
+        "stem": "You ask an AI when your council tax payment is due this month. It says the 15th.",
+        "prompt": "What should you do if it matters?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Trust it: payment dates are simple facts.",
+            "correct": false,
+            "feedback": "Simple facts vary by person and change. This is exactly where AI answers can be wrong."
+          },
+          {
+            "id": "B",
+            "text": "Check your bill or the council's own website.",
+            "correct": true,
+            "feedback": "Right. The AI may be guessing or have someone else's dates. Your bill and the council are the sources that know."
+          },
+          {
+            "id": "C",
+            "text": "Ask the AI again to see if it says the same date.",
+            "correct": false,
+            "feedback": "A repeated answer can be repeated wrongly."
+          },
+          {
+            "id": "D",
+            "text": "Pay on the 14th, just in case.",
+            "correct": false,
+            "feedback": "If the date is earlier, that's still late. Check the real date."
+          }
+        ],
+        "move": "m5",
+        "pair": "chk-a12"
+      }
+    ]
+  }
+}
