@@ -662,7 +662,7 @@
       "options": [
         {
           "id": "A",
-          "text": "The first: the reviewer stayed there and heard it.",
+          "text": "The first: only that reviewer actually stayed there.",
           "correct": true,
           "feedback": "Right. First-hand experience beats second-hand. The first reviewer was in a position to know."
         },
@@ -866,7 +866,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Find the survey yourself before using the number.",
+          "text": "Don't use it at all until you've found the survey yourself.",
           "correct": true,
           "feedback": "Right. Without a source, the figure may be wrong, misremembered or made up. If you can't find the survey, don't use the number."
         },

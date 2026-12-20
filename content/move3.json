@@ -629,7 +629,7 @@
       "options": [
         {
           "id": "A",
-          "text": "One win is far too little to show the socks did anything.",
+          "text": "One win can never show, on its own, that the socks did anything.",
           "correct": true,
           "feedback": "Right. Teams win and lose for many reasons. One result can't tell the socks' effect apart from chance."
         },

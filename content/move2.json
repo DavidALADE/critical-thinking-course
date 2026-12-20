@@ -185,7 +185,7 @@
         },
         {
           "id": "B",
-          "text": "That an A needs hard study.",
+          "text": "That every A in maths comes from hard study.",
           "correct": true,
           "feedback": "Right. \"Must have\" only follows if there's no other route to an A, such as talent, an easy test or having learned it before."
         },
@@ -699,7 +699,7 @@
       "options": [
         {
           "id": "A",
-          "text": "No. A licence is needed, but it isn't enough to get the job.",
+          "text": "No. A licence is needed, but it never guarantees the job on its own.",
           "correct": true,
           "feedback": "Right. A licence gets Alex past one requirement. Other candidates may have licences too, and there will be other requirements."
         },
