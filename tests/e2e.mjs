@@ -1,4 +1,4 @@
-// Walks a learner through move 1 on a phone-sized screen and fails on any page error.
+// Walks a learner through every available move on a phone-sized screen and fails on any page error.
 // Run: node tests/e2e.mjs  (needs Playwright with Chromium available)
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
@@ -19,68 +19,74 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 
-  await page.goto(`http://localhost:${PORT}/`);
-  await page.getByRole("link", { name: /Pin down the claim/ }).click();
+  async function walk(move) {
+    await page.goto(`http://localhost:${PORT}/`);
+    await page.getByRole("link", { name: new RegExp(move.title) }).click();
 
-  // Cold case: unscored, no confidence asked.
-  await page.getByRole("heading", { name: "Try this first" }).waitFor();
-  assert.equal(await page.getByText("How sure are you?").count(), 0);
-  await page.locator(".option").first().click();
-  await page.getByRole("button", { name: "Check my answer" }).click();
-  await page.getByRole("button", { name: "Continue" }).click();
-
-  // Worked example, then half-worked.
-  await page.getByRole("heading", { name: /What exactly is being said/ }).waitFor();
-  await page.getByRole("button", { name: "Try one with me" }).click();
-  await page.getByRole("heading", { name: /Half done/ }).waitFor();
-  assert.ok(await page.locator(".steps li").count() >= 2);
-  await page.locator(".option").nth(2).click();
-  const check = page.getByRole("button", { name: "Check my answer" });
-  assert.equal(await check.isDisabled(), true, "needs a confidence rating first");
-  await page.getByRole("button", { name: "Fairly sure" }).click();
-  await check.click();
-  await page.locator(".feedback .verdict").waitFor();
-  await page.getByRole("button", { name: "Continue" }).click();
-
-  // Practice: answer correctly until mastered; handle reasons and text drills.
-  let practised = 0;
-  while (practised < 15) {
-    if (await page.getByRole("heading", { name: /Move learned|Come back tomorrow/ }).count()) break;
-    await page.locator(".drill").waitFor();
-    if (await page.locator("textarea#answer").count()) {
-      await page.fill("textarea#answer", "A specific number, when it was measured and by whom.");
-    } else {
-      // Pick the option the content marks correct.
-      const stem = await page.locator(".stem").innerText();
-      const correct = await page.evaluate(async (s) => {
-        const m = await (await fetch("content/move1.json")).json();
-        const d = m.drills.find((x) => x.stem === s);
-        return d.options.find((o) => o.correct).id;
-      }, stem);
-      await page.locator(`.option[data-id="${correct}"]`).click();
-    }
-    if (await page.locator("textarea#reason").count()) {
-      assert.equal(await page.getByRole("button", { name: "Check my answer" }).isDisabled(), true);
-      await page.fill("textarea#reason", "Because it is the only statement the others support.");
-    }
-    await page.getByRole("button", { name: "Certain" }).click();
+    // Cold case: unscored, no confidence asked.
+    await page.getByRole("heading", { name: "Try this first" }).waitFor();
+    assert.equal(await page.getByText("How sure are you?").count(), 0);
+    await page.locator(".option").first().click();
     await page.getByRole("button", { name: "Check my answer" }).click();
-    if (await page.getByRole("button", { name: "Mark my answer" }).count()) {
-      await page.locator(".checklist input").nth(0).check();
-      await page.locator(".checklist input").nth(1).check();
-      await page.getByRole("button", { name: "Mark my answer" }).click();
-    }
-    await page.locator(".feedback .verdict").waitFor();
-    assert.equal(await page.locator(".feedback .verdict").innerText(), "Right");
     await page.getByRole("button", { name: "Continue" }).click();
-    practised++;
+
+    // Worked example, then half-worked.
+    await page.getByRole("heading", { name: move.question }).waitFor();
+    await page.getByRole("button", { name: "Try one with me" }).click();
+    await page.getByRole("heading", { name: /Half done/ }).waitFor();
+    assert.ok(await page.locator(".steps li").count() >= 2);
+    await page.locator(".option").nth(2).click();
+    const check = page.getByRole("button", { name: "Check my answer" });
+    assert.equal(await check.isDisabled(), true, "needs a confidence rating first");
+    await page.getByRole("button", { name: "Fairly sure" }).click();
+    await check.click();
+    await page.locator(".feedback .verdict").waitFor();
+    await page.getByRole("button", { name: "Continue" }).click();
+
+    // Practice: answer correctly until mastered; handle reasons and text drills.
+    let practised = 0;
+    while (practised < 15) {
+      if (await page.getByRole("heading", { name: /Move learned|Come back tomorrow/ }).count()) break;
+      await page.locator(".drill").waitFor();
+      if (await page.locator("textarea#answer").count()) {
+        await page.fill("textarea#answer", "A specific number, when it was measured and by whom.");
+      } else {
+        // Pick the option the content marks correct.
+        const stem = await page.locator(".stem").innerText();
+        const correct = await page.evaluate(async ([s, f]) => {
+          const m = await (await fetch(f)).json();
+          const d = m.drills.find((x) => x.stem === s);
+          return d.options.find((o) => o.correct).id;
+        }, [stem, `content/${move.file}`]);
+        await page.locator(`.option[data-id="${correct}"]`).click();
+      }
+      if (await page.locator("textarea#reason").count()) {
+        assert.equal(await page.getByRole("button", { name: "Check my answer" }).isDisabled(), true);
+        await page.fill("textarea#reason", "Because it is the only statement the others support.");
+      }
+      await page.getByRole("button", { name: "Certain" }).click();
+      await page.getByRole("button", { name: "Check my answer" }).click();
+      if (await page.getByRole("button", { name: "Mark my answer" }).count()) {
+        await page.locator(".checklist input").nth(0).check();
+        await page.locator(".checklist input").nth(1).check();
+        await page.getByRole("button", { name: "Mark my answer" }).click();
+      }
+      await page.locator(".feedback .verdict").waitFor();
+      assert.equal(await page.locator(".feedback .verdict").innerText(), "Right");
+      await page.getByRole("button", { name: "Continue" }).click();
+      practised++;
+    }
+    await page.getByRole("heading", { name: "Move learned" }).waitFor();
+    assert.ok(practised >= 5 && practised <= 6, `${move.id} mastered after ${practised}`);
+    results.push(`${move.id}: ${practised}`);
+      await page.locator("#mission").check();
+    await page.getByRole("button", { name: "Save" }).click();
+    await page.getByText(`Move ${move.number} · Done`).waitFor();
   }
-  await page.getByRole("heading", { name: "Move learned" }).waitFor();
-  assert.ok(practised >= 5 && practised <= 6, `mastered after ${practised}`);
-  await page.screenshot({ path: "/tmp/ctc-mission.png" });
-  await page.locator("#mission").check();
-  await page.getByRole("button", { name: "Save" }).click();
-  await page.getByText("Move 1 · Done").waitFor();
+
+  const index = await (await fetch(`http://localhost:${PORT}/content/index.json`)).json();
+  const results = [];
+  for (const move of index.moves.filter((m) => m.available)) await walk(move);
 
   // Progress page shows calibration and survives a reload.
   await page.goto(`http://localhost:${PORT}/#progress`);
@@ -90,7 +96,7 @@ try {
   await page.screenshot({ path: "/tmp/ctc-progress.png" });
 
   assert.deepEqual(errors, []);
-  console.log(`E2E passed: mastered move 1 after ${practised} practice drills.`);
+  console.log(`E2E passed. Practice drills to mastery: ${results.join(", ")}.`);
 } finally {
   await browser.close();
   server.kill();
