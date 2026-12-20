@@ -31,13 +31,13 @@
           "id": "C",
           "text": "The question assumed it's the best, so the answer was built on that.",
           "correct": true,
-          "feedback": "Right. A loaded question gets a loaded answer: AI tools tend to go along with what the question takes for granted. Ask how it compares instead."
+          "feedback": "Right. A loaded question gets a loaded answer: AI tools tend to go along with what the question takes for granted. Ask how it compares with other ways of losing weight instead."
         },
         {
           "id": "D",
           "text": "Intermittent fasting doesn't work for anyone.",
           "correct": false,
-          "feedback": "That's a claim you'd need evidence for too. The problem here is how the question was asked."
+          "feedback": "That's not true either: it helps some people lose weight, about as well as other ways of eating less. The problem here is how the question was asked."
         }
       ],
       "takeaway": "Questions that assume an answer get answers that agree. Ask neutral questions."
@@ -49,14 +49,14 @@
       "difficulty": 2,
       "sound": false,
       "fictional": true,
-      "stem": "You want an honest picture of whether a cheaper electric car is a good choice for you.",
+      "stem": "You're considering a cheaper electric car and want an honest picture of whether it suits you.",
       "prompt": "Which question to an AI is most likely to get a balanced answer?",
       "options": [
         {
           "id": "A",
           "text": "What are the main pros and cons of this car for someone who drives 30 miles a day?",
           "correct": true,
-          "feedback": "Right. It asks for both sides and gives your situation, without hinting at the answer you want."
+          "feedback": "Right. It asks for both sides and gives your situation, without hinting at the answer you want. That's what makes it better than a short, vague question."
         },
         {
           "id": "B",
@@ -97,9 +97,9 @@
         },
         {
           "id": "B",
-          "text": "Its answer changed under pressure, so neither answer is evidence.",
+          "text": "It changed its answer under pressure, so rely on neither: check the leaflet or ask a pharmacist.",
           "correct": true,
-          "feedback": "Right. AI tools often switch answers when users push back, whether or not they were right. Check the leaflet or ask a pharmacist."
+          "feedback": "Right. AI tools often switch answers when users push back, whether or not they were right. For a medicine, go to the leaflet or a pharmacist."
         },
         {
           "id": "C",
@@ -140,15 +140,15 @@
         },
         {
           "id": "C",
-          "text": "Ask a second AI to rewrite it, then send whichever is better.",
+          "text": "Check the facts are right, but don't worry about the tone.",
           "correct": false,
-          "feedback": "That's more effort but no more checking. You're the one who knows what's true."
+          "feedback": "Tone matters in an email to a landlord, and it goes out in your name. Read for both."
         },
         {
           "id": "D",
-          "text": "Read it through: are the facts yours and the tone right?",
+          "text": "Read it through: no added facts or promises, and the right tone?",
           "correct": true,
-          "feedback": "Right. You know the facts and the tone you want, so reading it carefully is the check. Nothing here needs outside sources."
+          "feedback": "Right. You know the facts, so careful reading is the check. Watch for anything the AI added that you didn't tell it, such as dates, rights or threats."
         }
       ],
       "takeaway": "Match checking to the task. When you know the facts, careful reading is the check."
@@ -197,20 +197,20 @@
       "difficulty": 2,
       "sound": false,
       "fictional": true,
-      "stem": "You describe a bad headache and a stiff neck to an AI. It says this is probably tension and suggests rest and water.",
+      "stem": "You tell an AI you have a bad headache and a stiff neck. It says this is probably tension and suggests rest and water.",
       "prompt": "What's the best response?",
       "options": [
         {
           "id": "A",
-          "text": "Rest and drink water, since the AI's advice is sensible and low-risk.",
+          "text": "Rest and drink water, since the advice sounds sensible and low-risk.",
           "correct": false,
-          "feedback": "It may well be tension, but the AI can't rule out something serious. A headache with a stiff neck is worth asking a professional about."
+          "feedback": "It may well be tension, but this combination of symptoms needs ruling out by a professional. Sensible-sounding isn't the same as safe."
         },
         {
           "id": "B",
-          "text": "Treat it as background, and contact a doctor or NHS 111 if you're worried.",
+          "text": "Don't rely on it: get medical advice now, such as NHS 111.",
           "correct": true,
-          "feedback": "Right. The AI can't examine you, and some combinations of symptoms need urgent advice. For health, the stakes decide: when in doubt, ask someone who can."
+          "feedback": "Right. A bad headache with a stiff neck can be a sign of something serious, and the AI can't examine you. Call 999 if you also have a fever, a rash, sensitivity to light or confusion. For health, the stakes decide."
         },
         {
           "id": "C",
@@ -245,9 +245,9 @@
         },
         {
           "id": "B",
-          "text": "Completely, because maths explanations from AI are always correct.",
+          "text": "Fairly far, but only if it also gives you a source for the explanation.",
           "correct": false,
-          "feedback": "AI tools do make maths mistakes. Here you can rely on it because you checked the working."
+          "feedback": "A source isn't needed when you can check the sums yourself. Your own check is stronger."
         },
         {
           "id": "C",
@@ -284,7 +284,7 @@
           "id": "B",
           "text": "Ask the AI which supplier is cheapest and switch to it.",
           "correct": false,
-          "feedback": "Prices change and the AI may be out of date. And cheapest may not be what matters most to you."
+          "feedback": "Tariffs change often and the AI may not know current prices. And cheapest may not be what matters most to you."
         },
         {
           "id": "C",
