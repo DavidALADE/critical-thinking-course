@@ -92,7 +92,13 @@ for (const entry of index.moves.filter((m) => m.available)) {
     return d.options.find((o) => o.correct).text.length === max;
   }).length;
   if (longestRight / choice.length > 0.4) err(w, `the right answer is the longest option in ${longestRight} of ${choice.length} drills (max 40%)`);
-  console.log(`${w}: right answer is longest in ${longestRight}/${choice.length}`);
+  // Nor should it be the shortest too often: that is just the opposite cue.
+  const shortestRight = choice.filter((d) => {
+    const min = Math.min(...d.options.map((o) => o.text.length));
+    return d.options.find((o) => o.correct).text.length === min;
+  }).length;
+  if (shortestRight / choice.length > 0.3) err(w, `the right answer is the shortest option in ${shortestRight} of ${choice.length} drills (max 30%)`);
+  console.log(`${w}: right answer is longest in ${longestRight}/${choice.length}, shortest in ${shortestRight}/${choice.length}`);
   console.log(`${w}: ${move.drills.length} drills, ${Math.round(sound * 100)}% sound, levels ${levels.join("/")}, answer positions ${[0,1,2,3,4].map((p) => pos.filter((x) => x === p).length).join("/")}`);
 }
 

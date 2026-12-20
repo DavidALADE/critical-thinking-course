@@ -21,7 +21,8 @@
       "number": 3,
       "title": "Look for other explanations",
       "question": "What else could cause this?",
-      "available": false
+      "available": true,
+      "file": "move3.json"
     },
     {
       "id": "m5",

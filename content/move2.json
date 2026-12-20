@@ -175,7 +175,7 @@
       "sound": false,
       "fictional": true,
       "stem": "\"Tom got an A in maths, so he must have studied hard.\"",
-      "prompt": "What has to be true for \"must have\" to follow?",
+      "prompt": "What else has to be true for the conclusion to follow?",
       "options": [
         {
           "id": "A",
@@ -197,9 +197,9 @@
         },
         {
           "id": "D",
-          "text": "That Tom wants to study maths at university.",
+          "text": "Nothing more: if the reasons are true, the conclusion must be.",
           "correct": false,
-          "feedback": "Interesting, but it plays no part in getting from \"he got an A\" to \"he studied hard\"."
+          "feedback": "Tempting, but an A can come from talent, an easy test or learning it before. \"Must have\" needs every A to come from hard work, and that's the hidden step."
         }
       ],
       "takeaway": "\"Must have\" claims hide a big assumption: that there was no other way it could have happened."
@@ -249,7 +249,7 @@
       "sound": false,
       "fictional": true,
       "stem": "\"This restaurant has a 4.8-star rating online, so I'll enjoy eating there.\"",
-      "prompt": "What is the speaker taking for granted?",
+      "prompt": "What else has to be true for the conclusion to follow?",
       "options": [
         {
           "id": "A",
@@ -259,9 +259,9 @@
         },
         {
           "id": "B",
-          "text": "That most restaurants are rated below 4.8 stars.",
+          "text": "Nothing more: a rating that high means anyone will enjoy it.",
           "correct": false,
-          "feedback": "Not needed. Even if every restaurant were rated 4.8, the question would still be whether the raters' tastes match yours."
+          "feedback": "A high rating shows many people enjoyed it, not that everyone will. The gap is whether the raters' tastes match theirs."
         },
         {
           "id": "C",
@@ -770,7 +770,7 @@
       "sound": false,
       "fictional": true,
       "stem": "A friend says: \"Professional hairdressers use this shampoo, so it'll work well on my hair.\"",
-      "prompt": "What is your friend taking for granted?",
+      "prompt": "What else has to be true for the conclusion to follow?",
       "options": [
         {
           "id": "A",
@@ -792,9 +792,9 @@
         },
         {
           "id": "D",
-          "text": "That hairdressers wash their own hair with it at home.",
+          "text": "Nothing more: if the reasons are true, the conclusion must be.",
           "correct": false,
-          "feedback": "Not needed. The argument is about what they use, wherever they use it."
+          "feedback": "Professionals may choose it for one hair type, for cost or because of a deal with the brand. Whether it suits your friend's hair is the hidden step."
         }
       ],
       "takeaway": "\"Experts use it\" only helps if the experts' reasons for using it fit your situation."
