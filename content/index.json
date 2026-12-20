@@ -29,7 +29,8 @@
       "number": 5,
       "title": "Check the source",
       "question": "How would they know, and what do they gain?",
-      "available": false
+      "available": true,
+      "file": "move5.json"
     }
   ]
 }
