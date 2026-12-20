@@ -88,8 +88,8 @@ try {
     await page.goto(`http://localhost:${PORT}/#${hash}`);
     for (let i = 0; i < 12; i++) {
       await page.locator(".option").first().click();
-      await page.getByRole("button", { name: "Unsure" }).click();
-      await page.getByRole("button", { name: i < 11 ? "Next" : "Finish" }).click();
+      await page.getByRole("button", { name: "Unsure", exact: true }).click();
+      await page.getByRole("button", { name: i < 11 ? "Next" : "Finish", exact: true }).click();
     }
     await page.getByRole("heading", { name: heading }).waitFor();
     await page.getByText(/You got \d+ of 12/).waitFor();
