@@ -1,8 +1,34 @@
 {
   "moves": [
-    { "id": "m1", "number": 1, "title": "Pin down the claim", "question": "What exactly is being said, and what reason is given for it?", "file": "move1.json", "available": true },
-    { "id": "m2", "number": 2, "title": "Find the missing link", "question": "What has to be true for this to follow?", "available": false },
-    { "id": "m3", "number": 3, "title": "Look for other explanations", "question": "What else could cause this?", "available": false },
-    { "id": "m5", "number": 5, "title": "Check the source", "question": "How would they know, and what do they gain?", "available": false }
+    {
+      "id": "m1",
+      "number": 1,
+      "title": "Pin down the claim",
+      "question": "What exactly is being said, and what reason is given for it?",
+      "file": "move1.json",
+      "available": true
+    },
+    {
+      "id": "m2",
+      "number": 2,
+      "title": "Find the missing link",
+      "question": "What has to be true for this to follow?",
+      "available": true,
+      "file": "move2.json"
+    },
+    {
+      "id": "m3",
+      "number": 3,
+      "title": "Look for other explanations",
+      "question": "What else could cause this?",
+      "available": false
+    },
+    {
+      "id": "m5",
+      "number": 5,
+      "title": "Check the source",
+      "question": "How would they know, and what do they gain?",
+      "available": false
+    }
   ]
 }

@@ -1,0 +1,988 @@
+{
+  "id": "m2",
+  "number": 2,
+  "title": "Find the missing link",
+  "question": "What has to be true for this to follow?",
+  "why": "Most arguments skip a step. The reason can be true and the conclusion still false, because the link between them is never said. Finding that link shows you what is being taken for granted, by people, adverts and AI answers alike.",
+  "check": "The negation test: turn a possible assumption into its opposite. If the argument falls apart, the argument needs it. If not, it was only a nice extra.",
+  "subskills": [
+    {
+      "id": "gap",
+      "name": "Find the unstated link"
+    },
+    {
+      "id": "negation",
+      "name": "Test whether an assumption is needed"
+    },
+    {
+      "id": "weaken",
+      "name": "Spot what would break the link"
+    },
+    {
+      "id": "follows",
+      "name": "Tell when the conclusion really follows"
+    }
+  ],
+  "cold": {
+    "id": "m2-cold",
+    "type": "choice",
+    "sub": "gap",
+    "difficulty": 1,
+    "sound": false,
+    "fictional": true,
+    "stem": "\"That coffee shop is always busy, so the coffee must be good.\"",
+    "prompt": "What is this argument taking for granted?",
+    "options": [
+      {
+        "id": "A",
+        "text": "That people go there because of the coffee, not because of where it is, the price or the seats.",
+        "correct": true,
+        "feedback": "Right. A queue shows the place is popular. It only shows the coffee is good if the coffee is why people come."
+      },
+      {
+        "id": "B",
+        "text": "That coffee shops are usually busy in the morning.",
+        "correct": false,
+        "feedback": "That's general background. The argument needs something about why this shop is busy."
+      },
+      {
+        "id": "C",
+        "text": "That the speaker has tasted the coffee.",
+        "correct": false,
+        "feedback": "If they had, they wouldn't need the busy-shop argument. The argument works without it, so it isn't the hidden link."
+      },
+      {
+        "id": "D",
+        "text": "That the shop sells food as well as coffee.",
+        "correct": false,
+        "feedback": "If anything, this suggests another reason it's busy. It isn't something the argument needs."
+      }
+    ],
+    "takeaway": "Between every reason and its conclusion there's a link nobody said out loud. This move is about finding it."
+  },
+  "worked": {
+    "stem": "A friend says: \"This phone has the best camera of any phone, so it's the best phone for me.\"",
+    "steps": [
+      {
+        "label": "Split reason from claim",
+        "text": "Claim: it's the best phone for me. Reason: it has the best camera."
+      },
+      {
+        "label": "Ask what joins them",
+        "text": "The reason is about the camera; the claim is about the whole phone, for this person. To join them you need: \"The camera matters to me more than anything else about a phone.\""
+      },
+      {
+        "label": "Test it by turning it round",
+        "text": "Opposite: \"Battery life matters more to me than the camera.\" Then the best camera doesn't make it the best phone for me, so the argument falls apart. The assumption is needed."
+      },
+      {
+        "label": "Check the link",
+        "text": "Now you have a real question to ask: is the camera really what matters most? Often it isn't, and that's where the argument goes wrong."
+      }
+    ]
+  },
+  "halfWorked": {
+    "id": "m2-half",
+    "type": "choice",
+    "sub": "negation",
+    "difficulty": 1,
+    "sound": false,
+    "fictional": true,
+    "stem": "A councillor says: \"The new bypass will cut journey times in town, because it takes lorries off the high street.\"",
+    "steps": [
+      {
+        "label": "Split reason from claim",
+        "text": "Claim: journeys in town will be quicker. Reason: lorries will use the bypass instead of the high street."
+      },
+      {
+        "label": "Ask what joins them",
+        "text": "Taking lorries away only speeds things up if lorries are a real cause of slow journeys in town."
+      }
+    ],
+    "prompt": "Now test the candidates. Which one must be true for the argument to work?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Every lorry driver will choose the bypass.",
+        "correct": false,
+        "feedback": "Too strong. Turn it round: \"A few lorries still use the high street.\" Journeys can still get quicker, so the argument doesn't need this."
+      },
+      {
+        "id": "B",
+        "text": "Bypasses are better for the environment.",
+        "correct": false,
+        "feedback": "Not needed. The argument is about journey times, not the environment."
+      },
+      {
+        "id": "C",
+        "text": "Lorries are a big enough part of town traffic that removing them speeds things up.",
+        "correct": true,
+        "feedback": "Right. Turn it round: \"Lorries make little difference to town traffic.\" Then the bypass won't cut journey times, and the argument falls apart."
+      },
+      {
+        "id": "D",
+        "text": "Most people in the town support the bypass.",
+        "correct": false,
+        "feedback": "Support doesn't affect whether journeys get quicker."
+      }
+    ],
+    "takeaway": "The needed assumption is often modest. \"All\" and \"every\" are usually more than an argument needs."
+  },
+  "mission": "Today, catch one \"so\" or \"that's why\" in a conversation, an advert or an AI answer. Write down the missing link: what has to be true for it to follow? Then ask yourself whether that link is true.",
+  "drills": [
+    {
+      "id": "m2-d01",
+      "type": "choice",
+      "sub": "gap",
+      "difficulty": 1,
+      "sound": false,
+      "fictional": true,
+      "stem": "A salesperson says: \"You should buy this laptop. It has the fastest processor on the market.\"",
+      "prompt": "What is the salesperson taking for granted?",
+      "options": [
+        {
+          "id": "A",
+          "text": "That this laptop is the most expensive one in the shop.",
+          "correct": false,
+          "feedback": "Price isn't mentioned, and the argument doesn't depend on it. Look for the step between \"fastest processor\" and \"you should buy it\"."
+        },
+        {
+          "id": "B",
+          "text": "That fast processors drain the battery more quickly than slower ones.",
+          "correct": false,
+          "feedback": "If anything, this would count against buying it. An assumption is something the argument needs to be true, not a worry about it."
+        },
+        {
+          "id": "C",
+          "text": "That processor speed is what matters for how you'll use it.",
+          "correct": true,
+          "feedback": "Right. The reason is about speed; the advice is about what you should buy. The link is that speed is what you need. For email and streaming, it probably isn't."
+        },
+        {
+          "id": "D",
+          "text": "That the salesperson has used this laptop themselves.",
+          "correct": false,
+          "feedback": "It might make them more believable, but the argument works the same either way. That's a question about the source, which is move 5."
+        }
+      ],
+      "takeaway": "Ask what links the reason to the advice. Here: \"fast\" only matters if fast is what you need."
+    },
+    {
+      "id": "m2-d02",
+      "type": "choice",
+      "sub": "gap",
+      "difficulty": 1,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"Tom got an A in maths, so he must have studied hard.\"",
+      "prompt": "What has to be true for \"must have\" to follow?",
+      "options": [
+        {
+          "id": "A",
+          "text": "That Tom enjoys maths more than any of his other subjects at school.",
+          "correct": false,
+          "feedback": "Enjoying it might explain studying, but the argument doesn't rely on it. Tom could hate maths and the argument would be just as strong or weak."
+        },
+        {
+          "id": "B",
+          "text": "That you can't get an A in maths without studying hard.",
+          "correct": true,
+          "feedback": "Right. \"Must have\" only follows if there's no other route to an A, such as talent, an easy test or having learned it before."
+        },
+        {
+          "id": "C",
+          "text": "That other students who studied hard also got an A.",
+          "correct": false,
+          "feedback": "That runs the wrong way. It says hard work leads to an A; the argument needs every A to come from hard work."
+        },
+        {
+          "id": "D",
+          "text": "That Tom wants to study maths at university.",
+          "correct": false,
+          "feedback": "Interesting, but it plays no part in getting from \"he got an A\" to \"he studied hard\"."
+        }
+      ],
+      "takeaway": "\"Must have\" claims hide a big assumption: that there was no other way it could have happened."
+    },
+    {
+      "id": "m2-d03",
+      "type": "choice",
+      "sub": "gap",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "You ask an AI assistant about a recipe. It replies: \"This recipe is healthy because it is low in fat.\"",
+      "prompt": "What link is the AI taking for granted?",
+      "options": [
+        {
+          "id": "A",
+          "text": "That being low in fat is enough to make a recipe healthy.",
+          "correct": true,
+          "feedback": "Right. A recipe can be low in fat and high in sugar or salt. The AI's answer only works if fat is the whole story."
+        },
+        {
+          "id": "B",
+          "text": "That fat is harmful in every amount.",
+          "correct": false,
+          "feedback": "Too strong. The answer doesn't need fat to be always harmful, only that low fat makes this recipe healthy. Strong-sounding options are often more than the argument needs."
+        },
+        {
+          "id": "C",
+          "text": "That the recipe is also low in calories.",
+          "correct": false,
+          "feedback": "The argument doesn't need this. Its reason is fat, not calories. A low-calorie recipe would be a different argument."
+        },
+        {
+          "id": "D",
+          "text": "That the AI read the full list of ingredients carefully before answering.",
+          "correct": false,
+          "feedback": "Fair worry, but that's about whether the reason is true, not the link between reason and conclusion. Even if the recipe is low in fat, the gap is still there."
+        }
+      ],
+      "takeaway": "When one feature is used to call something healthy, safe or good, ask: is that one feature enough?"
+    },
+    {
+      "id": "m2-d04",
+      "type": "choice",
+      "sub": "gap",
+      "difficulty": 1,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"This restaurant has a 4.8-star rating online, so I'll enjoy eating there.\"",
+      "prompt": "What is the speaker taking for granted?",
+      "options": [
+        {
+          "id": "A",
+          "text": "That the restaurant is more expensive than most.",
+          "correct": false,
+          "feedback": "Price isn't part of the argument. The step to look for is between \"others rated it highly\" and \"I'll enjoy it\"."
+        },
+        {
+          "id": "B",
+          "text": "That most restaurants are rated below 4.8 stars.",
+          "correct": false,
+          "feedback": "Not needed. Even if every restaurant were rated 4.8, the question would still be whether the raters' tastes match yours."
+        },
+        {
+          "id": "C",
+          "text": "That they will order the most popular dish on the menu.",
+          "correct": false,
+          "feedback": "That might help, but the argument doesn't depend on it. They could order anything and the gap would be the same."
+        },
+        {
+          "id": "D",
+          "text": "That the people who rated it like the same things in a restaurant as they do.",
+          "correct": true,
+          "feedback": "Right. A high rating tells you that other people enjoyed it. It only predicts your enjoyment if your tastes are like theirs."
+        }
+      ],
+      "takeaway": "Other people's ratings only predict your experience if you want what they wanted.",
+      "role": "review"
+    },
+    {
+      "id": "m2-d05",
+      "type": "choice",
+      "sub": "negation",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"The town should build a new car park. Shoppers say they can't find spaces, so they go to the retail park instead.\"",
+      "prompt": "Which of these must be true for the argument to work? Try turning each one into its opposite.",
+      "options": [
+        {
+          "id": "A",
+          "text": "A new car park would bring at least some of those shoppers back.",
+          "correct": true,
+          "feedback": "Right. Turn it round: \"A new car park would bring none of them back.\" Then the argument collapses. That's how you know it's needed."
+        },
+        {
+          "id": "B",
+          "text": "Every shopper in the town arrives by car.",
+          "correct": false,
+          "feedback": "Too strong. Turn it round: \"Not every shopper drives.\" The argument still works, because it only needs some shoppers to drive."
+        },
+        {
+          "id": "C",
+          "text": "The new car park would be free to use.",
+          "correct": false,
+          "feedback": "Turn it round: \"The car park would charge.\" The argument could still work if people pay to park. Helpful, but not needed."
+        },
+        {
+          "id": "D",
+          "text": "Prices in the town's shops are lower than at the out-of-town retail park.",
+          "correct": false,
+          "feedback": "Not needed. Turn it round and nothing breaks: people might come back for convenience, not price."
+        }
+      ],
+      "takeaway": "The negation test: if the opposite of a statement would sink the argument, the argument needs that statement."
+    },
+    {
+      "id": "m2-d06",
+      "type": "choice",
+      "sub": "negation",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"Ella will pass her driving test this time. She has had twice as many lessons as before her last test.\"",
+      "prompt": "Which of these does the argument need? Turn each one into its opposite.",
+      "options": [
+        {
+          "id": "A",
+          "text": "Everyone who has a lot of driving lessons goes on to pass their test.",
+          "correct": false,
+          "feedback": "Too strong. The argument only needs the lessons to have helped Ella, not to guarantee a pass for everyone."
+        },
+        {
+          "id": "B",
+          "text": "Her instructor is the best in the area.",
+          "correct": false,
+          "feedback": "Not needed. Turn it round: an average instructor could still have improved her driving."
+        },
+        {
+          "id": "C",
+          "text": "The extra lessons have actually improved her driving.",
+          "correct": true,
+          "feedback": "Right. Turn it round: \"The extra lessons haven't improved her driving.\" Then more lessons are no reason to expect a pass."
+        },
+        {
+          "id": "D",
+          "text": "The test is easier this year than last year.",
+          "correct": false,
+          "feedback": "This would make a pass more likely, but the argument doesn't rely on it. Its reason is the lessons, not the test."
+        }
+      ],
+      "takeaway": "Count the reason as evidence only if it did what the argument says it did. More lessons only matter if they helped."
+    },
+    {
+      "id": "m2-d07",
+      "type": "choice",
+      "sub": "negation",
+      "difficulty": 3,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"The library should stay open until 9pm instead of 7pm. Last year, the hour before closing was its busiest hour of the day.\"",
+      "prompt": "Which of these must be true for the argument to work?",
+      "options": [
+        {
+          "id": "A",
+          "text": "People would actually use the library between 7pm and 9pm.",
+          "correct": true,
+          "feedback": "Right. Turn it round: \"Nobody would come after 7pm.\" Then staying open later achieves nothing. A busy last hour hints at demand, but it doesn't prove it continues."
+        },
+        {
+          "id": "B",
+          "text": "The last hour is busy because people can't come earlier in the day.",
+          "correct": false,
+          "feedback": "Tempting, because it explains the busy hour. But turn it round: people may come at 6pm for other reasons and still want to come at 8pm. The argument survives, so it doesn't need this."
+        },
+        {
+          "id": "C",
+          "text": "Staying open later costs less than any other way of helping these users.",
+          "correct": false,
+          "feedback": "Too strong. The argument says later opening is worth doing, not that it's the cheapest option available."
+        },
+        {
+          "id": "D",
+          "text": "The library is busier than other libraries in the area.",
+          "correct": false,
+          "feedback": "Comparing with other libraries doesn't touch the argument, which is about when this library's users want to come."
+        }
+      ],
+      "takeaway": "A busy last hour suggests people want more time, but the argument needs them to use the extra hours. That's the gap."
+    },
+    {
+      "id": "m2-d08",
+      "type": "choice",
+      "sub": "negation",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "A manager says: \"We'll finish the project by Friday. We've just added two more people to the team.\"",
+      "prompt": "Which of these does the manager's argument need?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The two new people are experts in this kind of project.",
+          "correct": false,
+          "feedback": "Too strong. They don't need to be experts, only to speed things up overall."
+        },
+        {
+          "id": "B",
+          "text": "The new people will speed the work up, not slow it down while they learn the project.",
+          "correct": true,
+          "feedback": "Right. Turn it round: \"The new people will slow things down at first.\" Then adding them is no reason to expect Friday. Late projects often slow down when people are added."
+        },
+        {
+          "id": "C",
+          "text": "The project was behind schedule before they joined.",
+          "correct": false,
+          "feedback": "Not needed. Whether it was behind or on track, the argument depends on the new people helping."
+        },
+        {
+          "id": "D",
+          "text": "Friday is the deadline the client agreed to.",
+          "correct": false,
+          "feedback": "The deadline's origin doesn't matter here. The question is whether the reason, more people, leads to finishing by Friday."
+        }
+      ],
+      "takeaway": "\"More people\" or \"more money\" only helps if it actually speeds things up. That's often the hidden step."
+    },
+    {
+      "id": "m2-d09",
+      "type": "choice",
+      "sub": "weaken",
+      "difficulty": 1,
+      "sound": false,
+      "fictional": true,
+      "stem": "Sam says: \"I'll get to the airport in time. It's a 30-minute drive and I've left 45 minutes.\"",
+      "prompt": "Which fact would most break the link between Sam's reasons and the conclusion?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sam's car is fairly old.",
+          "correct": false,
+          "feedback": "Possibly a risk, but nothing here says the car is unreliable. It doesn't attack the link."
+        },
+        {
+          "id": "B",
+          "text": "Sam's flight leaves from terminal 2.",
+          "correct": false,
+          "feedback": "Which terminal doesn't affect the driving time Sam's argument depends on."
+        },
+        {
+          "id": "C",
+          "text": "Sam has driven this exact route to the airport many times before without trouble.",
+          "correct": false,
+          "feedback": "This supports Sam's argument rather than breaking it."
+        },
+        {
+          "id": "D",
+          "text": "There are roadworks on the main road adding 30 minutes to journeys today.",
+          "correct": true,
+          "feedback": "Right. Sam's argument assumes today's drive will take the usual 30 minutes. The roadworks break exactly that link."
+        }
+      ],
+      "takeaway": "To break an argument, aim at its hidden link, here \"today's drive will take the usual time\"."
+    },
+    {
+      "id": "m2-d10",
+      "type": "choice",
+      "sub": "weaken",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "You ask a chatbot whether you need a visa for a trip. It says: \"No visa needed. Tourists from your country can visit without one.\"",
+      "prompt": "Which fact about you would most break the chatbot's reasoning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "You're going there to work for six months, not as a tourist.",
+          "correct": true,
+          "feedback": "Right. The chatbot's answer assumes you're a tourist on a short visit. If you're not, its reason doesn't apply to you at all."
+        },
+        {
+          "id": "B",
+          "text": "The chatbot answered in under a second.",
+          "correct": false,
+          "feedback": "Speed doesn't tell you whether the reasoning fits your case. The question is whether the rule it quotes applies to you."
+        },
+        {
+          "id": "C",
+          "text": "The country is a popular holiday destination.",
+          "correct": false,
+          "feedback": "This doesn't touch the link between the rule about tourists and your trip."
+        },
+        {
+          "id": "D",
+          "text": "You've visited that country before as a tourist and didn't need a visa then.",
+          "correct": false,
+          "feedback": "This, if anything, supports the answer, and the rules may have changed since. It doesn't break the link."
+        }
+      ],
+      "takeaway": "AI answers often apply a general rule to you. Check that you really fit the rule."
+    },
+    {
+      "id": "m2-d11",
+      "type": "choice",
+      "sub": "weaken",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "A team leader says: \"Our new website is a success. Visits doubled in its first month.\"",
+      "prompt": "Which fact would most break the link between more visits and success?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The website was designed by an outside agency.",
+          "correct": false,
+          "feedback": "Who designed it doesn't affect whether doubled visits mean success."
+        },
+        {
+          "id": "B",
+          "text": "In the same month, sales and sign-ups made through the website fell.",
+          "correct": true,
+          "feedback": "Right. The argument assumes more visits means the site is doing its job. If sales and sign-ups fell, visits weren't the measure that mattered."
+        },
+        {
+          "id": "C",
+          "text": "Visits doubled again in the second month.",
+          "correct": false,
+          "feedback": "This strengthens the case for more visits. It doesn't break the link between visits and success."
+        },
+        {
+          "id": "D",
+          "text": "Most visitors used a phone rather than a computer.",
+          "correct": false,
+          "feedback": "This tells you how people visited, not whether visits meant success. On its own it doesn't break the link."
+        }
+      ],
+      "takeaway": "\"Success\" needs a measure. Ask whether the number given is the one that matters.",
+      "role": "review"
+    },
+    {
+      "id": "m2-d12",
+      "type": "choice",
+      "sub": "weaken",
+      "difficulty": 3,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"Reviews of the hotel mention its friendly staff more than anything else. So the staff must be the hotel's biggest strength.\"",
+      "prompt": "Which fact would most weaken the argument?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Most guests stay for only one night.",
+          "correct": false,
+          "feedback": "Short stays don't affect what reviewers chose to mention, so this doesn't break the link."
+        },
+        {
+          "id": "B",
+          "text": "The hotel employs more staff per guest than most other hotels in the same city do.",
+          "correct": false,
+          "feedback": "If anything, this makes friendly, attentive staff more believable. It supports the conclusion."
+        },
+        {
+          "id": "C",
+          "text": "The hotel gives guests a discount if they name a member of staff in their review.",
+          "correct": true,
+          "feedback": "Right. The argument assumes that mentions reflect what guests valued most. A discount for naming staff explains the mentions another way."
+        },
+        {
+          "id": "D",
+          "text": "Several reviews also praise the breakfast.",
+          "correct": false,
+          "feedback": "The argument says staff are mentioned most, not only. Some praise for breakfast fits with that."
+        }
+      ],
+      "takeaway": "Counts of mentions only show what people valued if nothing else pushed them to mention it."
+    },
+    {
+      "id": "m2-d13",
+      "type": "choice",
+      "sub": "follows",
+      "difficulty": 1,
+      "sound": true,
+      "fictional": true,
+      "stem": "An airline emails: \"All our flights to Rome this week are fully booked. Your flight, AB123, is to Rome on Thursday this week. So your flight is fully booked.\"",
+      "prompt": "What else has to be true for the conclusion to follow?",
+      "options": [
+        {
+          "id": "A",
+          "text": "That flights to Rome are usually popular.",
+          "correct": false,
+          "feedback": "Not needed. The email already says these flights are full, so their usual popularity adds nothing."
+        },
+        {
+          "id": "B",
+          "text": "Nothing more: if the reasons are true, the conclusion must be.",
+          "correct": true,
+          "feedback": "Right. If every Rome flight this week is full and yours is one of them, yours is full. Not every argument hides a gap. Spotting that is part of the skill."
+        },
+        {
+          "id": "C",
+          "text": "That you have a valid ticket for the flight.",
+          "correct": false,
+          "feedback": "That matters for whether you fly, but not for whether the flight is full."
+        },
+        {
+          "id": "D",
+          "text": "That the airline's booking system is up to date and shows the right numbers.",
+          "correct": false,
+          "feedback": "That questions whether the first reason is true, which is a fair thing to check. But the question was what else the link needs. If the reasons are true, nothing else is needed."
+        }
+      ],
+      "takeaway": "Sometimes nothing is missing. If true reasons force the conclusion, say so, and then check the reasons themselves."
+    },
+    {
+      "id": "m2-d14",
+      "type": "choice",
+      "sub": "follows",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"Every student who passed the course handed in all the assignments. Priya handed in all the assignments. So Priya passed.\"",
+      "prompt": "Does the conclusion follow?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Yes. Priya did what every passing student did.",
+          "correct": false,
+          "feedback": "This is the trap. Doing what passers did is needed, not enough. A student who handed in weak work also did that."
+        },
+        {
+          "id": "B",
+          "text": "No, because Priya might have copied some of her work.",
+          "correct": false,
+          "feedback": "Possible, but that's not why the conclusion fails to follow. Even if all her work was honest, the logic has the same hole."
+        },
+        {
+          "id": "C",
+          "text": "Yes, as long as the assignments were marked fairly.",
+          "correct": false,
+          "feedback": "Fair marking doesn't close the gap. The problem is mixing up \"needed to pass\" with \"enough to pass\"."
+        },
+        {
+          "id": "D",
+          "text": "No. Handing everything in was needed to pass, but that doesn't make it enough to pass.",
+          "correct": true,
+          "feedback": "Right. Everyone who passed handed in everything; that doesn't mean everyone who handed in everything passed. Priya could have handed in everything and still failed."
+        }
+      ],
+      "takeaway": "Needed isn't the same as enough. \"Everyone who passed did X\" doesn't mean \"everyone who did X passed\"."
+    },
+    {
+      "id": "m2-d15",
+      "type": "choice",
+      "sub": "follows",
+      "difficulty": 1,
+      "sound": true,
+      "fictional": true,
+      "stem": "\"You need at least 60% to pass this exam. Jo's final mark is 58%. So Jo hasn't passed.\"",
+      "prompt": "What else has to be true for the conclusion to follow?",
+      "options": [
+        {
+          "id": "A",
+          "text": "That Jo didn't revise enough.",
+          "correct": false,
+          "feedback": "Why Jo got 58% doesn't matter to whether 58% is a pass."
+        },
+        {
+          "id": "B",
+          "text": "That 58% is a low mark for this exam.",
+          "correct": false,
+          "feedback": "Not needed. The pass mark is stated, so how 58% compares with other marks doesn't matter."
+        },
+        {
+          "id": "C",
+          "text": "Nothing more: if the reasons are true, the conclusion must be.",
+          "correct": true,
+          "feedback": "Right. If 60% is required and Jo's final mark is 58%, Jo hasn't passed. Nothing is hidden."
+        },
+        {
+          "id": "D",
+          "text": "That other students passed the exam.",
+          "correct": false,
+          "feedback": "Other students' results don't affect whether Jo's mark reaches 60%."
+        }
+      ],
+      "takeaway": "When a rule and a fact are stated clearly, the conclusion can follow with nothing missing."
+    },
+    {
+      "id": "m2-d16",
+      "type": "choice",
+      "sub": "follows",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"To get this job, you need a driving licence. Alex has a driving licence. So Alex will get the job.\"",
+      "prompt": "Does the conclusion follow?",
+      "options": [
+        {
+          "id": "A",
+          "text": "No. A licence is needed for the job, but having one isn't enough to get it.",
+          "correct": true,
+          "feedback": "Right. A licence gets Alex past one requirement. Other candidates may have licences too, and there will be other requirements."
+        },
+        {
+          "id": "B",
+          "text": "Yes. Alex meets the requirement, so Alex gets the job.",
+          "correct": false,
+          "feedback": "This is the trap: treating something needed as if it were enough."
+        },
+        {
+          "id": "C",
+          "text": "Yes, as long as Alex's licence is valid.",
+          "correct": false,
+          "feedback": "A valid licence still only meets one requirement. It doesn't make Alex the person who gets the job."
+        },
+        {
+          "id": "D",
+          "text": "No, because Alex may not want the job.",
+          "correct": false,
+          "feedback": "Possibly true, but that's not the main problem. Even if Alex badly wants it, a licence isn't enough."
+        }
+      ],
+      "takeaway": "\"You need X\" and \"X is enough\" are different claims. Ads and AI answers blur them often.",
+      "role": "review"
+    },
+    {
+      "id": "m2-d17",
+      "type": "choice",
+      "sub": "gap",
+      "difficulty": 3,
+      "sound": false,
+      "fictional": true,
+      "stem": "You ask an AI which of two job offers to accept. It replies: \"Take Job A. It pays £5,000 a year more than Job B.\"",
+      "prompt": "What link is the AI taking for granted between its reason and its advice?",
+      "options": [
+        {
+          "id": "A",
+          "text": "That Job B pays less than you earn now.",
+          "correct": false,
+          "feedback": "Not needed. The advice compares A with B, so your current pay doesn't affect the link."
+        },
+        {
+          "id": "B",
+          "text": "That nothing else about the jobs matters more to you than the pay.",
+          "correct": true,
+          "feedback": "Right. The advice only follows if pay outweighs everything else: commute, hours, the work itself, the people. The AI hasn't asked."
+        },
+        {
+          "id": "C",
+          "text": "That pay at Job A will rise faster than at Job B.",
+          "correct": false,
+          "feedback": "This would support the advice, but it isn't needed. The advice already rests on today's pay gap."
+        },
+        {
+          "id": "D",
+          "text": "That the AI has read both job descriptions in full before giving its advice.",
+          "correct": false,
+          "feedback": "That's a question about the source of the answer, move 5. Even with every detail read, the advice still assumes pay is what matters most to you."
+        }
+      ],
+      "takeaway": "When an AI gives one reason for advice, ask what it's assuming you care about."
+    },
+    {
+      "id": "m2-d18",
+      "type": "choice",
+      "sub": "gap",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "A friend says: \"Professional hairdressers use this shampoo, so it'll work well on my hair.\"",
+      "prompt": "What is your friend taking for granted?",
+      "options": [
+        {
+          "id": "A",
+          "text": "That what hairdressers choose suits your friend's own hair type.",
+          "correct": true,
+          "feedback": "Right. Hairdressers might choose it for many hair types, for cost or for a deal with the brand. The argument needs their choice to fit your friend's hair."
+        },
+        {
+          "id": "B",
+          "text": "That this shampoo is the most expensive on the shelf.",
+          "correct": false,
+          "feedback": "Price isn't part of the argument. Look for the step between \"hairdressers use it\" and \"it'll work for me\"."
+        },
+        {
+          "id": "C",
+          "text": "That every single hairdresser in the country uses this particular shampoo.",
+          "correct": false,
+          "feedback": "Too strong. The argument doesn't need every hairdresser, just that their choice tells your friend something about their own hair."
+        },
+        {
+          "id": "D",
+          "text": "That hairdressers wash their own hair with it at home.",
+          "correct": false,
+          "feedback": "Not needed. The argument is about what they use, wherever they use it."
+        }
+      ],
+      "takeaway": "\"Experts use it\" only helps if the experts' reasons for using it fit your situation."
+    },
+    {
+      "id": "m2-d19",
+      "type": "choice",
+      "sub": "negation",
+      "difficulty": 3,
+      "sound": false,
+      "fictional": true,
+      "stem": "A café owner says: \"We'll raise the price of a coffee by 20p. That will increase our profit.\"",
+      "prompt": "Which of these must be true for the owner's argument to work?",
+      "options": [
+        {
+          "id": "A",
+          "text": "No customers at all will stop buying coffee from the café because of the price rise.",
+          "correct": false,
+          "feedback": "Too strong. A few lost customers is fine if the rest pay more. The argument doesn't need zero."
+        },
+        {
+          "id": "B",
+          "text": "Other cafés nearby charge more than 20p extra.",
+          "correct": false,
+          "feedback": "This may make the rise easier to accept, but the argument doesn't need it. Turn it round and it can still work."
+        },
+        {
+          "id": "C",
+          "text": "The cost of coffee beans has gone up this year.",
+          "correct": false,
+          "feedback": "This might be why the owner wants to raise prices, but it isn't needed for the price rise to increase profit."
+        },
+        {
+          "id": "D",
+          "text": "Sales won't fall so much that the higher price brings in less money overall.",
+          "correct": true,
+          "feedback": "Right. Turn it round: \"Sales will fall so much that we earn less overall.\" Then the argument collapses. Some customers can leave; just not too many."
+        }
+      ],
+      "takeaway": "Watch for options that say \"no\", \"all\" or \"every\". Arguments usually need less than that."
+    },
+    {
+      "id": "m2-d20",
+      "type": "text",
+      "sub": "gap",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "A friend says: \"It's been sunny all week, so the weekend will be sunny too.\"",
+      "prompt": "Write the missing link: what has to be true for this to follow?",
+      "model": "\"A sunny week is a good guide to the weekend's weather: the weather tends to carry on as it has been.\"",
+      "checklist": [
+        "It links the reason (this week's weather) to the conclusion (the weekend)",
+        "It's something you could question or check, such as how often a sunny week is followed by a sunny weekend",
+        "It doesn't just repeat the reason or the conclusion"
+      ],
+      "passMark": 2,
+      "takeaway": "Saying the hidden link out loud shows you where to check. Here, a forecast beats a sunny week."
+    },
+    {
+      "id": "m2-d21",
+      "type": "choice",
+      "sub": "weaken",
+      "difficulty": 3,
+      "sound": false,
+      "fictional": true,
+      "stem": "An AI summary says: \"Most experts agree the new policy will cut the cost of running hospitals, so it will save taxpayers money.\"",
+      "prompt": "Which fact would most weaken the step from \"cut costs\" to \"save taxpayers money\"?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The savings come from moving the costs onto local councils, which taxpayers also fund.",
+          "correct": true,
+          "feedback": "Right. The argument assumes cutting hospitals' costs means less spending overall. If the costs just move to councils, taxpayers pay anyway."
+        },
+        {
+          "id": "B",
+          "text": "The summary was written by an AI in a few seconds.",
+          "correct": false,
+          "feedback": "How fast it was written doesn't tell you whether the reasoning holds. Look at the step between the two claims."
+        },
+        {
+          "id": "C",
+          "text": "Some experts disagree that the policy will cut costs.",
+          "correct": false,
+          "feedback": "\"Most experts\" already allows some to disagree. And this is about the first claim, not the step to saving money."
+        },
+        {
+          "id": "D",
+          "text": "The policy was proposed by the government.",
+          "correct": false,
+          "feedback": "Who proposed it doesn't affect the link between cutting hospital costs and saving taxpayers money."
+        }
+      ],
+      "takeaway": "Savings in one place can be costs moved somewhere else. Ask whether the cost disappeared or just moved."
+    },
+    {
+      "id": "m2-d22",
+      "type": "choice",
+      "sub": "follows",
+      "difficulty": 3,
+      "sound": true,
+      "fictional": true,
+      "stem": "\"If the train is cancelled, the 8:15 bus is the only way Leah can get to work on time. Today the train is cancelled, and Leah missed the 8:15 bus. So Leah won't get to work on time.\"",
+      "prompt": "What else has to be true for the conclusion to follow?",
+      "options": [
+        {
+          "id": "A",
+          "text": "That there's no later bus or lift that would still get her to work on time.",
+          "correct": false,
+          "feedback": "Already covered. \"The only way\" rules out a later bus or a lift, so the argument doesn't need this as an extra assumption."
+        },
+        {
+          "id": "B",
+          "text": "That Leah wanted to get to work on time.",
+          "correct": false,
+          "feedback": "Her wishes don't change whether she can get there on time."
+        },
+        {
+          "id": "C",
+          "text": "Nothing more: if the reasons are true, the conclusion must be.",
+          "correct": true,
+          "feedback": "Right. The bus was the only way, given the cancelled train, and she missed it. If the reasons are true, the conclusion is forced."
+        },
+        {
+          "id": "D",
+          "text": "That Leah's manager will mind if she's late.",
+          "correct": false,
+          "feedback": "That's about what happens next, not whether she'll be late."
+        }
+      ],
+      "takeaway": "Check whether a worry is already ruled out by the reasons. Here \"the only way\" does the work.",
+      "role": "review"
+    },
+    {
+      "id": "m2-d23",
+      "type": "text",
+      "sub": "negation",
+      "difficulty": 3,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"We should hire Raj. He got the highest score on our interview test.\"",
+      "prompt": "Write one assumption the argument needs. Then write its opposite, and say what happens to the argument.",
+      "model": "Assumption: \"Scores on the test predict how well someone will do the job.\" Opposite: \"Test scores tell you nothing about doing the job.\" Then the highest score is no reason to hire Raj, so the argument falls apart.",
+      "checklist": [
+        "An assumption linking the test score to doing the job well",
+        "Its opposite, written out",
+        "A sentence saying the argument falls apart (or doesn't) without it"
+      ],
+      "passMark": 2,
+      "takeaway": "Writing the opposite out in full is the fastest way to check whether an assumption is really needed."
+    },
+    {
+      "id": "m2-d24",
+      "type": "choice",
+      "sub": "follows",
+      "difficulty": 2,
+      "sound": true,
+      "fictional": true,
+      "stem": "At check-in: \"This bag weighs 26 kg. The airline's limit for checked bags is 23 kg, with no exceptions. So this bag is over the limit.\"",
+      "prompt": "What else has to be true for the conclusion to follow?",
+      "options": [
+        {
+          "id": "A",
+          "text": "That the airport's check-in scales are accurate and were weighing correctly.",
+          "correct": false,
+          "feedback": "Fair to check, but that asks whether the first reason is true. The question is about the link, and if the bag weighs 26 kg the link holds."
+        },
+        {
+          "id": "B",
+          "text": "That the passenger knew the limit before packing.",
+          "correct": false,
+          "feedback": "What they knew doesn't change whether the bag is over the limit."
+        },
+        {
+          "id": "C",
+          "text": "That other airlines have the same limit.",
+          "correct": false,
+          "feedback": "Other airlines don't matter here. This airline's limit is the one stated."
+        },
+        {
+          "id": "D",
+          "text": "Nothing more: if the reasons are true, the conclusion must be.",
+          "correct": true,
+          "feedback": "Right. 26 is more than 23, and there are no exceptions. If the reasons are true, the conclusion is forced."
+        }
+      ],
+      "takeaway": "Two questions, kept apart: is the link sound, and are the reasons true? Here the link is sound."
+    }
+  ]
+}
