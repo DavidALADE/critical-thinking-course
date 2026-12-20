@@ -91,7 +91,7 @@
       "options": [
         {
           "id": "A",
-          "text": "The second answer is right, because the AI corrected itself after thinking again.",
+          "text": "The second answer is right, because the AI corrected itself after thinking about it again more carefully.",
           "correct": false,
           "feedback": "Changing its answer because you disagreed isn't the same as checking. It might have been right the first time."
         },
@@ -128,7 +128,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Check every sentence against an outside source before sending.",
+          "text": "Check every sentence against an outside source before sending it to your landlord, just in case.",
           "correct": false,
           "feedback": "There's nothing to look up: the facts are yours. Match the checking to the task."
         },
