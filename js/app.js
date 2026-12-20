@@ -277,6 +277,38 @@ function aiCasesScreen() {
     } }));
 }
 
+// ---------- welcome: what a first-time learner is about to do ----------
+function welcome() {
+  const done = (hash) => { state.welcomedAt ||= Date.now(); save(); location.hash = hash; if (hash === "#home") route(); };
+  const start = el("button", { class: "btn", type: "button", text: "Start with the quick check" });
+  start.addEventListener("click", () => done("#check-start"));
+  const skip = el("button", { class: "btn secondary", type: "button", text: "Go straight to the moves" });
+  skip.addEventListener("click", () => { E.checkForms(state); state.checks.skipped = true; done("#home"); });
+  const step = (n, title, text) => el("li", {}, el("span", { class: "step-label", text: `${n}. ${title}` }), text);
+  show(
+    el("p", { class: "stage", text: "Welcome" }),
+    el("h1", { text: "Get better at deciding what to believe." }),
+    el("p", { text: "Every day you meet claims: in adverts, headlines, group chats, at work, and more and more in answers from AI. This course trains a handful of questions that help you tell a good reason from a bad one, so you can decide what to believe, and what to do, with fewer regrets." }),
+    el("div", { class: "card" },
+      el("p", { class: "prompt", text: "Why now" }),
+      el("p", { class: "muted", text: "AI answers always sound confident, whether they're right or not. The habit that protects you is the same one that works on people: ask how they'd know, what's missing, and what else could explain it." })),
+    el("h2", { text: "How it works" }),
+    el("p", { text: "You learn by doing, the way people prepare for hard exams: try a case, see why each answer is right or wrong, and try again." }),
+    el("ol", { class: "steps" },
+      step(1, "Try one cold", "A real-life case before any teaching. It isn't scored; it shows you what the move is for."),
+      step(2, "Watch one solved", "A worked example, step by step, then a half-solved one that you finish."),
+      step(3, "Practise with feedback", "Short cases. After each answer you see why every option is right or wrong. You're done when you get 4 of your last 5 right."),
+      step(4, "Use it for real", "A small mission for your day, and review cases that come back over the next week so it sticks.")),
+    el("h2", { text: "What you'll practise" }),
+    el("div", {}, index.moves.filter((m) => m.available).map((m) =>
+      el("p", {}, el("strong", { text: `${m.title}. ` }), m.question))),
+    el("p", { class: "muted", text: "Then you bring them together in eight cases about using AI well." }),
+    el("h2", { text: "Before you start" }),
+    el("p", { text: "There's a quick check first: 12 questions, about 8 minutes. It shows where you're starting from, and you'll take a matched one at the end to see what changed." }),
+    el("p", { class: "muted small", text: "About 15 minutes a day. No sign-up: your progress stays on this device." }),
+    el("div", { class: "actions" }, start, skip));
+}
+
 // ---------- starting and final checks ----------
 function launchIds() { return index.moves.filter((m) => m.available).map((m) => m.id); }
 function moveName(id) { const m = index.moves.find((x) => x.id === id); return m ? `Move ${m.number}: ${m.title}` : id; }
@@ -512,6 +544,7 @@ function progress() {
 
 function about() {
   show(el("h1", { text: "About this course" }),
+    el("p", {}, el("a", { href: "#welcome", text: "How the course works" })),
     el("p", { text: "Critical thinking, here, means deciding what to believe or do by checking the reasons and evidence behind a claim, considering what else could be true, and holding your conclusion only as firmly as the evidence allows, plus the habit of doing this when it matters." }),
     el("p", { text: "You learn it by doing: a solved example, a half-solved one, then practice with feedback on every answer. Every case in these drills is made up for practice unless it names a source." }),
     el("h2", { text: "Privacy" }),
@@ -522,6 +555,8 @@ function route() {
   const hash = location.hash.replace(/^#/, "");
   if (hash.startsWith("move-")) return lesson(hash.slice(5));
   const page = hash;
+  if (page === "welcome") return welcome();
+  if ((page === "" || page === "home") && !state.welcomedAt && !Object.keys(state.moves).length) return welcome();
   if (page === "check-start") return state.checks && state.checks.start ? checkResult("start") : runCheck("start");
   if (page === "check-end") return state.checks && state.checks.end ? checkResult("end") : runCheck("end");
   if (page === "ai-cases") return aiCasesScreen();

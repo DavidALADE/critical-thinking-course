@@ -98,7 +98,10 @@ try {
   const index = await (await fetch(`http://localhost:${PORT}/content/index.json`)).json();
   const results = [];
   await page.goto(`http://localhost:${PORT}/`);
-  await page.getByText("Before you start: a quick check").waitFor();
+  await page.getByRole("heading", { name: "Get better at deciding what to believe." }).waitFor();
+  await page.screenshot({ path: "/tmp/ctc-welcome.png", fullPage: true });
+  await page.getByRole("button", { name: "Start with the quick check" }).click();
+  await page.getByText("Starting check · 1 of 12").waitFor();
   await takeCheck("check-start", "Your starting point");
   for (const move of index.moves.filter((m) => m.available)) await walk(move);
   await page.goto(`http://localhost:${PORT}/`);
