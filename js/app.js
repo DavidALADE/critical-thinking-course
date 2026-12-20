@@ -1,0 +1,385 @@
+import * as E from "./engine.js";
+
+const STORE_KEY = "ctc.v1";
+const app = document.getElementById("app");
+let index = null;
+const moves = {};
+
+// ---------- small DOM helper: text is always set as text, never as HTML ----------
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") node.className = v;
+    else if (k === "text") node.textContent = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of children.flat()) {
+    if (c === null || c === undefined || c === false) continue;
+    node.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return node;
+}
+
+function show(...nodes) {
+  app.replaceChildren(...nodes.flat().filter((n) => n !== null && n !== undefined && n !== false));
+  app.focus();
+  window.scrollTo(0, 0);
+}
+
+// ---------- storage ----------
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (_) { /* fall through to a fresh state */ }
+  return E.emptyState();
+}
+let state = load();
+function save() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+}
+
+// ---------- content ----------
+async function loadContent() {
+  index = await (await fetch("content/index.json")).json();
+  for (const m of index.moves.filter((m) => m.available)) {
+    moves[m.id] = await (await fetch(`content/${m.file}`)).json();
+  }
+}
+
+function findDrill(drillId) {
+  for (const m of Object.values(moves)) {
+    const d = m.drills.find((x) => x.id === drillId);
+    if (d) return { move: m, drill: d };
+  }
+  return null;
+}
+
+// ---------- drill renderer ----------
+// Renders one drill and calls onDone({ correct, confidence, reason }) when the learner continues.
+function renderDrill(drill, { phase, stageLabel, requireReason = false, onDone }) {
+  const scored = phase !== "cold";
+  let chosen = null;
+  let confidence = null;
+  const wrap = el("section", { class: "drill", "aria-labelledby": "drill-prompt" });
+
+  if (stageLabel) wrap.append(el("p", { class: "stage", text: stageLabel }));
+  if (drill.steps) {
+    wrap.append(el("ol", { class: "steps" }, drill.steps.map((s) => el("li", {}, el("span", { class: "step-label", text: s.label }), s.text))));
+  }
+  wrap.append(el("p", { class: "stem", text: drill.stem }));
+  wrap.append(el("p", { class: "prompt", id: "drill-prompt", text: drill.prompt }));
+
+  const submit = el("button", { class: "btn", type: "button", disabled: true, text: "Check my answer" });
+  const reasonBox = requireReason ? el("textarea", { id: "reason", "aria-describedby": "reason-hint" }) : null;
+  const ready = () => {
+    const answered = drill.type === "choice" ? chosen !== null : (answerInput.value.trim().length >= 10);
+    const reasonOk = !reasonBox || reasonBox.value.trim().length >= 15;
+    submit.disabled = !(answered && (!scored || confidence !== null) && reasonOk);
+  };
+
+  let optionButtons = [];
+  let answerInput = null;
+  if (drill.type === "choice") {
+    const group = el("div", { class: "options", role: "group", "aria-label": "Answer options" });
+    optionButtons = drill.options.map((o) => {
+      const b = el("button", { class: "option", type: "button", "aria-pressed": "false", "data-id": o.id }, el("span", { class: "key", text: o.id }), el("span", { text: o.text }));
+      b.addEventListener("click", () => {
+        chosen = o.id;
+        optionButtons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        ready();
+      });
+      return b;
+    });
+    group.append(...optionButtons);
+    wrap.append(group);
+  } else if (drill.type === "text") {
+    answerInput = el("textarea", { id: "answer" });
+    answerInput.addEventListener("input", ready);
+    wrap.append(el("label", { for: "answer", text: "Your answer" }), answerInput);
+  } else if (drill.type === "number") {
+    answerInput = el("input", { id: "answer", type: "number", inputmode: "decimal" });
+    answerInput.addEventListener("input", ready);
+    wrap.append(el("label", { for: "answer", text: "Your estimate" }), answerInput);
+  }
+
+  if (reasonBox) {
+    reasonBox.addEventListener("input", ready);
+    wrap.append(
+      el("label", { for: "reason" }, "Why? ", el("span", { class: "hint", id: "reason-hint", text: "Explain your choice in a sentence before you check it." })),
+      reasonBox,
+    );
+  }
+
+  if (scored) {
+    const chips = E.CONFIDENCE_LEVELS.map((c) => {
+      const b = el("button", { class: "chip", type: "button", "aria-pressed": "false", text: c.label });
+      b.addEventListener("click", () => {
+        confidence = c.value;
+        chips.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        ready();
+      });
+      return b;
+    });
+    wrap.append(el("div", { class: "confidence", role: "group", "aria-labelledby": "conf-label" }, el("span", { id: "conf-label", class: "prompt", text: "How sure are you?" }), el("div", { class: "row" }, chips)));
+  }
+
+  const result = el("div", { "aria-live": "polite" });
+  const actions = el("div", { class: "actions" }, submit);
+  wrap.append(actions, result);
+
+  submit.addEventListener("click", () => {
+    submit.remove();
+    optionButtons.forEach((b) => (b.disabled = true));
+    if (answerInput) answerInput.readOnly = true;
+    if (reasonBox) reasonBox.readOnly = true;
+    wrap.querySelectorAll(".chip").forEach((b) => (b.disabled = true));
+    const reason = reasonBox ? reasonBox.value.trim() : null;
+
+    if (drill.type === "choice") {
+      const pick = drill.options.find((o) => o.id === chosen);
+      const best = drill.options.find((o) => o.correct);
+      optionButtons.forEach((b) => {
+        const id = b.dataset.id;
+        if (id === best.id) b.classList.add("is-right");
+        else if (id === chosen) b.classList.add("is-wrong");
+      });
+      showFeedback(result, drill, pick.correct, [
+        el("p", {}, el("strong", { text: `You chose ${pick.id}. ` }), pick.feedback),
+        pick.correct ? null : el("p", {}, el("strong", { text: `Best answer: ${best.id}. ` }), best.feedback),
+        allOptions(drill),
+      ], { correct: pick.correct, confidence, reason, chosenText: `${pick.id}. ${pick.text}` }, onDone);
+    } else if (drill.type === "text") {
+      const ticks = drill.checklist.map((c, i) => el("input", { type: "checkbox", id: `ck${i}` }));
+      const mark = el("button", { class: "btn", type: "button", text: "Mark my answer" });
+      result.append(
+        el("div", { class: "card" },
+          el("p", { class: "prompt", text: "A model answer" }),
+          el("p", { text: drill.model }),
+          el("p", { class: "prompt", text: "Tick what your answer included:" }),
+          el("div", { class: "checklist" }, drill.checklist.map((c, i) => el("label", { for: `ck${i}` }, ticks[i], c))),
+          el("div", { class: "actions" }, mark)));
+      mark.addEventListener("click", () => {
+        mark.remove();
+        ticks.forEach((t) => (t.disabled = true));
+        const got = ticks.filter((t) => t.checked).length;
+        const ok = E.scoreText(drill, ticks.filter((t) => t.checked));
+        showFeedback(result, drill, ok, [el("p", { text: `${got} of ${drill.checklist.length}. ${drill.passMark} or more is a pass, and all ${drill.checklist.length} is the habit.` })], { correct: ok, confidence, reason, chosenText: answerInput.value.trim() }, onDone);
+      });
+    } else if (drill.type === "number") {
+      const ok = E.scoreNumber(drill, answerInput.value);
+      showFeedback(result, drill, ok, [el("p", { text: drill.feedback })], { correct: ok, confidence, reason, chosenText: answerInput.value }, onDone);
+    }
+  });
+
+  return wrap;
+}
+
+function allOptions(drill) {
+  return el("details", {}, el("summary", { text: "Why each option is right or wrong" }),
+    drill.options.map((o) => el("p", {}, el("strong", { text: `${o.id}. ` }), o.feedback)));
+}
+
+function showFeedback(target, drill, correct, body, outcome, onDone) {
+  const sources = (drill.sources || []).length
+    ? el("p", { class: "small" }, "Sources: ", drill.sources.flatMap((s, i) => [i ? ", " : "", el("a", { href: s.url, target: "_blank", rel: "noopener", text: s.label })]))
+    : null;
+  const talk = drill.type === "choice" ? talkButton(drill, outcome) : null;
+  const next = el("button", { class: "btn", type: "button", text: "Continue" });
+  next.addEventListener("click", () => onDone(outcome));
+  target.append(
+    el("div", { class: `feedback ${correct ? "right" : "wrong"}` },
+      el("p", { class: "verdict", text: correct ? "Right" : "Not quite" }),
+      body,
+      drill.takeaway ? el("p", { class: "takeaway", text: drill.takeaway }) : null,
+      sources,
+      el("div", { class: "actions" }, next, talk)));
+  next.focus();
+}
+
+function talkButton(drill, outcome) {
+  const b = el("button", { class: "btn secondary", type: "button", text: "Talk it through with your AI" });
+  b.addEventListener("click", async () => {
+    const text = E.talkItThroughPrompt(drill, outcome.chosenText, outcome.reason);
+    try {
+      await navigator.clipboard.writeText(text);
+      b.textContent = "Prompt copied: paste it into your AI";
+    } catch (_) {
+      b.replaceWith(el("textarea", { readonly: true, "aria-label": "Prompt to copy" }, text));
+    }
+  });
+  return b;
+}
+
+// ---------- screens ----------
+function home() {
+  const due = E.dueReviews(state).length;
+  const days = E.streak(state.sessionDays);
+  show(
+    el("h1", { text: "Think clearly about what you read, hear and ask AI." }),
+    el("p", { class: "muted", text: "Each move is one question worth asking. You learn it by trying real cases, seeing why each answer is right or wrong, and practising until you get four of your last five right. About 15 minutes a day." }),
+    days ? el("p", { class: "small", text: `You've practised ${days} day${days === 1 ? "" : "s"} in a row.` }) : null,
+    due ? el("div", { class: "card" }, el("p", { text: `${due} review case${due === 1 ? " is" : "s are"} due.` }), el("a", { class: "btn", href: "#/review", text: "Do your review" })) : null,
+    el("h2", { text: "The moves" }),
+    index.moves.map((m) => {
+      const ms = state.moves[m.id];
+      const status = !m.available ? "Coming soon" : !ms ? "Not started" : ms.completedAt ? "Done" : "In progress";
+      return el(m.available ? "a" : "div", { class: "card move-card", href: m.available ? `#/move/${m.id}` : null, "aria-disabled": m.available ? null : "true" },
+        el("span", { class: "label", text: `Move ${m.number} · ${status}` }),
+        el("span", { class: "title", text: ` ${m.title}` }),
+        el("p", { class: "muted", text: m.question }));
+    }),
+  );
+}
+
+function lesson(moveId) {
+  const move = moves[moveId];
+  if (!move) return home();
+  const ms = E.moveState(state, moveId);
+  const header = el("p", { class: "stage", text: `Move ${move.number} · ${move.title}` });
+
+  if (ms.stage === "cold") {
+    return show(header,
+      el("h1", { text: "Try this first" }),
+      el("p", { class: "muted", text: "This one isn't scored. It shows you what the move is for." }),
+      renderDrill(move.cold, { phase: "cold", onDone: (o) => {
+        E.recordAttempt(state, { move, drill: move.cold, correct: o.correct, confidence: null, phase: "cold" });
+        ms.stage = "worked"; save(); lesson(moveId);
+      } }));
+  }
+
+  if (ms.stage === "worked") {
+    const go = el("button", { class: "btn", type: "button", text: "Try one with me" });
+    go.addEventListener("click", () => { ms.stage = "half"; save(); lesson(moveId); });
+    return show(header,
+      el("h1", { text: move.question }),
+      el("p", { text: move.why }),
+      el("div", { class: "card" }, el("p", { class: "prompt", text: "The quick check" }), el("p", { text: move.check })),
+      el("h2", { text: "Worked example" }),
+      el("p", { class: "stem", text: move.worked.stem }),
+      el("ol", { class: "steps" }, move.worked.steps.map((s) => el("li", {}, el("span", { class: "step-label", text: s.label }), s.text))),
+      el("div", { class: "actions" }, go));
+  }
+
+  if (ms.stage === "half") {
+    return show(header,
+      el("h1", { text: "Half done: you finish it" }),
+      renderDrill(move.halfWorked, { phase: "guided", onDone: (o) => {
+        E.recordAttempt(state, { move, drill: move.halfWorked, correct: o.correct, confidence: o.confidence, phase: "guided" });
+        ms.stage = "practice"; save(); lesson(moveId);
+      } }));
+  }
+
+  if (ms.stage === "practice") {
+    if (E.practiceFinished(ms)) { ms.stage = "mission"; save(); return lesson(moveId); }
+    const drill = E.pickPracticeDrill(move, state);
+    if (!drill) { ms.stage = "mission"; save(); return lesson(moveId); }
+    const meter = el("div", { class: "meter", "aria-label": `Last ${E.MASTERY_WINDOW}: ${ms.recent.slice(-E.MASTERY_WINDOW).filter(Boolean).length} right` },
+      Array.from({ length: E.MASTERY_WINDOW }, (_, i) => {
+        const r = ms.recent.slice(-E.MASTERY_WINDOW)[i];
+        return el("span", { class: r === true ? "r" : r === false ? "w" : "" });
+      }));
+    return show(header,
+      el("p", { class: "small muted", text: `Practice ${ms.practiceCount + 1} · aim for ${E.MASTERY_NEEDED} right of your last ${E.MASTERY_WINDOW}` }),
+      meter,
+      renderDrill(drill, { phase: "practice", requireReason: E.needsReason(ms.practiceCount), onDone: (o) => {
+        E.recordAttempt(state, { move, drill, correct: o.correct, confidence: o.confidence, phase: "practice", reason: o.reason });
+        save(); lesson(moveId);
+      } }));
+  }
+
+  if (ms.stage === "mission" || ms.stage === "done") {
+    const mastered = E.isMastered(ms.recent, ms.levels);
+    const tick = el("input", { type: "checkbox", id: "mission", checked: ms.missionDone || null });
+    const note = el("textarea", { id: "mission-note", "aria-label": "What happened" }, ms.missionNote || "");
+    const saveMission = el("button", { class: "btn", type: "button", text: "Save" });
+    saveMission.addEventListener("click", () => {
+      ms.missionDone = tick.checked; ms.missionNote = note.value.trim();
+      if (mastered && !ms.completedAt) ms.completedAt = Date.now();
+      ms.stage = "done"; save(); location.hash = "#/";
+    });
+    const more = el("button", { class: "btn secondary", type: "button", text: "Practise more" });
+    more.addEventListener("click", () => { ms.practiceCount = 0; ms.stage = "practice"; save(); lesson(moveId); });
+    return show(header,
+      el("h1", { text: mastered ? "Move learned" : "Good work. Come back tomorrow" }),
+      el("p", { text: mastered
+        ? `You got ${E.MASTERY_NEEDED} of your last ${E.MASTERY_WINDOW} right. Review cases will come back over the next week to make it stick.`
+        : "You've done 15 practice cases today. Mastery comes faster after a night's sleep: come back tomorrow and pick up where you left off." }),
+      el("h2", { text: "Your real-life mission" }),
+      el("p", { text: move.mission }),
+      el("div", { class: "checklist" }, el("label", { for: "mission" }, tick, "I did it")),
+      el("label", { for: "mission-note" }, "What happened? ", el("span", { class: "hint", text: "One line is enough." })),
+      note,
+      el("div", { class: "actions" }, saveMission, more));
+  }
+}
+
+function review() {
+  const due = E.dueReviews(state);
+  if (!due.length) return show(el("h1", { text: "No reviews due" }), el("p", { text: "Nothing to review right now. Reviews come back 1, 3 and 7 days after you practise." }), el("a", { class: "btn", href: "#/", text: "Back to the moves" }));
+  const item = findDrill(due[0].drillId);
+  if (!item) { state.review = state.review.filter((r) => r !== due[0]); save(); return review(); }
+  show(el("p", { class: "stage", text: `Review · ${due.length} due` }),
+    renderDrill(item.drill, { phase: "review", onDone: (o) => {
+      E.recordAttempt(state, { move: item.move, drill: item.drill, correct: o.correct, confidence: o.confidence, phase: "review" });
+      save(); review();
+    } }));
+}
+
+function pct(x) { return x === null ? "–" : `${Math.round(x * 100)}%`; }
+
+function progress() {
+  const cal = E.calibration(state.attempts);
+  const gap = E.confidenceGap(state.attempts);
+  const scored = state.attempts.filter((a) => a.phase !== "cold");
+  const code = el("textarea", { readonly: true, "aria-label": "Your progress code" }, E.exportCode(state));
+  const importBox = el("textarea", { "aria-label": "Paste a progress code" });
+  const importBtn = el("button", { class: "btn secondary", type: "button", text: "Load this progress" });
+  const msg = el("p", { "aria-live": "polite" });
+  importBtn.addEventListener("click", () => {
+    try { state = E.importCode(importBox.value); save(); msg.textContent = "Progress loaded."; }
+    catch (e) { msg.textContent = "That code didn't work. Check you copied all of it."; }
+  });
+  const reset = el("button", { class: "btn secondary", type: "button", text: "Start again from scratch" });
+  reset.addEventListener("click", () => {
+    if (reset.dataset.armed) { state = E.emptyState(); save(); location.hash = "#/"; return; }
+    reset.dataset.armed = "1"; reset.textContent = "Tap again to erase all progress";
+  });
+
+  show(el("h1", { text: "Your progress" }),
+    el("p", { text: `${scored.length} cases answered, ${scored.filter((a) => a.correct).length} right.` }),
+    el("h2", { text: "How well your confidence matches your accuracy" }),
+    el("p", { class: "muted", text: "When you say you're certain, you should be right nearly every time. When you're guessing, you'll often be wrong. Big gaps show where to slow down." }),
+    el("table", {},
+      el("thead", {}, el("tr", {}, el("th", { text: "When you said" }), el("th", { text: "Cases" }), el("th", { text: "You were right" }))),
+      el("tbody", {}, cal.map((c) => el("tr", {}, el("td", { text: `${c.label} (${pct(c.value)})` }), el("td", { text: String(c.count) }), el("td", { text: pct(c.accuracy) }))))),
+    gap === null ? el("p", { class: "muted", text: `After ${E.MIN_FOR_GAP} answers you'll see whether you tend to be over- or under-confident.` }) : el("p", { text: gap > 0.05 ? `Overall you were ${pct(gap)} more confident than accurate.` : gap < -0.05 ? `Overall you were ${pct(-gap)} less confident than your accuracy deserves.` : "Overall your confidence matches your accuracy well." }),
+    el("h2", { text: "Move to another device" }),
+    el("p", { class: "muted small", text: "Your progress is stored only on this device. Copy this code and paste it on another device to carry it over." }),
+    code,
+    importBox, el("div", { class: "actions" }, importBtn, reset), msg);
+}
+
+function about() {
+  show(el("h1", { text: "About this course" }),
+    el("p", { text: "Critical thinking, here, means deciding what to believe or do by checking the reasons and evidence behind a claim, considering what else could be true, and holding your conclusion only as firmly as the evidence allows, plus the habit of doing this when it matters." }),
+    el("p", { text: "You learn it by doing: a solved example, a half-solved one, then practice with feedback on every answer. Every case in these drills is made up for practice unless it names a source." }),
+    el("h2", { text: "Privacy" }),
+    el("p", { text: "No sign-up. Your answers and progress are stored only in this browser." }));
+}
+
+function route() {
+  const [, page, id] = (location.hash || "#/").split("/");
+  if (page === "move") return lesson(id);
+  if (page === "review") return review();
+  if (page === "progress") return progress();
+  if (page === "about") return about();
+  return home();
+}
+
+loadContent().then(() => {
+  window.addEventListener("hashchange", route);
+  route();
+}).catch(() => show(el("h1", { text: "Something went wrong loading the course" }), el("p", { text: "Please refresh the page." })));
