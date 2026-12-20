@@ -222,12 +222,14 @@ function home() {
   const due = E.dueReviews(state).length;
   const days = E.streak(state.sessionDays);
   show(
+    el("p", { class: "stage", text: "Critical thinking, practised" }),
     el("h1", { text: "Think clearly about what you read, hear and ask AI." }),
     el("p", { class: "muted", text: "Each move is one question worth asking. You learn it by trying real cases, seeing why each answer is right or wrong, and practising until you get four of your last five right. About 15 minutes a day." }),
     days ? el("p", { class: "small", text: `You've practised ${days} day${days === 1 ? "" : "s"} in a row.` }) : null,
     checkCard(),
     due ? el("div", { class: "card" }, el("p", { text: `${due} review case${due === 1 ? " is" : "s are"} due.` }), el("a", { class: "btn", href: "#review", text: "Do your review" })) : null,
     el("h2", { text: "The moves" }),
+    el("p", { class: "muted small", text: "Each move is one critical thinking question, practised until it's a habit." }),
     index.moves.map((m) => {
       const ms = state.moves[m.id];
       const status = !m.available ? "Coming soon" : !ms ? "Not started" : ms.completedAt ? "Done" : "In progress";
@@ -286,9 +288,10 @@ function welcome() {
   skip.addEventListener("click", () => { E.checkForms(state); state.checks.skipped = true; done("#home"); });
   const step = (n, title, text) => el("li", {}, el("span", { class: "step-label", text: `${n}. ${title}` }), text);
   show(
-    el("p", { class: "stage", text: "Welcome" }),
-    el("h1", { text: "Get better at deciding what to believe." }),
-    el("p", { text: "Every day you meet claims: in adverts, headlines, group chats, at work, and more and more in answers from AI. This course trains a handful of questions that help you tell a good reason from a bad one, so you can decide what to believe, and what to do, with fewer regrets." }),
+    el("p", { class: "stage", text: "A hands-on critical thinking course" }),
+    el("h1", { text: "Critical thinking for everyday life, and for using AI." }),
+    el("p", { text: "Critical thinking means deciding what to believe or do by checking the reasons and evidence behind a claim, considering what else could be true, and holding your conclusion only as firmly as the evidence allows." }),
+    el("p", { text: "Every day you meet claims: in adverts, headlines, group chats, at work, and more and more in answers from AI. This course turns critical thinking into a few practical habits you can use on any of them, with no theory to memorise." }),
     el("div", { class: "card" },
       el("p", { class: "prompt", text: "Why now" }),
       el("p", { class: "muted", text: "AI answers always sound confident, whether they're right or not. The habit that protects you is the same one that works on people: ask how they'd know, what's missing, and what else could explain it." })),
@@ -299,7 +302,8 @@ function welcome() {
       step(2, "Watch one solved", "A worked example, step by step, then a half-solved one that you finish."),
       step(3, "Practise with feedback", "Short cases. After each answer you see why every option is right or wrong. You're done when you get 4 of your last 5 right."),
       step(4, "Use it for real", "A small mission for your day, and review cases that come back over the next week so it sticks.")),
-    el("h2", { text: "What you'll practise" }),
+    el("h2", { text: "The moves" }),
+    el("p", { text: "The course is built around \"moves\". A move is one question you learn to ask, practised until you ask it without thinking, like a move in a sport. Each move is a short lesson of its own." }),
     el("div", {}, index.moves.filter((m) => m.available).map((m) =>
       el("p", {}, el("strong", { text: `${m.title}. ` }), m.question))),
     el("p", { class: "muted", text: "Then you bring them together in eight cases about using AI well." }),
