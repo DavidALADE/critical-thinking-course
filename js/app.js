@@ -148,7 +148,7 @@ function renderDrill(drill, { phase, stageLabel, requireReason = false, onDone }
       });
       showFeedback(result, drill, pick.correct, [
         el("p", {}, el("strong", { text: `You chose ${pick.id}. ` }), pick.feedback),
-        pick.correct ? null : el("p", {}, el("strong", { text: `Best answer: ${best.id}. ` }), best.feedback),
+        pick.correct ? null : el("p", {}, el("strong", { text: `Best answer: ${best.id}. ` }), best.feedback.replace(/^Right\.\s*/, "")),
         allOptions(drill),
       ], { correct: pick.correct, confidence, reason, chosenText: `${pick.id}. ${pick.text}` }, onDone);
     } else if (drill.type === "text") {
@@ -221,12 +221,12 @@ function home() {
     el("h1", { text: "Think clearly about what you read, hear and ask AI." }),
     el("p", { class: "muted", text: "Each move is one question worth asking. You learn it by trying real cases, seeing why each answer is right or wrong, and practising until you get four of your last five right. About 15 minutes a day." }),
     days ? el("p", { class: "small", text: `You've practised ${days} day${days === 1 ? "" : "s"} in a row.` }) : null,
-    due ? el("div", { class: "card" }, el("p", { text: `${due} review case${due === 1 ? " is" : "s are"} due.` }), el("a", { class: "btn", href: "#/review", text: "Do your review" })) : null,
+    due ? el("div", { class: "card" }, el("p", { text: `${due} review case${due === 1 ? " is" : "s are"} due.` }), el("a", { class: "btn", href: "#review", text: "Do your review" })) : null,
     el("h2", { text: "The moves" }),
     index.moves.map((m) => {
       const ms = state.moves[m.id];
       const status = !m.available ? "Coming soon" : !ms ? "Not started" : ms.completedAt ? "Done" : "In progress";
-      return el(m.available ? "a" : "div", { class: "card move-card", href: m.available ? `#/move/${m.id}` : null, "aria-disabled": m.available ? null : "true" },
+      return el(m.available ? "a" : "div", { class: "card move-card", href: m.available ? `#move-${m.id}` : null, "aria-disabled": m.available ? null : "true" },
         el("span", { class: "label", text: `Move ${m.number} · ${status}` }),
         el("span", { class: "title", text: ` ${m.title}` }),
         el("p", { class: "muted", text: m.question }));
@@ -298,7 +298,7 @@ function lesson(moveId) {
     saveMission.addEventListener("click", () => {
       ms.missionDone = tick.checked; ms.missionNote = note.value.trim();
       if (mastered && !ms.completedAt) ms.completedAt = Date.now();
-      ms.stage = "done"; save(); location.hash = "#/";
+      ms.stage = "done"; save(); location.hash = "#home";
     });
     const more = el("button", { class: "btn secondary", type: "button", text: "Practise more" });
     more.addEventListener("click", () => { ms.practiceCount = 0; ms.stage = "practice"; save(); lesson(moveId); });
@@ -318,7 +318,7 @@ function lesson(moveId) {
 
 function review() {
   const due = E.dueReviews(state);
-  if (!due.length) return show(el("h1", { text: "No reviews due" }), el("p", { text: "Nothing to review right now. Reviews come back 1, 3 and 7 days after you practise." }), el("a", { class: "btn", href: "#/", text: "Back to the moves" }));
+  if (!due.length) return show(el("h1", { text: "No reviews due" }), el("p", { text: "Nothing to review right now. Reviews come back 1, 3 and 7 days after you practise." }), el("a", { class: "btn", href: "#home", text: "Back to the moves" }));
   const item = findDrill(due[0].drillId);
   if (!item) { state.review = state.review.filter((r) => r !== due[0]); save(); return review(); }
   show(el("p", { class: "stage", text: `Review · ${due.length} due` }),
@@ -344,7 +344,7 @@ function progress() {
   });
   const reset = el("button", { class: "btn secondary", type: "button", text: "Start again from scratch" });
   reset.addEventListener("click", () => {
-    if (reset.dataset.armed) { state = E.emptyState(); save(); location.hash = "#/"; return; }
+    if (reset.dataset.armed) { state = E.emptyState(); save(); location.hash = "#home"; return; }
     reset.dataset.armed = "1"; reset.textContent = "Tap again to erase all progress";
   });
 
@@ -371,8 +371,9 @@ function about() {
 }
 
 function route() {
-  const [, page, id] = (location.hash || "#/").split("/");
-  if (page === "move") return lesson(id);
+  const hash = location.hash.replace(/^#/, "");
+  if (hash.startsWith("move-")) return lesson(hash.slice(5));
+  const page = hash;
   if (page === "review") return review();
   if (page === "progress") return progress();
   if (page === "about") return about();

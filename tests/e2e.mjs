@@ -83,7 +83,7 @@ try {
   await page.getByText("Move 1 · Done").waitFor();
 
   // Progress page shows calibration and survives a reload.
-  await page.goto(`http://localhost:${PORT}/#/progress`);
+  await page.goto(`http://localhost:${PORT}/#progress`);
   await page.getByRole("heading", { name: "Your progress" }).waitFor();
   await page.reload();
   await page.getByText(/cases answered, \d+ right/).waitFor();
