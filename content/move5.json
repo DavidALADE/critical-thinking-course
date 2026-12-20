@@ -99,7 +99,7 @@
         "text": "They probably mean well. But whoever wrote the original might be a scammer, who gains a great deal."
       }
     ],
-    "prompt": "Now the last step. What's the best way to check?",
+    "prompt": "What's the safest way to check whether this is real?",
     "options": [
       {
         "id": "A",
@@ -154,7 +154,7 @@
         },
         {
           "id": "C",
-          "text": "Would the cousin's job at the council give them a way to know?",
+          "text": "Whether the cousin's job would give them a way to know.",
           "correct": true,
           "feedback": "Right. \"Works at the council\" could mean the waste team or the library. The question is whether they'd actually know about bin plans."
         },
@@ -253,9 +253,9 @@
       "options": [
         {
           "id": "A",
-          "text": "Read its \"About us\" page.",
+          "text": "Read more articles on the site to judge its tone.",
           "correct": false,
-          "feedback": "Useful, but the About page is written by the site itself. Professional fact-checkers leave the site and see what others say."
+          "feedback": "The site's own pages show you what it wants you to see. Fact-checkers leave the site first and see what others say about it."
         },
         {
           "id": "B",
@@ -328,9 +328,9 @@
       "options": [
         {
           "id": "A",
-          "text": "Whether they're paid commission on that fund.",
+          "text": "Whether they earn more, or their firm does, if you pick that fund.",
           "correct": true,
-          "feedback": "Right. Commission means the adviser gains from this choice, which could tilt the advice. You can ask directly."
+          "feedback": "Right. If the adviser or their firm gains from this particular choice, the advice could be tilted. You can ask directly whether they're independent and how they're paid."
         },
         {
           "id": "B",
@@ -360,7 +360,7 @@
       "difficulty": 3,
       "sound": true,
       "fictional": true,
-      "stem": "A study paid for by a dairy company found that milk helps keep bones strong. Since then, three university teams with no industry funding repeated the study and found the same.",
+      "stem": "A study paid for by the maker of a sleep supplement found it helped people fall asleep faster. Since then, three university teams with no industry funding repeated the study and found the same.",
       "prompt": "How much should the dairy funding worry you now?",
       "options": [
         {
@@ -408,9 +408,9 @@
         },
         {
           "id": "B",
-          "text": "Search for the image to see where and when it first appeared.",
+          "text": "Screenshot it and search for the image to see where it first appeared.",
           "correct": true,
-          "feedback": "Right. Old or foreign footage is often reshared with a new caption. A reverse image search shows where it came from first."
+          "feedback": "Right. Old or foreign footage is often reshared with a new caption. A reverse image search on a screenshot (for example with Google Lens or TinEye) shows where it came from first."
         },
         {
           "id": "C",
@@ -531,9 +531,9 @@
         },
         {
           "id": "D",
-          "text": "How would this person know, and why won't they be named?",
+          "text": "How this person would know, and what they gain from it.",
           "correct": true,
-          "feedback": "Right. \"Close to\" could mean an adviser or a rival. Unnamed sources can be right, but you can't check how they'd know."
+          "feedback": "Right. \"Close to\" could mean an adviser or a rival with a reason to spread it. Unnamed sources can be right, but you can't check how they'd know, so wait for confirmation."
         }
       ],
       "takeaway": "With unnamed sources, ask how they'd know and why they're hidden. Then wait for confirmation.",
@@ -769,7 +769,7 @@
       "difficulty": 2,
       "sound": true,
       "fictional": true,
-      "stem": "You ask an AI to convert 5 miles to kilometres. It says about 8 km, and shows its working: 5 × 1.609 = 8.05.",
+      "stem": "You ask an AI to convert 5 miles to kilometres. It says about 8 km, and shows its working: 5 × 1.609 = 8.045.",
       "prompt": "How much checking does this need?",
       "options": [
         {

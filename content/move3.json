@@ -103,7 +103,7 @@
         "text": "The weather, payday, a local event, a new dish on the menu, or just a normal good week."
       }
     ],
-    "prompt": "Now pick the check that would best tell whether the music made the difference.",
+    "prompt": "Which check would best tell whether the music made the difference?",
     "options": [
       {
         "id": "A",
@@ -158,7 +158,7 @@
         },
         {
           "id": "C",
-          "text": "Families who make sure children eat breakfast may also help in other ways, such as with sleep and homework.",
+          "text": "Families who make sure of breakfast may also help with sleep and homework.",
           "correct": true,
           "feedback": "Right. Breakfast could be a sign of an organised, supportive home, and that home could be what raises results."
         },
@@ -275,9 +275,9 @@
         },
         {
           "id": "D",
-          "text": "Whether staff took fewer sick days after starting the app, compared with similar staff who didn't start it.",
+          "text": "Sick days before and after starting the app, against similar staff who didn't.",
           "correct": true,
-          "feedback": "Right. This compares people with themselves before and after, and against similar people over the same time. It deals with the rival that healthier people choose the app."
+          "feedback": "Right. This compares people with themselves before and after, and against similar people over the same time. It still can't fully rule out that keener staff choose the app; offering it to a random half of staff would be the cleanest test."
         }
       ],
       "takeaway": "A good test compares like with like: the same people before and after, against similar people who didn't change.",
@@ -418,7 +418,7 @@
         },
         {
           "id": "C",
-          "text": "None of these: the random, blind split rules them out.",
+          "text": "None of these: the random, blind split makes them very unlikely.",
           "correct": true,
           "feedback": "Right. Random assignment makes the groups alike in everything but the vaccine, and blinding stops behaviour changing. 10 against 90 is far too big a gap for chance."
         },
@@ -486,9 +486,9 @@
         },
         {
           "id": "B",
-          "text": "Teachers sometimes move students.",
+          "text": "Front rows are closer to the board, so students there can see better.",
           "correct": false,
-          "feedback": "That might weaken the pattern but doesn't explain it."
+          "feedback": "That's a way sitting at the front might help, so it supports the claim rather than offering another explanation."
         },
         {
           "id": "C",
@@ -588,7 +588,7 @@
       "sound": false,
       "fictional": true,
       "stem": "\"Children who read a lot have bigger vocabularies. So reading builds vocabulary.\"",
-      "prompt": "Which explanation runs the other way?",
+      "prompt": "Which explanation turns cause and effect around?",
       "options": [
         {
           "id": "A",
@@ -661,7 +661,7 @@
       "difficulty": 3,
       "sound": false,
       "fictional": true,
-      "stem": "A town of 2,000 people had 6 cases of a rare cancer this year. The national average for a town that size is 2. Residents blame a new phone mast.",
+      "stem": "A town of 50,000 people had 6 cases of a rare cancer this year, where about 2 would be expected. Residents blame a new phone mast.",
       "prompt": "What should you ask first?",
       "options": [
         {
@@ -784,9 +784,9 @@
         },
         {
           "id": "B",
-          "text": "Whether visits from email and social media dropped in March too.",
+          "text": "Check whether visits from email and social media dropped in March too.",
           "correct": true,
-          "feedback": "Right. A Google update would only cut visits from Google searches. If other sources dropped too, something else is going on."
+          "feedback": "Right. A Google update would only cut visits from Google searches. If only search visits fell, that fits the AI's explanation; if visits fell everywhere, something else is going on."
         },
         {
           "id": "C",
@@ -821,9 +821,9 @@
         },
         {
           "id": "B",
-          "text": "Which hospital is bigger.",
+          "text": "Whether Hospital A's figures cover a longer period.",
           "correct": false,
-          "feedback": "Size alone doesn't explain a higher death rate."
+          "feedback": "A longer period means more deaths in total, but a death rate already allows for that, so it doesn't explain a higher rate."
         },
         {
           "id": "C",
@@ -865,7 +865,7 @@
       "difficulty": 3,
       "sound": true,
       "fictional": true,
-      "stem": "A factory picked half its machines by coin toss and switched them to a new oil. Workers weren't told which machines had it. Over three months, those machines broke down 40% less than the others.",
+      "stem": "A factory picked 100 of its 200 machines by coin toss and switched them to a new oil. Workers weren't told which had it. Over three months, the new-oil machines had 30 breakdowns; the others had 50.",
       "prompt": "Which other explanation is most worth worrying about?",
       "options": [
         {
@@ -888,9 +888,9 @@
         },
         {
           "id": "D",
-          "text": "None of these: the design rules them out.",
+          "text": "None of these: the design makes them very unlikely.",
           "correct": true,
-          "feedback": "Right. The coin toss makes the groups alike, the same three months cover both groups, and workers didn't know which was which."
+          "feedback": "Right. The coin toss makes the groups alike, both ran over the same three months, workers didn't know which was which, and 30 against 50 across 100 machines each is unlikely to be chance alone."
         }
       ],
       "takeaway": "Random choice, same time period, nobody knowing: those three features rule out most rivals."
@@ -909,7 +909,7 @@
           "id": "A",
           "text": "None stands out: the timing, avoiding them and the test all agree.",
           "correct": true,
-          "feedback": "Right. Repeated quick reactions, no reaction without peanuts, and a positive test all point the same way."
+          "feedback": "Right. Repeated quick reactions, no reaction without peanuts, and a positive test all point the same way. (Allergy tests alone can give false positives; it's the three together that make the case. Swelling like this needs a doctor's advice.)"
         },
         {
           "id": "B",

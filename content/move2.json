@@ -35,7 +35,7 @@
     "options": [
       {
         "id": "A",
-        "text": "That people go there because of the coffee, not because of where it is, the price or the seats.",
+        "text": "That people go there for the coffee, not the location or the prices.",
         "correct": true,
         "feedback": "Right. A queue shows the place is popular. It only shows the coffee is good if the coffee is why people come."
       },
@@ -115,7 +115,7 @@
       },
       {
         "id": "C",
-        "text": "Lorries are a big enough part of town traffic that removing them speeds things up.",
+        "text": "Lorries slow town traffic enough that removing them helps.",
         "correct": true,
         "feedback": "Right. Turn it round: \"Lorries make little difference to town traffic.\" Then the bypass won't cut journey times, and the argument falls apart."
       },
@@ -154,7 +154,7 @@
         },
         {
           "id": "C",
-          "text": "That processor speed is what matters for how you'll use it.",
+          "text": "That processor speed matters most for your use.",
           "correct": true,
           "feedback": "Right. The reason is about speed; the advice is about what you should buy. The link is that speed is what you need. For email and streaming, it probably isn't."
         },
@@ -185,7 +185,7 @@
         },
         {
           "id": "B",
-          "text": "That you can't get an A in maths without studying hard.",
+          "text": "That an A needs hard study.",
           "correct": true,
           "feedback": "Right. \"Must have\" only follows if there's no other route to an A, such as talent, an easy test or having learned it before."
         },
@@ -271,7 +271,7 @@
         },
         {
           "id": "D",
-          "text": "That the people who rated it like the same things in a restaurant as they do.",
+          "text": "That the people who rated it like the same things in a restaurant as the speaker does.",
           "correct": true,
           "feedback": "Right. A high rating tells you that other people enjoyed it. It only predicts your enjoyment if your tastes are like theirs."
         }
@@ -365,15 +365,15 @@
       "options": [
         {
           "id": "A",
-          "text": "People would actually use the library between 7pm and 9pm.",
+          "text": "People would use the library after 7pm.",
           "correct": true,
           "feedback": "Right. Turn it round: \"Nobody would come after 7pm.\" Then staying open later achieves nothing. A busy last hour hints at demand, but it doesn't prove it continues."
         },
         {
           "id": "B",
-          "text": "The last hour is busy because people can't come earlier in the day.",
+          "text": "Most people who come in the last hour come straight from work.",
           "correct": false,
-          "feedback": "Tempting, because it explains the busy hour. But turn it round: people may come at 6pm for other reasons and still want to come at 8pm. The argument survives, so it doesn't need this."
+          "feedback": "That says who comes, not whether anyone would use 7pm to 9pm. Turn it round and the argument isn't sunk, so it isn't needed."
         },
         {
           "id": "C",
@@ -408,7 +408,7 @@
         },
         {
           "id": "B",
-          "text": "The new people will speed the work up, not slow it down while they learn the project.",
+          "text": "The new people will speed the work up rather than slow it down.",
           "correct": true,
           "feedback": "Right. Turn it round: \"The new people will slow things down at first.\" Then adding them is no reason to expect Friday. Late projects often slow down when people are added."
         },
@@ -472,7 +472,7 @@
       "sound": false,
       "fictional": true,
       "stem": "You ask a chatbot whether you need a visa for a trip. It says: \"No visa needed. Tourists from your country can visit without one.\"",
-      "prompt": "Which fact about you would most break the chatbot's reasoning?",
+      "prompt": "Which fact would most break the chatbot's reasoning?",
       "options": [
         {
           "id": "A",
@@ -631,9 +631,9 @@
         },
         {
           "id": "B",
-          "text": "No, because Priya might have copied some of her work.",
+          "text": "No, because examiners don't care whether work is handed in.",
           "correct": false,
-          "feedback": "Possible, but that's not why the conclusion fails to follow. Even if all her work was honest, the logic has the same hole."
+          "feedback": "The stem says every student who passed handed everything in, so it clearly matters. The problem is mixing up \"needed to pass\" with \"enough to pass\"."
         },
         {
           "id": "C",
@@ -643,7 +643,7 @@
         },
         {
           "id": "D",
-          "text": "No. Handing everything in was needed to pass, but that doesn't make it enough to pass.",
+          "text": "No. Handing everything in was needed, but not enough, to pass.",
           "correct": true,
           "feedback": "Right. Everyone who passed handed in everything; that doesn't mean everyone who handed in everything passed. Priya could have handed in everything and still failed."
         }
@@ -699,7 +699,7 @@
       "options": [
         {
           "id": "A",
-          "text": "No. A licence is needed for the job, but having one isn't enough to get it.",
+          "text": "No. A licence is needed, but it isn't enough to get the job.",
           "correct": true,
           "feedback": "Right. A licence gets Alex past one requirement. Other candidates may have licences too, and there will be other requirements."
         },
@@ -717,9 +717,9 @@
         },
         {
           "id": "D",
-          "text": "No, because Alex may not want the job.",
+          "text": "No, because a driving licence isn't a real qualification.",
           "correct": false,
-          "feedback": "Possibly true, but that's not the main problem. Even if Alex badly wants it, a licence isn't enough."
+          "feedback": "Here it's a stated requirement, so it does count. The real problem is that meeting one requirement isn't enough to get the job."
         }
       ],
       "takeaway": "\"You need X\" and \"X is enough\" are different claims. Ads and AI answers blur them often.",
@@ -774,7 +774,7 @@
       "options": [
         {
           "id": "A",
-          "text": "That what hairdressers choose suits your friend's own hair type.",
+          "text": "That what suits hairdressers suits your friend's hair.",
           "correct": true,
           "feedback": "Right. Hairdressers might choose it for many hair types, for cost or for a deal with the brand. The argument needs their choice to fit your friend's hair."
         },
@@ -829,9 +829,9 @@
         },
         {
           "id": "D",
-          "text": "Sales won't fall so much that the higher price brings in less money overall.",
+          "text": "Sales won't fall so much that the café makes less profit overall.",
           "correct": true,
-          "feedback": "Right. Turn it round: \"Sales will fall so much that we earn less overall.\" Then the argument collapses. Some customers can leave; just not too many."
+          "feedback": "Right. Turn it round: \"Sales will fall so much that profit drops.\" Then the argument collapses. Some customers can leave; just not too many."
         }
       ],
       "takeaway": "Watch for options that say \"no\", \"all\" or \"every\". Arguments usually need less than that."
@@ -903,9 +903,9 @@
       "options": [
         {
           "id": "A",
-          "text": "That there's no later bus or lift that would still get her to work on time.",
+          "text": "That the 8:15 bus was running on time today.",
           "correct": false,
-          "feedback": "Already covered. \"The only way\" rules out a later bus or a lift, so the argument doesn't need this as an extra assumption."
+          "feedback": "Not needed. Whether it ran on time or late, she missed it, and it was the only way to get there on time."
         },
         {
           "id": "B",
