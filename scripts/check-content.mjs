@@ -130,6 +130,19 @@ for (const [form, items] of Object.entries(checks.forms)) {
 }
 console.log(`checks: ${A.length} matched pairs`);
 
+// Thinking with AI cases.
+const ai = JSON.parse(readFileSync(join(root, "content/ai-cases.json"), "utf8"));
+if (!moveIds.has(ai.unlockAfter)) err("ai cases", `unlockAfter ${ai.unlockAfter} is not an available move`);
+for (const d of ai.drills) {
+  if (allIds.has(d.id)) err(`ai ${d.id}`, "duplicate id");
+  allIds.add(d.id);
+  if (!d.takeaway) err(`ai ${d.id}`, "missing takeaway");
+  checkDrill(d, `ai ${d.id}`);
+}
+const aiSound = ai.drills.filter((d) => d.sound).length;
+if (!aiSound) err("ai cases", "needs at least one case where trusting the AI is right");
+console.log(`ai cases: ${ai.drills.length}, ${aiSound} where trusting it is right`);
+
 if (errors.length) {
   console.error(`\n${errors.length} problem(s):\n- ` + errors.join("\n- "));
   process.exit(1);

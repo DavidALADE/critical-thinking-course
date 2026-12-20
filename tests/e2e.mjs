@@ -107,6 +107,21 @@ try {
   assert.equal(await page.locator("th", { hasText: "End" }).count(), 1);
   await page.screenshot({ path: "/tmp/ctc-checks.png", fullPage: true });
 
+  // Thinking with AI: eight cases, answered correctly, then the finish screen.
+  await page.goto(`http://localhost:${PORT}/`);
+  await page.getByRole("link", { name: /Thinking with AI/ }).click();
+  const ai = await (await fetch(`http://localhost:${PORT}/content/ai-cases.json`)).json();
+  for (const d of ai.drills) {
+    await page.getByText(d.stem).waitFor();
+    await page.locator(`.option[data-id="${d.options.find((o) => o.correct).id}"]`).click();
+    if (await page.locator("textarea#reason").count()) await page.fill("textarea#reason", "Because it keeps my own judgement in charge.");
+    await page.getByRole("button", { name: "Certain", exact: true }).click();
+    await page.getByRole("button", { name: "Check my answer" }).click();
+    assert.equal(await page.locator(".feedback .verdict").innerText(), "Right");
+    await page.getByRole("button", { name: "Continue" }).click();
+  }
+  await page.getByRole("heading", { name: "You've finished the AI cases" }).waitFor();
+
   // Progress page shows calibration and survives a reload.
   await page.goto(`http://localhost:${PORT}/#progress`);
   await page.getByRole("heading", { name: "Your progress" }).waitFor();

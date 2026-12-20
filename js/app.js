@@ -4,6 +4,7 @@ const STORE_KEY = "ctc.v1";
 const app = document.getElementById("app");
 let index = null;
 let checks = null;
+let aiCases = null;
 const moves = {};
 
 // ---------- small DOM helper: text is always set as text, never as HTML ----------
@@ -49,6 +50,7 @@ async function loadContent() {
     moves[m.id] = await (await fetch(`content/${m.file}`)).json();
   }
   checks = await (await fetch("content/checks.json")).json();
+  aiCases = await (await fetch("content/ai-cases.json")).json();
 }
 
 function findDrill(drillId) {
@@ -234,7 +236,45 @@ function home() {
         el("span", { class: "title", text: ` ${m.title}` }),
         el("p", { class: "muted", text: m.question }));
     }),
+    aiCard(),
   );
+}
+
+// ---------- thinking with AI: eight cases that bring the moves together ----------
+function aiUnlocked() { const ms = state.moves[aiCases.unlockAfter]; return !!(ms && ms.completedAt); }
+function aiDone() { return (state.ai && state.ai.done) || []; }
+
+function aiCard() {
+  const unlocked = aiUnlocked();
+  const n = aiDone().length;
+  const unlockMove = index.moves.find((m) => m.id === aiCases.unlockAfter);
+  const status = !unlocked ? `Opens after move ${unlockMove ? unlockMove.number : ""}` : n >= aiCases.drills.length ? "Done" : n ? `${n} of ${aiCases.drills.length} done` : "Ready";
+  return el(unlocked ? "a" : "div", { class: "card move-card", href: unlocked ? "#ai-cases" : null, "aria-disabled": unlocked ? null : "true" },
+    el("span", { class: "label", text: `Bringing it together · ${status}` }),
+    el("span", { class: "title", text: ` ${aiCases.title}` }),
+    el("p", { class: "muted", text: aiCases.question }));
+}
+
+function aiCasesScreen() {
+  if (!aiUnlocked()) return home();
+  state.ai ||= { done: [] };
+  const next = aiCases.drills.find((d) => !state.ai.done.includes(d.id));
+  if (!next) {
+    const again = el("button", { class: "btn secondary", type: "button", text: "Go through them again" });
+    again.addEventListener("click", () => { state.ai.done = []; save(); aiCasesScreen(); });
+    return show(el("h1", { text: "You've finished the AI cases" }),
+      el("p", { text: "Three habits to keep: ask neutral questions, check in proportion to the stakes, and do the weighing yourself." }),
+      el("div", { class: "actions" }, el("a", { class: "btn", href: "#home", text: "Back to the moves" }), again));
+  }
+  const i = aiCases.drills.indexOf(next);
+  show(el("p", { class: "stage", text: `${aiCases.title} · case ${i + 1} of ${aiCases.drills.length}` }),
+    i === 0 && !state.ai.done.length ? el("p", { class: "muted", text: aiCases.intro }) : null,
+    renderDrill(next, { phase: "capstone", requireReason: i % 3 === 2, onDone: (o) => {
+      E.recordAttempt(state, { move: { id: "ai" }, drill: next, correct: o.correct, confidence: o.confidence, phase: "capstone", reason: o.reason });
+      state.ai.done.push(next.id);
+      if (state.ai.done.length >= aiCases.drills.length) state.ai.completedAt = Date.now();
+      save(); aiCasesScreen();
+    } }));
 }
 
 // ---------- starting and final checks ----------
@@ -484,6 +524,7 @@ function route() {
   const page = hash;
   if (page === "check-start") return state.checks && state.checks.start ? checkResult("start") : runCheck("start");
   if (page === "check-end") return state.checks && state.checks.end ? checkResult("end") : runCheck("end");
+  if (page === "ai-cases") return aiCasesScreen();
   if (page === "review") return review();
   if (page === "progress") return progress();
   if (page === "about") return about();
