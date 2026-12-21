@@ -54,7 +54,7 @@
       "options": [
         {
           "id": "A",
-          "text": "What are the main pros and cons of this car for someone who drives 30 miles a day?",
+          "text": "What are the main pros and cons of this car for someone who mostly makes short trips in the city?",
           "correct": true,
           "feedback": "Right. It asks for both sides and gives your situation, without hinting at the answer you want. That's what makes it better than a short, vague question."
         },
@@ -123,7 +123,7 @@
       "difficulty": 1,
       "sound": true,
       "fictional": true,
-      "stem": "You ask an AI to draft a polite email to your landlord about a broken boiler. It writes a clear, polite email using the facts you gave it.",
+      "stem": "You ask an AI to draft a polite email to your landlord about broken heating. It writes a clear, polite email using the facts you gave it.",
       "prompt": "How much checking does this need before you send it?",
       "options": [
         {
@@ -160,7 +160,7 @@
       "difficulty": 3,
       "sound": false,
       "fictional": true,
-      "stem": "You ask an AI whether your town should build a new bypass. It lists arguments on both sides and ends: \"On balance, the bypass is the right choice.\"",
+      "stem": "You ask an AI whether your town should close its main street to cars. It lists arguments on both sides and ends: \"On balance, closing it is the right choice.\"",
       "prompt": "What's the best way to use this answer?",
       "options": [
         {
@@ -240,7 +240,7 @@
       "difficulty": 1,
       "sound": true,
       "fictional": true,
-      "stem": "You ask an AI to explain compound interest. It shows £1,000 at 5% a year: £1,050 after one year, then £1,102.50 after two, and explains why the second year earns more.",
+      "stem": "You ask an AI to explain compound interest. It shows $1,000 at 5% a year: $1,050 after one year, then $1,102.50 after two, and explains why the second year earns more.",
       "prompt": "How far can you rely on this?",
       "options": [
         {
@@ -259,7 +259,7 @@
           "id": "C",
           "text": "Quite far: you can follow the working and check the sums.",
           "correct": true,
-          "feedback": "Right. The example shows its working and you can check it yourself: 5% of £1,050 is £52.50. Checking it yourself is what makes it reliable here."
+          "feedback": "Right. The example shows its working and you can check it yourself: 5% of $1,050 is $52.50. Checking it yourself is what makes it reliable here."
         },
         {
           "id": "D",
@@ -277,7 +277,7 @@
       "difficulty": 2,
       "sound": false,
       "fictional": true,
-      "stem": "You want to decide whether to switch energy supplier, and plan to ask an AI for help.",
+      "stem": "You want to decide whether to switch to a new mobile phone provider, and plan to ask an AI for help.",
       "prompt": "What's the best order to do things in?",
       "options": [
         {
@@ -288,13 +288,13 @@
         },
         {
           "id": "B",
-          "text": "Ask the AI which supplier is cheapest and switch to it.",
+          "text": "Ask the AI which provider is cheapest and switch to it.",
           "correct": false,
-          "feedback": "Tariffs change often and the AI may not know current prices. And cheapest may not be what matters most to you."
+          "feedback": "Prices change often and the AI may not know today's deals. And cheapest may not be what matters most to you."
         },
         {
           "id": "C",
-          "text": "Skip the AI and read every supplier's website in full before deciding.",
+          "text": "Skip the AI and read every provider's website in full before deciding.",
           "correct": false,
           "feedback": "Thorough, but slow, and you'd miss what the AI could add. Use it, after thinking first."
         },

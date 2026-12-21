@@ -324,11 +324,11 @@ function headlineId() {
 
 // A sample case on the page itself, so people try one before reading anything.
 const SAMPLE = {
-  claim: ["“Students who use our revision app score ", "20% higher", ".”"],
+  claim: ["“Students who use our study app score ", "20% higher", ".”"],
   prompt: "What's the biggest catch?",
   options: [
     { text: "The app has thousands of downloads.", correct: false, feedback: "Popularity doesn't tell you whether the app caused the higher scores." },
-    { text: "Maybe keener students chose the app.", correct: true, feedback: "Students who download a revision app were probably keener to start with. The app might have done nothing. Asking \"what else could cause this?\" is one of the skills you'll practise." },
+    { text: "Maybe more motivated students chose the app.", correct: true, feedback: "Students who download a study app were probably more motivated to start with. The app might have done nothing. Asking \"what else could cause this?\" is one of the skills you'll practise." },
     { text: "20% sounds like a lot.", correct: false, feedback: "Big or small, the number can't tell you what caused it. The catch is who chose to use the app." },
   ],
 };
@@ -356,7 +356,7 @@ function welcome() {
       result.replaceChildren(
         el("div", { class: o.correct ? "sample-fb right" : "sample-fb wrong" },
           el("strong", { text: o.correct ? "Nice. " : "Not quite. " }), o.feedback,
-          o.correct ? null : el("span", {}, " ", el("strong", { text: "The catch: " }), "keener students may have chosen the app.")),
+          o.correct ? null : el("span", {}, " ", el("strong", { text: "The catch: " }), "more motivated students may have chosen the app.")),
         cta(started ? "Back to your skills" : "Keep going: start the course"));
     });
     return b;

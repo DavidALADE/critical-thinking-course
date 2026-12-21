@@ -37,7 +37,7 @@
         "id": "A",
         "text": "That people go there for the coffee, not the location or the prices.",
         "correct": true,
-        "feedback": "Right. A queue shows the place is popular. It only shows the coffee is good if the coffee is why people come."
+        "feedback": "Right. A crowd shows the place is popular. It only shows the coffee is good if the coffee is why people come."
       },
       {
         "id": "B",
@@ -88,40 +88,40 @@
     "difficulty": 1,
     "sound": false,
     "fictional": true,
-    "stem": "A councillor says: \"The new bypass will cut journey times in town, because it takes lorries off the high street.\"",
+    "stem": "A mayor says: \"The new road around the town will make journeys in town quicker, because it takes trucks off the main street.\"",
     "steps": [
       {
         "label": "Split reason from claim",
-        "text": "Claim: journeys in town will be quicker. Reason: lorries will use the bypass instead of the high street."
+        "text": "Claim: journeys in town will be quicker. Reason: trucks will use the new road instead of the main street."
       },
       {
         "label": "Ask what joins them",
-        "text": "Taking lorries away only speeds things up if lorries are a real cause of slow journeys in town."
+        "text": "Taking trucks away only speeds things up if trucks are a real cause of slow journeys in town."
       }
     ],
     "prompt": "Now test the candidates. Which one must be true for the argument to work?",
     "options": [
       {
         "id": "A",
-        "text": "Every lorry driver will choose the bypass.",
+        "text": "Every truck driver will choose the new road.",
         "correct": false,
-        "feedback": "Too strong. Turn it round: \"A few lorries still use the high street.\" Journeys can still get quicker, so the argument doesn't need this."
+        "feedback": "Too strong. Turn it round: \"A few trucks still use the main street.\" Journeys can still get quicker, so the argument doesn't need this."
       },
       {
         "id": "B",
-        "text": "Bypasses are better for the environment.",
+        "text": "The new road is better for the environment.",
         "correct": false,
         "feedback": "Not needed. The argument is about journey times, not the environment."
       },
       {
         "id": "C",
-        "text": "Lorries slow town traffic enough that removing them helps.",
+        "text": "Trucks slow town traffic enough that removing them helps.",
         "correct": true,
-        "feedback": "Right. Turn it round: \"Lorries make little difference to town traffic.\" Then the bypass won't cut journey times, and the argument falls apart."
+        "feedback": "Right. Turn it round: \"Trucks make little difference to town traffic.\" Then the new road won't make journeys quicker, and the argument falls apart."
       },
       {
         "id": "D",
-        "text": "Most people in the town support the bypass.",
+        "text": "Most people in the town support the new road.",
         "correct": false,
         "feedback": "Support doesn't affect whether journeys get quicker."
       }
@@ -174,7 +174,7 @@
       "difficulty": 1,
       "sound": false,
       "fictional": true,
-      "stem": "\"Tom got an A in maths, so he must have studied hard.\"",
+      "stem": "\"Tom got top marks in maths, so he must have studied hard.\"",
       "prompt": "What else has to be true for the conclusion to follow?",
       "options": [
         {
@@ -185,21 +185,21 @@
         },
         {
           "id": "B",
-          "text": "That every A in maths comes from hard study.",
+          "text": "That top marks in maths always come from hard study.",
           "correct": true,
-          "feedback": "Right. \"Must have\" only follows if there's no other route to an A, such as talent, an easy test or having learned it before."
+          "feedback": "Right. \"Must have\" only follows if there's no other route to top marks, such as talent, an easy test or having learned it before."
         },
         {
           "id": "C",
-          "text": "That other students who studied hard also got an A.",
+          "text": "That other students who studied hard also got top marks.",
           "correct": false,
-          "feedback": "That runs the wrong way. It says hard work leads to an A; the argument needs every A to come from hard work."
+          "feedback": "That runs the wrong way. It says hard work leads to top marks; the argument needs top marks to come only from hard work."
         },
         {
           "id": "D",
           "text": "Nothing more: if the reasons are true, the conclusion must be.",
           "correct": false,
-          "feedback": "Tempting, but an A can come from talent, an easy test or learning it before. \"Must have\" needs every A to come from hard work, and that's the hidden step."
+          "feedback": "Tempting, but top marks can come from talent, an easy test or learning it before. \"Must have\" needs top marks to come only from hard work, and that's the hidden step."
         }
       ],
       "takeaway": "\"Must have\" claims hide a big assumption: that there was no other way it could have happened."
@@ -286,14 +286,14 @@
       "difficulty": 2,
       "sound": false,
       "fictional": true,
-      "stem": "\"The town should build a new car park. Shoppers say they can't find spaces, so they go to the retail park instead.\"",
+      "stem": "\"The town centre needs more parking. Shoppers say they can't find spaces, so they go to the out-of-town mall instead.\"",
       "prompt": "Which of these must be true for the argument to work? Try turning each one into its opposite.",
       "options": [
         {
           "id": "A",
-          "text": "A new car park would bring at least some of those shoppers back.",
+          "text": "More parking would bring at least some of those shoppers back.",
           "correct": true,
-          "feedback": "Right. Turn it round: \"A new car park would bring none of them back.\" Then the argument collapses. That's how you know it's needed."
+          "feedback": "Right. Turn it round: \"More parking would bring none of them back.\" Then the argument collapses. That's how you know it's needed."
         },
         {
           "id": "B",
@@ -303,13 +303,13 @@
         },
         {
           "id": "C",
-          "text": "The new car park would be free to use.",
+          "text": "The new parking would be free to use.",
           "correct": false,
-          "feedback": "Turn it round: \"The car park would charge.\" The argument could still work if people pay to park. Helpful, but not needed."
+          "feedback": "Turn it round: \"The new parking would cost money.\" The argument could still work if people pay to park. Helpful, but not needed."
         },
         {
           "id": "D",
-          "text": "Prices in the town's shops are lower than at the out-of-town retail park.",
+          "text": "Prices in the town's shops are lower than at the out-of-town mall.",
           "correct": false,
           "feedback": "Not needed. Turn it round and nothing breaks: people might come back for convenience, not price."
         }
@@ -457,9 +457,9 @@
         },
         {
           "id": "D",
-          "text": "There are roadworks on the main road adding 30 minutes to journeys today.",
+          "text": "Repairs on the main road are adding 30 minutes to journeys today.",
           "correct": true,
-          "feedback": "Right. Sam's argument assumes today's drive will take the usual 30 minutes. The roadworks break exactly that link."
+          "feedback": "Right. Sam's argument assumes today's drive will take the usual 30 minutes. The repairs break exactly that link."
         }
       ],
       "takeaway": "To break an argument, aim at its hidden link, here \"today's drive will take the usual time\"."
@@ -488,7 +488,7 @@
         },
         {
           "id": "C",
-          "text": "The country is a popular holiday destination.",
+          "text": "The country is a popular tourist destination.",
           "correct": false,
           "feedback": "This doesn't touch the link between the rule about tourists and your trip."
         },
@@ -637,9 +637,9 @@
         },
         {
           "id": "C",
-          "text": "Yes, as long as the assignments were marked fairly.",
+          "text": "Yes, as long as the assignments were graded fairly.",
           "correct": false,
-          "feedback": "Fair marking doesn't close the gap. The problem is mixing up \"needed to pass\" with \"enough to pass\"."
+          "feedback": "Fair grading doesn't close the gap. The problem is mixing up \"needed to pass\" with \"enough to pass\"."
         },
         {
           "id": "D",
@@ -657,32 +657,32 @@
       "difficulty": 1,
       "sound": true,
       "fictional": true,
-      "stem": "\"You need at least 60% to pass this exam. Jo's final mark is 58%. So Jo hasn't passed.\"",
+      "stem": "\"You need at least 60% to pass this exam. Jo's final score is 58%. So Jo hasn't passed.\"",
       "prompt": "What else has to be true for the conclusion to follow?",
       "options": [
         {
           "id": "A",
-          "text": "That Jo didn't revise enough.",
+          "text": "That Jo didn't study enough.",
           "correct": false,
           "feedback": "Why Jo got 58% doesn't matter to whether 58% is a pass."
         },
         {
           "id": "B",
-          "text": "That 58% is a low mark for this exam.",
+          "text": "That 58% is a low score for this exam.",
           "correct": false,
-          "feedback": "Not needed. The pass mark is stated, so how 58% compares with other marks doesn't matter."
+          "feedback": "Not needed. The pass mark is stated, so how 58% compares with other scores doesn't matter."
         },
         {
           "id": "C",
           "text": "Nothing more: if the reasons are true, the conclusion must be.",
           "correct": true,
-          "feedback": "Right. If 60% is required and Jo's final mark is 58%, Jo hasn't passed. Nothing is hidden."
+          "feedback": "Right. If 60% is required and Jo's final score is 58%, Jo hasn't passed. Nothing is hidden."
         },
         {
           "id": "D",
           "text": "That other students passed the exam.",
           "correct": false,
-          "feedback": "Other students' results don't affect whether Jo's mark reaches 60%."
+          "feedback": "Other students' results don't affect whether Jo's score reaches 60%."
         }
       ],
       "takeaway": "When a rule and a fact are stated clearly, the conclusion can follow with nothing missing."
@@ -732,7 +732,7 @@
       "difficulty": 3,
       "sound": false,
       "fictional": true,
-      "stem": "You ask an AI which of two job offers to accept. It replies: \"Take Job A. It pays £5,000 a year more than Job B.\"",
+      "stem": "You ask an AI which of two job offers to accept. It replies: \"Take Job A. It pays 10% more than Job B.\"",
       "prompt": "What link is the AI taking for granted between its reason and its advice?",
       "options": [
         {
@@ -806,7 +806,7 @@
       "difficulty": 3,
       "sound": false,
       "fictional": true,
-      "stem": "A café owner says: \"We'll raise the price of a coffee by 20p. That will increase our profit.\"",
+      "stem": "A café owner says: \"We'll raise the price of a coffee by 10%. That will increase our profit.\"",
       "prompt": "Which of these must be true for the owner's argument to work?",
       "options": [
         {
@@ -817,7 +817,7 @@
         },
         {
           "id": "B",
-          "text": "Other cafés nearby charge more than 20p extra.",
+          "text": "Other cafés nearby have raised their prices by more than 10%.",
           "correct": false,
           "feedback": "This may make the rise easier to accept, but the argument doesn't need it. Turn it round and it can still work."
         },
@@ -861,14 +861,14 @@
       "difficulty": 3,
       "sound": false,
       "fictional": true,
-      "stem": "An AI summary says: \"Most experts agree the new policy will cut the cost of running hospitals, so it will save taxpayers money.\"",
+      "stem": "An AI summary says: \"Most experts agree the new policy will cut the cost of running public hospitals, so it will save taxpayers money.\"",
       "prompt": "Which fact would most weaken the step from \"cut costs\" to \"save taxpayers money\"?",
       "options": [
         {
           "id": "A",
-          "text": "The savings come from moving the costs onto local councils, which taxpayers also fund.",
+          "text": "The savings come from moving the costs onto city governments, which taxpayers also fund.",
           "correct": true,
-          "feedback": "Right. The argument assumes cutting hospitals' costs means less spending overall. If the costs just move to councils, taxpayers pay anyway."
+          "feedback": "Right. The argument assumes cutting hospitals' costs means less spending overall. If the costs just move to the cities, taxpayers pay anyway."
         },
         {
           "id": "B",
