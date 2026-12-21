@@ -24,6 +24,7 @@ const TOOL_NAMES = { crowd: "Ask the people", shop: "Stretch the words", dive: "
 
 // Which case is on screen.
 async function current(v, game) {
+  await v.sees(/(Round|Case) \d of/);
   const text = (await v.page.locator(`#${game} .top, #${game} .mid`).allInnerTexts()).join(" ").replace(/\s+/g, " ");
   const c = content[game].find((x) => text.includes(x.claim || x.base || (x.post && x.post.join(" ")) || x.lines[0].t));
   assert.ok(c, `unknown case on screen: ${text.slice(0, 200)}`);
