@@ -3,7 +3,7 @@
   "number": 5,
   "title": "Check the source",
   "question": "How would they know, and what do they gain?",
-  "why": "Most of what we believe comes from other people, and now from AI. We can't check everything ourselves, so the skill is judging sources: whether they were in a position to know, whether they gain from what they say, and where the claim really started. AI answers sound confident whatever their quality, which makes this move matter more than ever.",
+  "why": "Most of what we believe comes from other people, and now from AI. We can't check everything ourselves, so the skill is judging sources: whether they were in a position to know, whether they gain from what they say, and where the claim really started. AI answers sound confident whatever their quality, which makes this skill matter more than ever.",
   "check": "Ask two questions of any source: how would they know, and what do they gain? Then, if it matters, leave the page and look for the original.",
   "subskills": [
     {
@@ -58,7 +58,7 @@
         "feedback": "Forums give you other people's experiences, not an authoritative answer about your medicine."
       }
     ],
-    "takeaway": "This move is about one habit: asking how a source would know, and going to the one that does."
+    "takeaway": "This skill is about one habit: asking how a source would know, and going to the one that does."
   },
   "worked": {
     "stem": "A post says: \"A doctor on TikTok says you should never eat fruit after 6pm because it ferments in your stomach.\"",

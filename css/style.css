@@ -253,3 +253,18 @@ body.landing main { padding-bottom: 7rem; }
 .hero-skip { text-align: center; font-size: 0.85rem; margin: 0.4rem 0 0; }
 .hero-skip a { color: var(--hero-ink); opacity: 0.85; }
 main a { color: var(--accent); }
+
+/* ---------- Skill unlocked ---------- */
+.unlock { background: var(--hero); color: #fff; border-radius: 24px; padding: 1.5rem 1.25rem; text-align: center; margin: 0.5rem 0 1rem; animation: unlock-in 0.5s ease-out both; }
+.unlock-eyebrow { display: inline-block; background: #fff; color: #1e2a8a; font-weight: 700; font-size: 0.9rem; padding: 0.35rem 0.85rem; border-radius: 999px; margin: 0 0 1rem; }
+.unlock-icon { width: 4rem; height: 4rem; border-radius: 18px; font-size: 2rem; margin: 0 auto 0.75rem; box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.15); }
+.unlock h1 { color: #fff; margin: 0.25rem 0; font-size: 1.9rem; }
+.unlock-q { opacity: 0.88; margin: 0 0 1rem; }
+.unlock-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.unlock-stats span { background: rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.85rem; font-weight: 600; }
+.unlock-dots { display: flex; justify-content: center; gap: 0.4rem; margin: 1rem 0 0.25rem; }
+.unlock-dots span { width: 2rem; height: 0.45rem; border-radius: 999px; background: rgba(255, 255, 255, 0.25); }
+.unlock-dots span.on { background: #f9dca4; }
+.unlock-note { font-size: 0.85rem; opacity: 0.8; margin: 0.5rem 0 0; }
+@keyframes unlock-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .unlock { animation: none; } }

@@ -58,7 +58,7 @@
         "feedback": "If anything, this suggests another reason it's busy. It isn't something the argument needs."
       }
     ],
-    "takeaway": "Between every reason and its conclusion there's a link nobody said out loud. This move is about finding it."
+    "takeaway": "Between every reason and its conclusion there's a link nobody said out loud. This skill is about finding it."
   },
   "worked": {
     "stem": "A friend says: \"This phone has the best camera of any phone, so it's the best phone for me.\"",
@@ -162,7 +162,7 @@
           "id": "D",
           "text": "That the salesperson has used this laptop themselves.",
           "correct": false,
-          "feedback": "It might make them more believable, but the argument works the same either way. That's a question about the source, which is move 5."
+          "feedback": "It might make them more believable, but the argument works the same either way. That's a question about the source, which is skill 4."
         }
       ],
       "takeaway": "Ask what links the reason to the advice. Here: \"fast\" only matters if fast is what you need."
@@ -757,7 +757,7 @@
           "id": "D",
           "text": "That the AI has read both job descriptions in full before giving its advice.",
           "correct": false,
-          "feedback": "That's a question about the source of the answer, move 5. Even with every detail read, the advice still assumes pay is what matters most to you."
+          "feedback": "That's a question about the source of the answer, skill 4. Even with every detail read, the advice still assumes pay is what matters most to you."
         }
       ],
       "takeaway": "When an AI gives one reason for advice, ask what it's assuming you care about."

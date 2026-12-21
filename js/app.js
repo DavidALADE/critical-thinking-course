@@ -224,17 +224,17 @@ function home() {
   show(
     el("p", { class: "stage", text: "Critical thinking, practised" }),
     el("h1", { text: "Think clearly about what you read, hear and ask AI." }),
-    el("p", { class: "muted", text: "Each move is one question worth asking. You learn it by trying real cases, seeing why each answer is right or wrong, and practising until you get four of your last five right. About 15 minutes a day." }),
+    el("p", { class: "muted", text: "Each skill is one question worth asking. You learn it by trying real cases, seeing why each answer is right or wrong, and practising until you get four of your last five right. About 15 minutes a day." }),
     days ? el("p", { class: "small", text: `You've practised ${days} day${days === 1 ? "" : "s"} in a row.` }) : null,
     checkCard(),
     due ? el("div", { class: "card" }, el("p", { text: `${due} review case${due === 1 ? " is" : "s are"} due.` }), el("a", { class: "btn", href: "#review", text: "Do your review" })) : null,
-    el("h2", { text: "The moves" }),
-    el("p", { class: "muted small", text: "Each move is one critical thinking question, practised until it's a habit." }),
+    el("h2", { text: "Your skills" }),
+    el("p", { class: "muted small", text: "Each skill is one critical thinking question, practised until it's a habit." }),
     index.moves.map((m) => {
       const ms = state.moves[m.id];
       const status = !m.available ? "Coming soon" : !ms ? "Not started" : ms.completedAt ? "Done" : "In progress";
       return el(m.available ? "a" : "div", { class: "card move-card", href: m.available ? `#move-${m.id}` : null, "aria-disabled": m.available ? null : "true" },
-        el("span", { class: "label", text: `Move ${m.number} · ${status}` }),
+        el("span", { class: "label", text: `Skill ${m.number} · ${status}` }),
         el("span", { class: "title", text: ` ${m.title}` }),
         el("p", { class: "muted", text: m.question }));
     }),
@@ -250,7 +250,7 @@ function aiCard() {
   const unlocked = aiUnlocked();
   const n = aiDone().length;
   const unlockMove = index.moves.find((m) => m.id === aiCases.unlockAfter);
-  const status = !unlocked ? `Opens after move ${unlockMove ? unlockMove.number : ""}` : n >= aiCases.drills.length ? "Done" : n ? `${n} of ${aiCases.drills.length} done` : "Ready";
+  const status = !unlocked ? `Opens after skill ${unlockMove ? unlockMove.number : ""}` : n >= aiCases.drills.length ? "Done" : n ? `${n} of ${aiCases.drills.length} done` : "Ready";
   return el(unlocked ? "a" : "div", { class: "card move-card", href: unlocked ? "#ai-cases" : null, "aria-disabled": unlocked ? null : "true" },
     el("span", { class: "label", text: `Bringing it together · ${status}` }),
     el("span", { class: "title", text: ` ${aiCases.title}` }),
@@ -266,7 +266,7 @@ function aiCasesScreen() {
     again.addEventListener("click", () => { state.ai.done = []; save(); aiCasesScreen(); });
     return show(el("h1", { text: "You've finished the AI cases" }),
       el("p", { text: "Three habits to keep: ask neutral questions, check in proportion to the stakes, and do the weighing yourself." }),
-      el("div", { class: "actions" }, el("a", { class: "btn", href: "#home", text: "Back to the moves" }), again));
+      el("div", { class: "actions" }, el("a", { class: "btn", href: "#home", text: "Back to your skills" }), again));
   }
   const i = aiCases.drills.indexOf(next);
   show(el("p", { class: "stage", text: `${aiCases.title} · case ${i + 1} of ${aiCases.drills.length}` }),
@@ -304,7 +304,7 @@ const SAMPLE = {
   prompt: "What's the biggest catch?",
   options: [
     { text: "The app has thousands of downloads.", correct: false, feedback: "Popularity doesn't tell you whether the app caused the higher scores." },
-    { text: "Maybe keener students chose the app.", correct: true, feedback: "Students who download a revision app were probably keener to start with. The app might have done nothing. Asking \"what else could cause this?\" is one of the moves you'll practise." },
+    { text: "Maybe keener students chose the app.", correct: true, feedback: "Students who download a revision app were probably keener to start with. The app might have done nothing. Asking \"what else could cause this?\" is one of the skills you'll practise." },
     { text: "20% sounds like a lot.", correct: false, feedback: "Big or small, the number can't tell you what caused it. The catch is who chose to use the app." },
   ],
 };
@@ -314,7 +314,7 @@ const MOVE_ICONS = { m1: ["?", "i1"], m2: ["→", "i2"], m3: ["⇄", "i3"], m5: 
 function welcome() {
   const started = Object.keys(state.moves).length > 0;
   const go = (hash) => { state.welcomedAt ||= Date.now(); save(); location.hash = hash; if (hash === "#home") route(); };
-  const ctaText = started ? "Back to your moves" : "Start the course";
+  const ctaText = started ? "Back to your skills" : "Start the course";
   const ctaHash = started ? "#home" : (state.checks && state.checks.start ? "#home" : "#check-start");
   const cta = (text) => { const b = el("button", { class: "btn hero-btn", type: "button", text }); b.addEventListener("click", () => go(ctaHash)); return b; };
 
@@ -333,7 +333,7 @@ function welcome() {
         el("div", { class: o.correct ? "sample-fb right" : "sample-fb wrong" },
           el("strong", { text: o.correct ? "Nice. " : "Not quite. " }), o.feedback,
           o.correct ? null : el("span", {}, " ", el("strong", { text: "The catch: " }), "keener students may have chosen the app.")),
-        cta(started ? "Back to your moves" : "Keep going: start the course"));
+        cta(started ? "Back to your skills" : "Keep going: start the course"));
     });
     return b;
   });
@@ -367,8 +367,8 @@ function welcome() {
 
   show(
     hero,
-    el("h2", { text: "Learn four moves" }),
-    el("p", { class: "muted", text: "A move is one question you learn to ask, practised until you ask it without thinking." }),
+    el("h2", { text: "Learn four skills" }),
+    el("p", { class: "muted", text: "Each skill is one question you learn to ask, practised until you ask it without thinking." }),
     tiles,
     el("h2", { text: "How every lesson works" }),
     steps,
@@ -391,7 +391,7 @@ function howItWorks() {
   const done = (hash) => { state.welcomedAt ||= Date.now(); save(); location.hash = hash; if (hash === "#home") route(); };
   const start = el("button", { class: "btn", type: "button", text: "Start with the quick check" });
   start.addEventListener("click", () => done("#check-start"));
-  const skip = el("button", { class: "btn secondary", type: "button", text: "Go straight to the moves" });
+  const skip = el("button", { class: "btn secondary", type: "button", text: "Go straight to the skills" });
   skip.addEventListener("click", () => { E.checkForms(state); state.checks.skipped = true; done("#home"); });
   const step = (n, title, text) => el("li", {}, el("span", { class: "step-label", text: `${n}. ${title}` }), text);
   show(
@@ -405,12 +405,12 @@ function howItWorks() {
     el("h2", { text: "How it works" }),
     el("p", { text: "You learn by doing, the way people prepare for hard exams: try a case, see why each answer is right or wrong, and try again." }),
     el("ol", { class: "steps" },
-      step(1, "Try one cold", "A real-life case before any teaching. It isn't scored; it shows you what the move is for."),
+      step(1, "Try one cold", "A real-life case before any teaching. It isn't scored; it shows you what the skill is for."),
       step(2, "Watch one solved", "A worked example, step by step, then a half-solved one that you finish."),
       step(3, "Practise with feedback", "Short cases. After each answer you see why every option is right or wrong. You're done when you get 4 of your last 5 right."),
       step(4, "Use it for real", "A small mission for your day, and review cases that come back over the next week so it sticks.")),
-    el("h2", { text: "The moves" }),
-    el("p", { text: "The course is built around \"moves\". A move is one question you learn to ask, practised until you ask it without thinking, like a move in a sport. Each move is a short lesson of its own." }),
+    el("h2", { text: "The skills" }),
+    el("p", { text: "The course is built around skills. Each skill is one question you learn to ask, practised until you ask it without thinking. Each one is a short lesson of its own." }),
     el("div", {}, index.moves.filter((m) => m.available).map((m) =>
       el("p", {}, el("strong", { text: `${m.title}. ` }), m.question))),
     el("p", { class: "muted", text: "Then you bring them together in eight cases about using AI well." }),
@@ -422,7 +422,7 @@ function howItWorks() {
 
 // ---------- starting and final checks ----------
 function launchIds() { return index.moves.filter((m) => m.available).map((m) => m.id); }
-function moveName(id) { const m = index.moves.find((x) => x.id === id); return m ? `Move ${m.number}: ${m.title}` : id; }
+function moveName(id) { const m = index.moves.find((x) => x.id === id); return m ? `Skill ${m.number}: ${m.title}` : id; }
 
 function checkCard() {
   const c = state.checks || {};
@@ -436,7 +436,7 @@ function checkCard() {
   }
   if (!c.end && E.launchMovesDone(state, launchIds())) {
     return el("div", { class: "card" },
-      el("p", { class: "prompt", text: "You've learned every move so far" }),
+      el("p", { class: "prompt", text: "You've unlocked every skill so far" }),
       el("p", { class: "muted", text: "Take the final check: 12 new questions, matched to the starting check, to see what changed." }),
       el("a", { class: "btn", href: "#check-end", text: "Take the final check" }));
   }
@@ -489,7 +489,7 @@ function scoreTable(kinds) {
   const ids = launchIds();
   const scores = kinds.map((k) => E.checkScore(state.checks[k].answers, checks.forms[state.checks[k].form]));
   return el("table", {},
-    el("thead", {}, el("tr", {}, el("th", { text: "Move" }), kinds.map((k) => el("th", { text: k === "start" ? "Start" : "End" })))),
+    el("thead", {}, el("tr", {}, el("th", { text: "Skill" }), kinds.map((k) => el("th", { text: k === "start" ? "Start" : "End" })))),
     el("tbody", {},
       ids.map((id) => el("tr", {}, el("td", { text: moveName(id) }), scores.map((sc) => el("td", { class: "num", text: sc.byMove[id] ? `${sc.byMove[id].right} of ${sc.byMove[id].of}` : "–" })))),
       el("tr", {}, el("td", { text: "Total" }), scores.map((sc) => el("td", { class: "num", text: `${sc.right} of ${sc.of}` })))));
@@ -516,24 +516,24 @@ function checkResult(kind) {
   show(el("h1", { text: kind === "start" ? "Your starting point" : "What changed" }),
     el("p", { text: `You got ${sc.right} of ${sc.of}.` }),
     kind === "start"
-      ? el("p", { class: "muted", text: "This is only a starting point, so don't worry about the score. When you've learned the moves, you'll take a matched check with new questions and see what changed." })
+      ? el("p", { class: "muted", text: "This is only a starting point, so don't worry about the score. When you've unlocked the skills, you'll take a matched check with new questions and see what changed." })
       : null,
     scoreTable(both ? ["start", "end"] : [kind]),
-    both ? el("p", { class: "muted small", text: "The two checks use different questions, written in matched pairs, so a change reflects what you learned rather than remembered answers. With three questions per move, treat each row as a rough guide; the total says more." }) : null,
+    both ? el("p", { class: "muted small", text: "The two checks use different questions, written in matched pairs, so a change reflects what you learned rather than remembered answers. With three questions per skill, treat each row as a rough guide; the total says more." }) : null,
     checkAnswers(kind),
-    el("div", { class: "actions" }, el("a", { class: "btn", href: kind === "start" ? `#move-${launchIds()[0]}` : "#home", text: kind === "start" ? "Start move 1" : "Back to the moves" })));
+    el("div", { class: "actions" }, el("a", { class: "btn", href: kind === "start" ? `#move-${launchIds()[0]}` : "#home", text: kind === "start" ? "Start skill 1" : "Back to your skills" })));
 }
 
 function lesson(moveId) {
   const move = moves[moveId];
   if (!move) return home();
   const ms = E.moveState(state, moveId);
-  const header = el("p", { class: "stage", text: `Move ${move.number} · ${move.title}` });
+  const header = el("p", { class: "stage", text: `Skill ${move.number} · ${move.title}` });
 
   if (ms.stage === "cold") {
     return show(header,
       el("h1", { text: "Try this first" }),
-      el("p", { class: "muted", text: "This one isn't scored. It shows you what the move is for." }),
+      el("p", { class: "muted", text: "This one isn't scored. It shows you what the skill is for." }),
       renderDrill(move.cold, { phase: "cold", onDone: (o) => {
         E.recordAttempt(state, { move, drill: move.cold, correct: o.correct, confidence: null, phase: "cold" });
         ms.stage = "worked"; save(); lesson(moveId);
@@ -592,11 +592,22 @@ function lesson(moveId) {
     });
     const more = el("button", { class: "btn secondary", type: "button", text: "Practise more" });
     more.addEventListener("click", () => { ms.practiceCount = 0; ms.stage = "practice"; save(); lesson(moveId); });
+    const launch = launchIds();
+    const unlockedCount = launch.filter((id) => id === moveId ? mastered : state.moves[id] && state.moves[id].completedAt).length;
+    const [glyph, cls] = MOVE_ICONS[moveId] || ["•", "i1"];
+    const badge = el("section", { class: "unlock" },
+      el("p", { class: "unlock-eyebrow", text: "Skill unlocked" }),
+      el("span", { class: `unlock-icon move-icon ${cls}`, "aria-hidden": "true", text: glyph }),
+      el("h1", { text: move.title }),
+      el("p", { class: "unlock-q", text: move.question }),
+      el("div", { class: "unlock-stats" },
+        el("span", { text: `${E.MASTERY_NEEDED} of your last ${E.MASTERY_WINDOW} right` }),
+        el("span", { text: `${unlockedCount} of ${launch.length} skills unlocked` })),
+      el("div", { class: "unlock-dots", "aria-hidden": "true" }, launch.map((id, i) => el("span", { class: i < unlockedCount ? "on" : "" }))),
+      el("p", { class: "unlock-note", text: "Review cases come back over the next week so it sticks." }));
     return show(header,
-      el("h1", { text: mastered ? "Move learned" : "Good work. Come back tomorrow" }),
-      el("p", { text: mastered
-        ? `You got ${E.MASTERY_NEEDED} of your last ${E.MASTERY_WINDOW} right. Review cases will come back over the next week to make it stick.`
-        : "You've done 15 practice cases today. Mastery comes faster after a night's sleep: come back tomorrow and pick up where you left off." }),
+      mastered ? badge : el("h1", { text: "Good work. Come back tomorrow" }),
+      mastered ? null : el("p", { text: "You've done 15 practice cases today. Mastery comes faster after a night's sleep: come back tomorrow and pick up where you left off." }),
       el("h2", { text: "Your real-life mission" }),
       el("p", { text: move.mission }),
       el("div", { class: "checklist" }, el("label", { for: "mission" }, tick, "I did it")),
@@ -608,7 +619,7 @@ function lesson(moveId) {
 
 function review() {
   const due = E.dueReviews(state);
-  if (!due.length) return show(el("h1", { text: "No reviews due" }), el("p", { text: "Nothing to review right now. Reviews come back 1, 3 and 7 days after you practise." }), el("a", { class: "btn", href: "#home", text: "Back to the moves" }));
+  if (!due.length) return show(el("h1", { text: "No reviews due" }), el("p", { text: "Nothing to review right now. Reviews come back 1, 3 and 7 days after you practise." }), el("a", { class: "btn", href: "#home", text: "Back to your skills" }));
   const item = findDrill(due[0].drillId);
   if (!item) { state.review = state.review.filter((r) => r !== due[0]); save(); return review(); }
   show(el("p", { class: "stage", text: `Review · ${due.length} due` }),
@@ -647,7 +658,7 @@ function progress() {
       el("tbody", {}, cal.map((c) => el("tr", {}, el("td", { text: `${c.label} (${pct(c.value)})` }), el("td", { text: String(c.count) }), el("td", { text: pct(c.accuracy) }))))),
     gap === null ? el("p", { class: "muted", text: `After ${E.MIN_FOR_GAP} answers you'll see whether you tend to be over- or under-confident.` }) : el("p", { text: gap > 0.05 ? `Overall you were ${pct(gap)} more confident than accurate.` : gap < -0.05 ? `Overall you were ${pct(-gap)} less confident than your accuracy deserves.` : "Overall your confidence matches your accuracy well." }),
     state.checks && state.checks.start ? [el("h2", { text: "Starting and final checks" }), scoreTable(state.checks.end ? ["start", "end"] : ["start"])] : null,
-    el("h2", { text: "Move to another device" }),
+    el("h2", { text: "Switch to another device" }),
     el("p", { class: "muted small", text: "Your progress is stored only on this device. Copy this code and paste it on another device to carry it over." }),
     code,
     importBox, el("div", { class: "actions" }, importBtn, reset), msg);

@@ -58,7 +58,7 @@
         "feedback": "Tempting, because it feels like the obvious objection. But you'd be arguing with a claim you haven't pinned down yet."
       }
     ],
-    "takeaway": "Most claims fall apart, or become useful, once you ask what exactly they say. That is this move."
+    "takeaway": "Most claims fall apart, or become useful, once you ask what exactly they say. That is this skill."
   },
   "worked": {
     "stem": "An advert says: \"Our mattress gives you better sleep, guaranteed.\"",
@@ -162,7 +162,7 @@
           "id": "D",
           "text": "Meetings work better when everyone is in the room.",
           "correct": false,
-          "feedback": "The speaker probably believes this, but never says it. It's an unstated assumption, which is move 2. The main claim is something actually said."
+          "feedback": "The speaker probably believes this, but never says it. It's an unstated assumption, which is skill 2. The main claim is something actually said."
         }
       ],
       "takeaway": "The \"because\" test: the main claim is the one the others can follow with \"because\"."
@@ -187,7 +187,7 @@
           "id": "B",
           "text": "X200 batteries are badly made.",
           "correct": false,
-          "feedback": "Tempting, because it links the evidence to the advice. But the reviewer never says it. Spotting that hidden step is useful, and it's move 2."
+          "feedback": "Tempting, because it links the evidence to the advice. But the reviewer never says it. Spotting that hidden step is useful, and it's skill 2."
         },
         {
           "id": "C",
@@ -269,7 +269,7 @@
           "id": "C",
           "text": "Evening visits last 70 minutes on average, against 45 in the morning.",
           "correct": false,
-          "feedback": "This is the evidence. Notice it measures time spent, not dedication. Whether longer visits mean more dedication is a hidden assumption, and that's move 2."
+          "feedback": "This is the evidence. Notice it measures time spent, not dedication. Whether longer visits mean more dedication is a hidden assumption, and that's skill 2."
         },
         {
           "id": "D",
@@ -386,7 +386,7 @@
           "id": "D",
           "text": "Who makes the cereal?",
           "correct": false,
-          "feedback": "Who is behind a claim matters, and that's move 5. First, find out what the claim actually says."
+          "feedback": "Who is behind a claim matters, and that's skill 4. First, find out what the claim actually says."
         }
       ],
       "takeaway": "Watch for phrases that sound like a promise but commit to almost nothing."
@@ -555,7 +555,7 @@
           "id": "A",
           "text": "No: who was asked, when, what was asked and the result are all stated.",
           "correct": true,
-          "feedback": "Right. The meaning is clear. Whether to trust the survey, such as how the 1,000 people were chosen and who ran it, is a separate question, and that's move 5."
+          "feedback": "Right. The meaning is clear. Whether to trust the survey, such as how the 1,000 people were chosen and who ran it, is a separate question, and that's skill 4."
         },
         {
           "id": "B",
@@ -711,7 +711,7 @@
           "id": "B",
           "text": "The new manager caused sales to rise.",
           "correct": false,
-          "feedback": "The update invites this by placing the two facts side by side, but it never says one caused the other. Whether it did is move 3."
+          "feedback": "The update invites this by placing the two facts side by side, but it never says one caused the other. Whether it did is skill 3."
         },
         {
           "id": "C",
@@ -748,7 +748,7 @@
           "id": "B",
           "text": "Yes. \"Every\" flight being late is too strong a claim to believe without seeing the figures.",
           "correct": false,
-          "feedback": "Doubting the data is a different question (move 5). The question here is whether the conclusion goes beyond the evidence as stated."
+          "feedback": "Doubting the data is a different question (skill 4). The question here is whether the conclusion goes beyond the evidence as stated."
         },
         {
           "id": "C",

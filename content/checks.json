@@ -1,5 +1,5 @@
 {
-  "note": "Two matched forms. Each learner takes one before starting and the other after finishing the launch moves; which comes first is random.",
+  "note": "Two matched forms. Each learner takes one before starting and the other after finishing the launch skills; which comes first is random.",
   "forms": {
     "A": [
       {
@@ -66,7 +66,7 @@
             "id": "C",
             "text": "Do hairdressers recommend this brand to customers with frizzy hair?",
             "correct": false,
-            "feedback": "That's about who backs it, which is move 5. It doesn't pin down what is claimed."
+            "feedback": "That's about who backs it, which is skill 4. It doesn't pin down what is claimed."
           },
           {
             "id": "D",
@@ -524,7 +524,7 @@
             "id": "C",
             "text": "Do tech reviewers rate this brand's phones well overall?",
             "correct": false,
-            "feedback": "That's about who backs it, which is move 5. It doesn't pin down what is claimed."
+            "feedback": "That's about who backs it, which is skill 4. It doesn't pin down what is claimed."
           },
           {
             "id": "D",
