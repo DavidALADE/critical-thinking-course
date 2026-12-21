@@ -1,175 +1,308 @@
-// Walks a learner through every available move on a phone-sized screen and fails on any page error.
-// Run: node tests/e2e.mjs  (needs Playwright with Chromium available)
+// Plays every game on a phone-sized screen and fails on any page error or sideways overflow.
+// Run: node tests/e2e.mjs [folder for screenshots]   (needs Playwright with Chromium available)
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
+import { mkdirSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import { encode } from "../js/trap-code.js";
 
 const require = createRequire(import.meta.url);
-const { chromium, devices } = require("playwright");
+const { chromium } = require("playwright");
 const PORT = 8137;
+const URL_ = `http://localhost:${PORT}/`;
+const shots = process.argv[2];
+if (shots) mkdirSync(shots, { recursive: true });
 const server = spawn("python3", ["-m", "http.server", String(PORT)], { cwd: new URL("..", import.meta.url).pathname, stdio: "ignore" });
 await new Promise((r) => setTimeout(r, 800));
 
 const errors = [];
+const content = JSON.parse(readFileSync(new URL("../content/practice.json", import.meta.url), "utf8"));
+const questions = Object.values(content).flat();
 const browser = await chromium.launch();
-try {
-  const ctx = await browser.newContext({ ...devices["iPhone 13"] });
-  await ctx.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
-  const page = await ctx.newPage();
-  // Capture the anonymous results the app sends, and check they hold nothing personal.
-  const sent = [];
-  await page.route("**/api/record", async (route) => { sent.push(JSON.parse(route.request().postData())); await route.fulfill({ status: 204 }); });
+
+// A fresh visitor. `saved` puts progress in the browser before the page opens.
+async function visitor({ hash = "", saved = {}, width = 390, height = 740, share = "none" } = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, acceptDownloads: true });
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: URL_ });
+  await context.addInitScript(
+    ([saved, share]) => {
+      if (!sessionStorage.seeded) for (const [k, v] of Object.entries(saved)) localStorage.setItem(k, JSON.stringify(v));
+      sessionStorage.seeded = "yes";
+      window.shared = [];
+      if (share === "sheet") {
+        navigator.canShare = () => true;
+        navigator.share = async (d) => void window.shared.push({ text: d.text, url: d.url, files: (d.files || []).map((f) => [f.name, f.size]) });
+      } else delete Navigator.prototype.share;
+    },
+    [saved, share],
+  );
+  const page = await context.newPage();
+  page.setDefaultTimeout(6000);
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-
-  async function walk(move) {
-    await page.goto(`http://localhost:${PORT}/`);
-    await page.getByRole("link", { name: new RegExp(move.title) }).last().click();
-
-    // Cold case: unscored, no confidence asked.
-    await page.getByRole("heading", { name: "Try this first" }).waitFor();
-    assert.equal(await page.getByText("How sure are you?").count(), 0);
-    await page.locator(".option").first().click();
-    await page.getByRole("button", { name: "Check my answer" }).click();
-    await page.getByRole("button", { name: "Continue" }).click();
-
-    // Worked example, then half-worked.
-    await page.getByRole("heading", { name: move.question }).waitFor();
-    await page.getByRole("button", { name: "Try one with me" }).click();
-    await page.getByRole("heading", { name: /Half done/ }).waitFor();
-    assert.ok(await page.locator(".steps li").count() >= 2);
-    await page.locator(".option").nth(2).click();
-    const check = page.getByRole("button", { name: "Check my answer" });
-    assert.equal(await check.isDisabled(), true, "needs a confidence rating first");
-    await page.getByRole("button", { name: "Fairly sure" }).click();
-    await check.click();
-    await page.locator(".feedback .verdict").waitFor();
-    await page.getByRole("button", { name: "Continue" }).click();
-
-    // Practice: answer correctly until mastered; handle reasons and text drills.
-    let practised = 0;
-    while (practised < 15) {
-      if (await page.getByText("Skill unlocked", { exact: true }).count() || await page.getByRole("heading", { name: /Come back tomorrow/ }).count()) break;
-      await page.locator(".drill").waitFor();
-      if (await page.locator("textarea#answer").count()) {
-        await page.fill("textarea#answer", "A specific number, when it was measured and by whom.");
-      } else {
-        // Pick the option the content marks correct.
-        const stem = await page.locator(".stem").innerText();
-        const correct = await page.evaluate(async ([s, f]) => {
-          const m = await (await fetch(f)).json();
-          const d = m.drills.find((x) => x.stem === s);
-          return d.options.find((o) => o.correct).id;
-        }, [stem, `content/${move.file}`]);
-        await page.locator(`.option[data-id="${correct}"]`).click();
-      }
-      if (await page.locator("textarea#reason").count()) {
-        assert.equal(await page.getByRole("button", { name: "Check my answer" }).isDisabled(), true);
-        await page.fill("textarea#reason", "Because it is the only statement the others support.");
-      }
-      await page.getByRole("button", { name: "Certain" }).click();
-      await page.getByRole("button", { name: "Check my answer" }).click();
-      if (await page.getByRole("button", { name: "Mark my answer" }).count()) {
-        await page.locator(".checklist input").nth(0).check();
-        await page.locator(".checklist input").nth(1).check();
-        await page.getByRole("button", { name: "Mark my answer" }).click();
-      }
-      await page.locator(".feedback .verdict").waitFor();
-      assert.equal(await page.locator(".feedback .verdict").innerText(), "Right");
-      await page.getByRole("button", { name: "Continue" }).click();
-      practised++;
+  const sent = [];
+  await page.route("**/api/record", async (route) => {
+    sent.push(JSON.parse(route.request().postData()));
+    await route.fulfill({ status: 204 });
+  });
+  await page.goto(URL_ + (hash && "#" + hash));
+  const tap = (text) => page.locator("button:visible", { hasText: text }).first().click();
+  const taps = async (...list) => {
+    for (const t of list) await tap(t);
+  };
+  const people = async (...ids) => {
+    for (const i of ids) await page.click(`[data-p="${i}"]`);
+  };
+  const look = async (name) => {
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    assert.ok(wide <= 0, `${name} is ${wide}px too wide at ${width}`);
+    if (shots) {
+      await page.waitForTimeout(700);
+      await page.screenshot({ path: `${shots}/${name}-${width}.png` });
     }
-    await page.getByText("Skill unlocked", { exact: true }).waitFor();
-    if (move.id === "m1") { await page.waitForTimeout(600); await page.screenshot({ path: "/tmp/ctc-unlock.png" }); }
-    assert.ok(practised >= 5 && practised <= 6, `${move.id} mastered after ${practised}`);
-    results.push(`${move.id}: ${practised}`);
-    // Unlocked without pressing Save, and extra practice still works afterwards.
-    await page.goto(`http://localhost:${PORT}/#home`);
-    await page.getByRole("link", { name: `Skill ${move.number}: ${move.title}, Unlocked` }).click();
-    await page.getByRole("button", { name: "Practise more" }).click();
-    await page.getByText("Extra practice 1 of 5").waitFor();
-    await page.evaluate((id) => { const k = "ctc.v1", s = JSON.parse(localStorage[k]); s.moves[id].stage = "mission"; localStorage[k] = JSON.stringify(s); }, move.id);
+  };
+  const sees = (text) => page.getByText(text).filter({ visible: true }).first().waitFor();
+  const screen = () => page.evaluate(() => location.hash);
+  return { page, sent, tap, taps, people, look, sees, screen, close: () => context.close() };
+}
+
+async function play(name, fn) {
+  const before = errors.length;
+  try {
+    await fn();
+    console.log(`${errors.length > before ? "✗" : "✓"} ${name}`);
+  } catch (e) {
+    errors.push(`${name}: ${e.message}`);
+    console.log(`✗ ${name}`);
+  }
+}
+
+const allPlayed = {
+  version: 2,
+  games: Object.fromEntries(["crowd", "shop", "dive", "gap", "ask"].map((g) => [g, { solo: [true, true, true], at: 1 }])),
+  practice: { seen: {}, rounds: 0 },
+  shared: false,
+};
+
+try {
+  await play("a new visitor plays all five games and level 2 in one sitting", async () => {
+    const v = await visitor();
+    const { page, tap, taps, people, look, sees, sent } = v;
+    await look("crowd-start");
+    await tap("Buy it");
+    await people(0, 1, 2, 3, 4);
+    await taps("Ask the rest", "already");
+    await look("crowd-fair");
+    await people(2, 4, 6, 8, 9, 11);
+    await taps("Skip", "on my own");
+    await people(0, 1, 2, 3, 4);
+    await taps("Ask the rest", /^Yes$/);
+    await look("crowd-end");
+    await tap("What did I");
+    await sees("confounder");
+    await look("crowd-learned");
+    await tap("Next: the sale sign");
+
+    await taps("$54", /^Yes$/);
+    await page.click('[data-i="2"][data-v="70"]');
+    for (const i of [0, 1]) await page.click(`[data-i="${i}"][data-v="1"]`);
+    await taps("Up to", "on my own", "Almost nothing", "Next sign", /^\$8$/, "Next sign", "maybe a lot more", "See how");
+    await sees("You got 3 of 3 right");
+    await taps("What did I", "Next: help a friend");
+
+    await tap("Let me check");
+    for (const w of [4, 2, 1]) {
+      await page.click(`[data-w="${w}"]`);
+      await tap(w === 1 ? "tell Sam" : "deeper");
+    }
+    await taps("less sick leave", "on my own", "deeper", "deeper", /^Share it$/);
+    await taps("What did I", "Next: test a friend");
+
+    await tap("test the plan");
+    for (const [i, t] of [
+      [0, "Yes, knock"],
+      [1, "No, it"],
+      [2, "Yes, knock"],
+      [3, "No, it"],
+    ]) {
+      await page.click(`[data-b="${i}"]`);
+      await tap(t);
+      await page.waitForTimeout(600);
+    }
+    await taps("Ask Nina", "on my own", "only sounds sure", "Next arg", "Nothing else", "Next arg", "Nothing else", "See how");
+    await taps("What did I", "Next: ask an AI");
+
+    await taps("another way", "bit of both", "Neither", "better one");
+    for (const [i, n] of [
+      [0, 2],
+      [1, 1],
+      [2, 2],
+    ])
+      for (let k = 0; k < n; k++) await page.click(`[data-l="${i}"]`);
+    await taps("Ask the AI", "on my own", "pushes", "Next q", "fair", "Next q", "pushes", "See how");
+    await taps("What did I", "Level 2");
+
+    for (const k of [0, 5, 4, 5, 1, 2, 3]) {
+      await page.click(`[data-k="${k}"]`);
+      await tap(/Next case|See how/);
+    }
+    await sees("7 of 7, with no labels");
+    await look("mix-end");
+    await tap("Share something");
+    await look("share");
+
+    await page.goto(URL_ + "#home");
+    assert.equal(await page.locator(".was").count(), 6);
+    await look("home");
     await page.reload();
-    await page.getByText("Skill unlocked", { exact: true }).waitFor();
-    await page.locator("#mission").check();
-    await page.getByRole("button", { name: "Save" }).click();
-    await page.getByRole("link", { name: `Skill ${move.number}: ${move.title}, Unlocked` }).waitFor();
-  }
+    assert.equal(await page.locator(".was").count(), 6, "progress survives a reload");
 
-  async function takeCheck(hash, heading) {
-    await page.goto(`http://localhost:${PORT}/#${hash}`);
-    for (let i = 0; i < 12; i++) {
-      // A refresh part-way through keeps the answers so far.
-      if (i === 5) { await page.reload(); await page.getByText("· 6 of 12").waitFor(); }
-      await page.locator(".option").first().click();
-      await page.getByRole("button", { name: "Unsure", exact: true }).click();
-      await page.getByRole("button", { name: i < 11 ? "Next" : "Finish", exact: true }).click();
+    assert.deepEqual(
+      sent.filter((s) => s.source === "start").map((s) => s.item),
+      ["crowd", "shop", "dive", "gap", "ask", "mix"],
+    );
+    for (const last of ["crowd-tea", "shop-3", "dive-bus", "gap-3", "ask-3", "mix-7"])
+      assert.equal(sent.filter((s) => s.item === last && s.correct).length, 1, last);
+    await v.close();
+  });
+
+  await play("always tapping the first answer never finishes a game", async () => {
+    for (const game of ["crowd", "shop", "dive", "gap", "ask"]) {
+      const v = await visitor({ hash: game });
+      for (let i = 0; i < 40; i++) {
+        const b = v.page.locator(`#${game} .foot button:enabled:visible`).first();
+        if (!(await b.count())) break;
+        await b.click({ timeout: 1500 }).catch(() => {});
+      }
+      const state = await v.page.evaluate(() => JSON.parse(localStorage.getItem("tit.v2")));
+      assert.ok(!state || !state.games[game], `${game} was finished by tapping the first button`);
+      await v.close();
     }
-    await page.getByRole("heading", { name: heading }).waitFor();
-    await page.getByLabel(/You got \d+ of 12/).waitFor();
-    await page.getByRole("link", { name: "Review your 12 answers" }).click();
-    await page.getByRole("heading", { name: "Your 12 answers" }).waitFor();
-    assert.equal(await page.locator(".answer-card").count(), 12);
-    await page.locator(".answer-strip a").nth(8).click();
-    await page.getByRole("heading", { name: "Your 12 answers" }).waitFor();
-    assert.ok(await page.locator("#q-9").evaluate((n) => Math.abs(n.getBoundingClientRect().top) < 200), "question number scrolls to its answer");
-    await page.getByRole("link", { name: "Back to your results" }).last().click();
-    await page.getByRole("heading", { name: heading }).waitFor();
-  }
+  });
 
-  const index = await (await fetch(`http://localhost:${PORT}/content/index.json`)).json();
-  const results = [];
-  await page.goto(`http://localhost:${PORT}/`);
-  await page.getByRole("heading", { name: /skill, not a talent/ }).waitFor();
-  await page.screenshot({ path: "/tmp/ctc-welcome.png" });
-  await page.getByRole("button", { name: /more motivated students/ }).click();
-  await page.getByText("Nice.").waitFor();
-  await page.screenshot({ path: "/tmp/ctc-welcome-answered.png", fullPage: true });
-  await page.getByRole("button", { name: "Keep going: start the course" }).click();
-  await page.getByText("Starting check · 1 of 12").waitFor();
-  // The full explanation stays one tap away.
-  await page.goto(`http://localhost:${PORT}/#how`);
-  await page.getByRole("heading", { name: "Critical thinking for everyday life, and for using AI." }).waitFor();
-  await takeCheck("check-start", "Your starting point");
-  for (const move of index.moves.filter((m) => m.available)) await walk(move);
-  await page.goto(`http://localhost:${PORT}/`);
-  await page.getByRole("link", { name: "Take the final check" }).waitFor();
-  await takeCheck("check-end", "Then and now");
-  assert.ok(await page.locator(".meter-pair", { hasText: "End" }).count() >= 4);
-  await page.screenshot({ path: "/tmp/ctc-checks.png", fullPage: true });
+  await play("practice shows every kind of answer and remembers it", async () => {
+    const v = await visitor({ hash: "home", saved: { "tit.v2": allPlayed } });
+    await v.page.click("#keep");
+    for (let i = 0; i < 5; i++) {
+      const stem = await v.page.locator(".case").innerText();
+      const q = questions.find((x) => x.stem.replace(/\s+/g, " ").trim() === stem.replace(/\s+/g, " ").trim());
+      assert.ok(q, `on screen but not in the file: ${stem}`);
+      const pick = q.options.find((o) => o.correct === i > 1);
+      await v.look(`practice-${i}`);
+      await v.page.getByRole("button", { name: pick.text, exact: true }).click();
+      await v.sees(i > 1 ? "✓ Right." : "✗ Not quite.");
+      await v.look(`practice-${i}-after`);
+      await v.tap(/Next case|See how/);
+    }
+    await v.sees("You got 3 of 5 right");
+    await v.look("practice-end");
+    assert.equal(v.sent.length, 5);
+    const seen = await v.page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("tit.v2")).practice.seen).length);
+    assert.equal(seen, 5);
+    await v.tap("Five more");
+    await v.sees("Case 1 of 5");
+    await v.close();
+  });
 
-  // Thinking with AI: eight cases, answered correctly, then the finish screen.
-  await page.goto(`http://localhost:${PORT}/`);
-  await page.getByRole("link", { name: /Thinking with AI/ }).click();
-  const ai = await (await fetch(`http://localhost:${PORT}/content/ai-cases.json`)).json();
-  for (const d of ai.drills) {
-    await page.getByText(d.stem).waitFor();
-    await page.locator(`.option[data-id="${d.options.find((o) => o.correct).id}"]`).click();
-    if (await page.locator("textarea#reason").count()) await page.fill("textarea#reason", "Because it keeps my own judgement in charge.");
-    await page.getByRole("button", { name: "Certain", exact: true }).click();
-    await page.getByRole("button", { name: "Check my answer" }).click();
-    assert.equal(await page.locator(".feedback .verdict").innerText(), "Right");
-    await page.getByRole("button", { name: "Continue" }).click();
-  }
-  await page.getByRole("heading", { name: "You've finished the AI cases" }).waitFor();
+  await play("a sign reaches a friend, who can play it and send one back", async () => {
+    const v = await visitor({ hash: "trap" });
+    await v.taps("Notebooks", "The experts", "straight");
+    await v.look("trap");
+    await v.tap("Send it");
+    await v.sees("Link copied");
+    const message = await v.page.evaluate(() => navigator.clipboard.readText());
+    const code = message.match(/#t=(\w+)$/)[1];
+    assert.ok(v.sent.some((s) => s.source === "share" && s.item === "trap"));
+    const f = await visitor({ hash: "t=" + code });
+    await f.sees("Ours came third");
+    await f.look("friend");
+    await f.tap("It’s a trap");
+    await f.sees("It was honest.");
+    await f.look("friend-after");
+    assert.deepEqual(
+      f.sent.map((s) => [s.source, s.item, s.correct]),
+      [["friend", "trap-3-straight", false]],
+    );
+    await f.tap("Make one for them");
+    assert.equal(await f.screen(), "#trap");
+    await f.close();
+    const p = await visitor({ hash: "trap", share: "sheet" });
+    await p.tap("Send it");
+    await p.sees("Now see if they fall for it");
+    assert.match((await p.page.evaluate(() => window.shared))[0].url, /#t=\w\w$/);
+    await p.close();
+    const junk = await visitor({ hash: "t=<b>" });
+    await junk.sees("Maya");
+    await junk.close();
+    await v.close();
+  });
 
-  // Progress page shows calibration and survives a reload.
-  await page.goto(`http://localhost:${PORT}/#progress`);
-  await page.getByRole("heading", { name: "Your progress" }).waitFor();
-  await page.reload();
-  await page.getByText(/cases answered, \d+ right/).waitFor();
-  await page.screenshot({ path: "/tmp/ctc-progress.png" });
+  await play("a real claim becomes a picture, and its words are never sent", async () => {
+    const v = await visitor({ hash: "wild" });
+    await v.look("wild");
+    await v.tap("Pick the");
+    await v.sees("Write the claim first");
+    await v.page.fill("textarea", "@someone says buy gold");
+    await v.tap("Pick the");
+    await v.sees("Take out the link or @name");
+    await v.page.fill("textarea", "<img src=x onerror=alert(1)> Secretword makes you sleep better");
+    await v.taps("A post", "Pick the");
+    await v.page.click('[data-k="0"]');
+    await v.tap("holds up");
+    await v.sees("I checked, and it holds up.");
+    await v.look("wild-card");
+    const [file] = await Promise.all([v.page.waitForEvent("download"), v.tap("Share this card")]);
+    if (shots) await file.saveAs(`${shots}/card.png`);
+    assert.equal(file.suggestedFilename(), "caught-in-the-wild.png");
+    assert.ok(!JSON.stringify(v.sent).includes("Secretword"));
+    assert.deepEqual(v.sent, [{ type: "answer", source: "share", item: "wild", chosen: null, correct: false }]);
+    await v.close();
+    const p = await visitor({ hash: "wild", share: "sheet" });
+    await p.taps("Show me an example", "Pick the");
+    await p.page.click('[data-k="5"]');
+    await p.taps("haven’t checked", "I checked who", "Share this card");
+    await p.sees("Nice catch");
+    assert.ok((await p.page.evaluate(() => window.shared))[0].files[0][1] > 5000);
+    await p.close();
+  });
 
-  assert.deepEqual(errors, []);
-  const checkSent = sent.filter((d) => d.type === "check");
-  assert.deepEqual(checkSent.map((d) => d.kind), ["start", "end"], "both check scores sent");
-  assert.ok(checkSent.every((d) => d.total === 12 && d.answers.length === 12));
-  assert.equal(typeof checkSent[1].startScore, "number", "final check carries the starting score");
-  const answerSent = sent.filter((d) => d.type === "answer");
-  assert.ok(answerSent.length > 20, "lesson answers sent");
-  for (const d of answerSent) assert.deepEqual(Object.keys(d).sort(), ["chosen", "correct", "item", "source", "type"], "no extra fields such as typed reasons");
-  console.log(`E2E passed. Practice drills to mastery: ${results.join(", ")}.`);
+  await play("someone from the first version keeps their progress", async () => {
+    const old = { version: 1, attempts: [{ drillId: questions[0].id, correct: true, at: 5 }], moves: { m1: { completedAt: 5 } }, review: [], sessionDays: [] };
+    const v = await visitor({ hash: "move-m1", saved: { "ctc.v1": old } });
+    await v.sees("This course has been rebuilt");
+    assert.deepEqual(await v.page.evaluate(() => JSON.parse(localStorage.getItem("ctc.v1"))), old, "the old progress is left alone");
+    await v.close();
+  });
+
+  await play("about page clears progress only after a second tap", async () => {
+    const v = await visitor({ hash: "about", saved: { "tit.v2": allPlayed } });
+    await v.look("about");
+    const played = () => v.page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("tit.v2")).games).length);
+    await v.tap("Clear my progress");
+    assert.equal(await played(), 5);
+    await v.tap("Tap again");
+    assert.equal(await played(), 0);
+    await v.close();
+  });
+
+  await play("every screen fits small phones and wide screens", async () => {
+    for (const [width, height] of [
+      [320, 568],
+      [1280, 760],
+    ])
+      for (const hash of ["crowd", "home", "shop", "dive", "gap", "ask", "mix", "practice", "trap", "share", "wild", "about", "t=" + encode([1, 2, 1])]) {
+        const v = await visitor({ hash, width, height, saved: { "tit.v2": allPlayed } });
+        await v.page.waitForTimeout(150);
+        await v.look(hash.replace(/=.*/, "-link"));
+        await v.close();
+      }
+  });
 } finally {
   await browser.close();
   server.kill();
 }
+if (errors.length) {
+  console.error("\n" + errors.join("\n"));
+  process.exit(1);
+}
+console.log("All walkthroughs passed.");

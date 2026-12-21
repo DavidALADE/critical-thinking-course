@@ -1,0 +1,2930 @@
+{
+ "crowd": [
+  {
+   "id": "m3-d01",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"Children who eat breakfast do better at school. So breakfast boosts school results.\"",
+   "prompt": "Which other explanation is most worth worrying about?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Some children simply don't like eating anything first thing in the morning.",
+     "correct": false,
+     "feedback": "True of some children, but it doesn't explain why breakfast-eaters do better."
+    },
+    {
+     "id": "B",
+     "text": "None really: breakfast clearly helps children concentrate.",
+     "correct": false,
+     "feedback": "That's one way breakfast might help, but the pattern alone doesn't show it. A supportive home is a serious rival that the pattern can't rule out."
+    },
+    {
+     "id": "C",
+     "text": "Families who make sure of breakfast may also help with sleep and homework.",
+     "correct": true,
+     "feedback": "Right. Breakfast could be a sign of an organised, supportive home, and that home could be what raises results."
+    },
+    {
+     "id": "D",
+     "text": "Many breakfast cereals have added vitamins and minerals.",
+     "correct": false,
+     "feedback": "This would support the breakfast explanation, not offer a different one."
+    }
+   ],
+   "takeaway": "When two things go together, ask what else comes with the first one. That \"something else\" may be the real cause."
+  },
+  {
+   "id": "m3-d02",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"People who exercise a lot say they're happier. So exercise makes people happier.\"",
+   "prompt": "Which explanation turns cause and effect around?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Happier people may have more energy to exercise.",
+     "correct": true,
+     "feedback": "Right. The arrow could run the other way: being happier could lead to exercising, rather than the reverse. Both could be partly true."
+    },
+    {
+     "id": "B",
+     "text": "Some unhappy people exercise a lot.",
+     "correct": false,
+     "feedback": "That's an exception, not an explanation of the overall pattern."
+    },
+    {
+     "id": "C",
+     "text": "Exercise is good for your heart and lungs as well as your mood.",
+     "correct": false,
+     "feedback": "This is about other benefits of exercise. It doesn't turn the cause around."
+    },
+    {
+     "id": "D",
+     "text": "People may overstate how much exercise they do when asked in a survey.",
+     "correct": false,
+     "feedback": "That's a worry about measurement, and a fair one. But it doesn't reverse the direction of cause."
+    }
+   ],
+   "takeaway": "Always ask: could the \"effect\" be causing the \"cause\"?"
+  },
+  {
+   "id": "m3-d03",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A sports team fired its coach after a run of awful results. Under the new coach, results improved. Fans say the new coach is clearly better.",
+   "prompt": "Which other explanation is most worth worrying about?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The new coach may be paid a great deal more than the old coach was.",
+     "correct": false,
+     "feedback": "Pay doesn't explain the improvement in results."
+    },
+    {
+     "id": "B",
+     "text": "Awful runs tend to end on their own; results drift back towards normal.",
+     "correct": true,
+     "feedback": "Right. Teams fire coaches at the lowest point, so some recovery was likely whoever took over. Comparing with the team's usual results would help."
+    },
+    {
+     "id": "C",
+     "text": "Fans may simply like the new coach more as a person than the old one.",
+     "correct": false,
+     "feedback": "Liking a coach doesn't explain the results, though it may colour how fans read them."
+    },
+    {
+     "id": "D",
+     "text": "None: results improved straight after the change.",
+     "correct": false,
+     "feedback": "Timing alone doesn't settle it. Coaches are fired at the low point, so results were likely to recover whoever took over."
+    }
+   ],
+   "takeaway": "Things picked at their worst point usually get better anyway. Ask what \"normal\" looks like."
+  },
+  {
+   "id": "m3-d04",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "A company says staff who use its wellbeing app take fewer sick days than staff who don't.",
+   "prompt": "Which information would best show whether the app is the cause?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Whether app users say in a survey that they feel healthier since they started using it.",
+     "correct": false,
+     "feedback": "Feeling healthier isn't the same as fewer sick days, and app users may want to say nice things about it."
+    },
+    {
+     "id": "B",
+     "text": "How many staff across the whole company have downloaded the app so far this year.",
+     "correct": false,
+     "feedback": "Downloads tell you about popularity, not whether the app reduces sick days."
+    },
+    {
+     "id": "C",
+     "text": "What ratings the app gets from users in the app store.",
+     "correct": false,
+     "feedback": "Ratings measure whether people like it, not whether it reduces sick days."
+    },
+    {
+     "id": "D",
+     "text": "Sick days before and after starting the app, against similar staff who didn't.",
+     "correct": true,
+     "feedback": "Right. This compares people with themselves before and after, and against similar people over the same time. It still can't fully rule out that healthier or more motivated staff choose the app; offering it to a random half of staff would be the cleanest test."
+    }
+   ],
+   "takeaway": "A good test compares like with like: the same people before and after, against similar people who didn't change."
+  },
+  {
+   "id": "m3-d05",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"Areas with more police officers have more crime. So police presence causes crime.\"",
+   "prompt": "What's the most likely explanation of the pattern?",
+   "options": [
+    {
+     "id": "A",
+     "text": "More police are sent to areas that already have more crime.",
+     "correct": true,
+     "feedback": "Right. Crime causes police to be sent, not the other way round."
+    },
+    {
+     "id": "B",
+     "text": "Police officers sometimes make mistakes when they arrest people on the street.",
+     "correct": false,
+     "feedback": "Mistakes happen, but they don't explain why busier policing goes with more crime."
+    },
+    {
+     "id": "C",
+     "text": "Crime figures are published by the government every year.",
+     "correct": false,
+     "feedback": "When figures are published doesn't explain the pattern."
+    },
+    {
+     "id": "D",
+     "text": "Some areas with few police officers also have a fair amount of crime.",
+     "correct": false,
+     "feedback": "An exception doesn't explain the overall pattern."
+    }
+   ],
+   "takeaway": "When a solution goes with a problem, the problem may have brought the solution."
+  },
+  {
+   "id": "m3-d06",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "Since a new gym opened in the town, fewer people have been visiting the local health clinic. The mayor says the gym has improved the town's health.",
+   "prompt": "Which fact would most suggest a different explanation?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The gym charges a monthly fee that many people in the town can't easily afford.",
+     "correct": false,
+     "feedback": "This might limit the gym's effect, but it doesn't explain the drop in clinic visits."
+    },
+    {
+     "id": "B",
+     "text": "Some of the gym's members live in neighbouring towns.",
+     "correct": false,
+     "feedback": "This doesn't explain fewer visits to this town's clinic."
+    },
+    {
+     "id": "C",
+     "text": "Doctors often recommend regular exercise to their patients.",
+     "correct": false,
+     "feedback": "This fits the mayor's explanation; it doesn't offer another."
+    },
+    {
+     "id": "D",
+     "text": "The clinic started offering phone and online appointments that same month.",
+     "correct": true,
+     "feedback": "Right. If many visits moved to phone and online, in-person visits would fall with no change in health."
+    }
+   ],
+   "takeaway": "Before crediting a change, ask what else changed at the same time."
+  },
+  {
+   "id": "m3-d07",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "You ask an AI why your houseplant's leaves are turning yellow. It answers: \"Overwatering. Water it once a week instead.\"",
+   "prompt": "What's the best thing to do before following the advice?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Follow it straight away, since the AI has read far more about plants than you have.",
+     "correct": false,
+     "feedback": "The AI may know a lot, but it gave one cause without seeing your plant. Ask for the alternatives."
+    },
+    {
+     "id": "B",
+     "text": "Ask what else turns leaves yellow, and what signs would tell the causes apart.",
+     "correct": true,
+     "feedback": "Right. Yellow leaves can come from too much water, too little light, too little water or pests. Checking the soil and the leaves tells you which."
+    },
+    {
+     "id": "C",
+     "text": "Ask the AI to explain in detail how overwatering damages a plant's roots.",
+     "correct": false,
+     "feedback": "This deepens one explanation without checking whether it's the right one."
+    },
+    {
+     "id": "D",
+     "text": "Water it less and also move it to a sunnier spot, to cover both causes at once.",
+     "correct": false,
+     "feedback": "Changing two things at once means you'll never know which one mattered, or if either did."
+    }
+   ],
+   "takeaway": "When an AI gives you one cause, ask it for the others and how to tell them apart."
+  },
+  {
+   "id": "m3-d08",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": true,
+   "fictional": true,
+   "stem": "In a trial, 2,000 volunteers were split at random into two groups. One got a vaccine, the other a dummy injection, and nobody knew which. 10 people in the vaccine group got ill, against 90 in the other group.",
+   "prompt": "Which other explanation is most worth worrying about?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The vaccine group may have been healthier than the other group to start with.",
+     "correct": false,
+     "feedback": "The random split makes that very unlikely with 1,000 people in each group."
+    },
+    {
+     "id": "B",
+     "text": "People who knew they'd been vaccinated may have taken fewer precautions afterwards.",
+     "correct": false,
+     "feedback": "Nobody knew which injection they'd had, so this can't explain the gap."
+    },
+    {
+     "id": "C",
+     "text": "None of these: the random, blind split makes them very unlikely.",
+     "correct": true,
+     "feedback": "Right. Random assignment makes the groups alike in everything but the vaccine, and blinding stops behaviour changing. 10 against 90 is far too big a gap for chance."
+    },
+    {
+     "id": "D",
+     "text": "Illness may have been more common at the time of year the trial took place.",
+     "correct": false,
+     "feedback": "Both groups were tested at the same time, so the season affects them equally."
+    }
+   ],
+   "takeaway": "A fair test, with random groups and blinding, is what rules rivals out. Notice when it has been done."
+  },
+  {
+   "id": "m3-d09",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A new teacher's class got the best exam results in the school this year. The class has 12 pupils.",
+   "prompt": "Which other explanation is most worth worrying about?",
+   "options": [
+    {
+     "id": "A",
+     "text": "With only 12 pupils, a few strong students could explain it.",
+     "correct": true,
+     "feedback": "Right. Small groups swing a lot from year to year. You'd want several years, or more classes, before crediting the teacher."
+    },
+    {
+     "id": "B",
+     "text": "The new teacher may be especially popular with pupils and with their parents.",
+     "correct": false,
+     "feedback": "Popularity doesn't explain results on its own."
+    },
+    {
+     "id": "C",
+     "text": "The exams may have been easier this year for every pupil who took them.",
+     "correct": false,
+     "feedback": "Easier exams would lift every class, so they can't explain why this class came top."
+    },
+    {
+     "id": "D",
+     "text": "None of these: coming top of the whole school is strong evidence.",
+     "correct": false,
+     "feedback": "With only 12 pupils, coming top can easily happen by chance. You'd want several years or more classes before crediting the teacher."
+    }
+   ],
+   "takeaway": "Small groups produce extreme results, good and bad, by chance. Be slow to credit or blame."
+  },
+  {
+   "id": "m3-d10",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"Students who sit at the front of the class get better grades. So sitting at the front improves your grades.\"",
+   "prompt": "Which is the strongest other explanation?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Classrooms differ in size and in how many rows of desks they have.",
+     "correct": false,
+     "feedback": "True, but it doesn't explain why front-sitters get better grades."
+    },
+    {
+     "id": "B",
+     "text": "Front rows are closer to the board, so students there can see better.",
+     "correct": false,
+     "feedback": "That's a way sitting at the front might help, so it supports the claim rather than offering another explanation."
+    },
+    {
+     "id": "C",
+     "text": "Some students sitting at the back of the room still do very well.",
+     "correct": false,
+     "feedback": "An exception doesn't explain the overall pattern."
+    },
+    {
+     "id": "D",
+     "text": "More motivated students may choose to sit at the front.",
+     "correct": true,
+     "feedback": "Right. Motivation could lead to both sitting at the front and getting good grades."
+    }
+   ],
+   "takeaway": "Ask who chooses the \"cause\". The kind of person who chooses it may be the real explanation."
+  },
+  {
+   "id": "m3-d11",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"People who use sleep-tracking apps sleep worse than people who don't. So sleep apps harm your sleep.\"",
+   "prompt": "Which explanation turns cause and effect around?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Phone screens give off light that may make it harder to fall asleep.",
+     "correct": false,
+     "feedback": "This supports the claim that the apps harm sleep. It doesn't turn the cause around."
+    },
+    {
+     "id": "B",
+     "text": "People who already sleep badly are more likely to download a sleep app.",
+     "correct": true,
+     "feedback": "Right. Poor sleep may lead people to the app, rather than the app causing poor sleep."
+    },
+    {
+     "id": "C",
+     "text": "Some sleep-tracking apps charge a monthly fee to use their full features.",
+     "correct": false,
+     "feedback": "Cost doesn't explain the link between apps and poor sleep."
+    },
+    {
+     "id": "D",
+     "text": "Sleep apps are popular in many countries around the world.",
+     "correct": false,
+     "feedback": "Popularity doesn't explain why app users sleep worse."
+    }
+   ],
+   "takeaway": "People often take up a fix because they have the problem. Then the fix and the problem appear together."
+  },
+  {
+   "id": "m3-d12",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"Companies that spend more on advertising have higher sales. So advertising drives sales.\"",
+   "prompt": "Which is the strongest reason to doubt the direction of cause?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Some adverts annoy viewers so much that they avoid the brand entirely.",
+     "correct": false,
+     "feedback": "This suggests some adverts backfire, but it doesn't touch the direction of cause."
+    },
+    {
+     "id": "B",
+     "text": "Bigger companies tend to advertise on television rather than online.",
+     "correct": false,
+     "feedback": "This is about where companies advertise, not which way the cause runs."
+    },
+    {
+     "id": "C",
+     "text": "Many companies set their advertising budget as a share of their sales.",
+     "correct": true,
+     "feedback": "Right. If budgets follow sales, higher sales cause more advertising. The pattern would appear even if adverts did little."
+    },
+    {
+     "id": "D",
+     "text": "Advertising online now works better than advertising in newspapers.",
+     "correct": false,
+     "feedback": "This compares types of advert. It doesn't question the direction."
+    }
+   ],
+   "takeaway": "Ask how the \"cause\" gets decided. If it's set by the \"effect\", the arrow runs backwards."
+  },
+  {
+   "id": "m3-d13",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"Children who read a lot have bigger vocabularies. So reading builds vocabulary.\"",
+   "prompt": "Which explanation turns cause and effect around?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Children with bigger vocabularies find reading easier, so they read more.",
+     "correct": true,
+     "feedback": "Right. A big vocabulary makes reading enjoyable, which leads to more reading. Both directions can be true at once; the pattern alone can't tell you how much each matters."
+    },
+    {
+     "id": "B",
+     "text": "Some children prefer to read comics rather than full-length novels.",
+     "correct": false,
+     "feedback": "This is about what children read, not which way the cause runs."
+    },
+    {
+     "id": "C",
+     "text": "Schools test children's vocabulary at different ages and in different ways.",
+     "correct": false,
+     "feedback": "Testing methods don't explain the direction of the link."
+    },
+    {
+     "id": "D",
+     "text": "Parents who read aloud to their children every night also help their vocabulary.",
+     "correct": false,
+     "feedback": "That's a third factor, worth thinking about. But it doesn't run the cause the other way."
+    }
+   ],
+   "takeaway": "Both directions can be true together. The pattern alone can't tell you which matters more."
+  },
+  {
+   "id": "m3-d14",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"I wore my lucky socks and we won the match. I'm wearing them every week from now on.\"",
+   "prompt": "What's the main problem with this reasoning?",
+   "options": [
+    {
+     "id": "A",
+     "text": "One win can never show, on its own, that the socks did anything.",
+     "correct": true,
+     "feedback": "Right. Teams win and lose for many reasons. One result can't tell the socks' effect apart from chance."
+    },
+    {
+     "id": "B",
+     "text": "The socks might not be clean.",
+     "correct": false,
+     "feedback": "Funny, but not the problem with the reasoning."
+    },
+    {
+     "id": "C",
+     "text": "Other players in the team probably have their own lucky charms too.",
+     "correct": false,
+     "feedback": "Others having charms doesn't affect whether these socks did anything."
+    },
+    {
+     "id": "D",
+     "text": "Wearing them may give the player confidence, which really can help.",
+     "correct": false,
+     "feedback": "That's a possible way they might help, not a problem with the reasoning. And one win still can't show it."
+    }
+   ],
+   "takeaway": "One case can't separate a cause from luck. Ask how often it would happen anyway."
+  },
+  {
+   "id": "m3-d15",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "A town of 50,000 people had 6 cases of a rare cancer this year, where about 2 would be expected. Residents blame a new phone mast.",
+   "prompt": "What should you ask first?",
+   "options": [
+    {
+     "id": "A",
+     "text": "How tall the mast is and how much power it transmits each day.",
+     "correct": false,
+     "feedback": "Details of the mast come later. First you need to know whether 6 cases is unusual once chance is taken into account."
+    },
+    {
+     "id": "B",
+     "text": "Across thousands of towns, how often would one get 6 cases by chance?",
+     "correct": true,
+     "feedback": "Right. With thousands of towns, some will have unusually high counts by chance alone. A cluster needs checking, but chance is the first rival to rule out."
+    },
+    {
+     "id": "C",
+     "text": "Whether people living near the mast use their mobile phones more than others.",
+     "correct": false,
+     "feedback": "This assumes the mast is involved before checking whether the count is unusual at all."
+    },
+    {
+     "id": "D",
+     "text": "What the company that owns the mast says about health and safety.",
+     "correct": false,
+     "feedback": "The owner has an interest, and this doesn't address whether 6 cases is unusual."
+    }
+   ],
+   "takeaway": "Look at enough places and some will be extreme by chance. Ask how many places were looked at."
+  },
+  {
+   "id": "m3-d16",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "Sara's hay fever was the worst it had been all summer, so she tried a herbal remedy. Within days she felt much better.",
+   "prompt": "What other explanation should she consider?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Herbal remedies are natural, so they're less likely to have side effects.",
+     "correct": false,
+     "feedback": "That's a claim about safety, not an explanation of why she feels better. And natural doesn't mean safe."
+    },
+    {
+     "id": "B",
+     "text": "She may have paid quite a lot of money for the remedy at the pharmacy.",
+     "correct": false,
+     "feedback": "Price doesn't explain the improvement, though it may make her want it to have worked."
+    },
+    {
+     "id": "C",
+     "text": "Her friend uses the same remedy and is very happy with it.",
+     "correct": false,
+     "feedback": "Her friend's experience doesn't offer another explanation for Sara's improvement."
+    },
+    {
+     "id": "D",
+     "text": "Symptoms often ease after their worst point, remedy or not.",
+     "correct": true,
+     "feedback": "Right. People try remedies when they feel worst, which is often just before things improve anyway. Pollen counts change too."
+    }
+   ],
+   "takeaway": "We try things at our worst, then credit them for the recovery that was coming anyway."
+  },
+  {
+   "id": "m3-d17",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A school says its new reading scheme raised pupils' reading scores this year.",
+   "prompt": "Which information would most help you test the claim?",
+   "options": [
+    {
+     "id": "A",
+     "text": "How much the reading scheme cost the school to buy and run this year.",
+     "correct": false,
+     "feedback": "Cost matters for whether it's worth it, not for whether it worked."
+    },
+    {
+     "id": "B",
+     "text": "Whether the teachers enjoyed using the new scheme in their lessons.",
+     "correct": false,
+     "feedback": "Teachers' enjoyment doesn't show whether it raised scores."
+    },
+    {
+     "id": "C",
+     "text": "Whether scores also rose at similar schools without the scheme.",
+     "correct": true,
+     "feedback": "Right. If scores rose just as much elsewhere, something else, such as an easier test, is the likely cause."
+    },
+    {
+     "id": "D",
+     "text": "How many books are included in the scheme for each year group.",
+     "correct": false,
+     "feedback": "The number of books doesn't tell you whether the scheme caused the rise."
+    }
+   ],
+   "takeaway": "\"Compared with what?\" A rise means little until you know what happened without the change."
+  },
+  {
+   "id": "m3-d18",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "Your website's visits dropped in March. An AI tells you: \"This is because of Google's search update in March.\"",
+   "prompt": "Which check would best test the AI's explanation?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ask the AI how confident it is in its explanation, on a scale of 1 to 10.",
+     "correct": false,
+     "feedback": "An AI's stated confidence isn't evidence. You need a check against your own data."
+    },
+    {
+     "id": "B",
+     "text": "Check whether visits from email and social media dropped in March too.",
+     "correct": true,
+     "feedback": "Right. A Google update would only cut visits from Google searches. If only search visits fell, that fits the AI's explanation; if visits fell everywhere, something else is going on."
+    },
+    {
+     "id": "C",
+     "text": "Read a news article that confirms Google did release an update in March.",
+     "correct": false,
+     "feedback": "That shows the update happened, not that it caused your drop."
+    },
+    {
+     "id": "D",
+     "text": "Count how many pages your website has and how often you add new ones.",
+     "correct": false,
+     "feedback": "This doesn't separate the AI's explanation from the alternatives."
+    }
+   ],
+   "takeaway": "Test a cause by finding something that should differ if it's true. Here, Google visits versus the rest."
+  },
+  {
+   "id": "m3-d19",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A newspaper reports that Hospital A has a higher death rate than Hospital B, and says Hospital A gives worse care.",
+   "prompt": "What would you most want to know?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Whether Hospital A treats sicker patients than Hospital B.",
+     "correct": true,
+     "feedback": "Right. A hospital that takes the hardest cases will have more deaths even with excellent care. Fair comparisons adjust for how ill patients were."
+    },
+    {
+     "id": "B",
+     "text": "Whether Hospital A's figures cover a longer period.",
+     "correct": false,
+     "feedback": "A longer period means more deaths in total, but a death rate already allows for that, so it doesn't explain a higher rate."
+    },
+    {
+     "id": "C",
+     "text": "Which hospital has the newer buildings and more modern equipment.",
+     "correct": false,
+     "feedback": "This might relate to care, but the bigger rival is the kind of patients each hospital treats."
+    },
+    {
+     "id": "D",
+     "text": "What patients say about the food and the visiting hours at each hospital.",
+     "correct": false,
+     "feedback": "Patients' views on food don't explain death rates."
+    }
+   ],
+   "takeaway": "Before comparing outcomes, ask whether the groups started out the same."
+  },
+  {
+   "id": "m3-d22",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": true,
+   "fictional": true,
+   "stem": "Every time Ana eats peanuts, her lips swell within minutes. When she avoids them, it doesn't happen. An allergy test was positive for peanuts.",
+   "prompt": "Which other explanation is most worth worrying about?",
+   "options": [
+    {
+     "id": "A",
+     "text": "None stands out: the timing, avoiding them and the test all agree.",
+     "correct": true,
+     "feedback": "Right. Repeated quick reactions, no reaction without peanuts, and a positive test all point the same way. (Allergy tests alone can give false positives; it's the three together that make the case. Swelling like this needs a doctor's advice.)"
+    },
+    {
+     "id": "B",
+     "text": "It could all be coincidence, since swollen lips are common.",
+     "correct": false,
+     "feedback": "It happens every time and never without peanuts, which makes chance very unlikely."
+    },
+    {
+     "id": "C",
+     "text": "She may be reacting to something else usually eaten together with peanuts.",
+     "correct": false,
+     "feedback": "Possible in principle, but the positive peanut test points at peanuts specifically."
+    },
+    {
+     "id": "D",
+     "text": "Her lips may swell for other reasons on days she happens to be stressed.",
+     "correct": false,
+     "feedback": "Stress can't explain why it happens with peanuts every time and never without them."
+    }
+   ],
+   "takeaway": "When repeated timing, removing the cause and an independent test all agree, the case is strong."
+  },
+  {
+   "id": "m3-d24",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": true,
+   "fictional": true,
+   "stem": "At 7pm the lights went out in every house on the street. The electricity company confirms a cable fault on the street at 7pm.",
+   "prompt": "Which other explanation is most worth worrying about?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Every house's light bulbs may have happened to blow at the same moment.",
+     "correct": false,
+     "feedback": "Bulbs blowing at once in every house is far less likely than one cable fault."
+    },
+    {
+     "id": "B",
+     "text": "Someone may have tripped a fuse.",
+     "correct": false,
+     "feedback": "A tripped fuse affects one house, not the whole street."
+    },
+    {
+     "id": "C",
+     "text": "None really: the timing, the whole street and the fault all fit.",
+     "correct": true,
+     "feedback": "Right. Every house, at the same moment, with a confirmed fault: nothing else explains it as well."
+    },
+    {
+     "id": "D",
+     "text": "The electricity company may be wrong about there being a fault at all.",
+     "correct": false,
+     "feedback": "Possible, but there's no reason here to doubt it, and it fits the street-wide cut."
+    }
+   ],
+   "takeaway": "Not every explanation needs rivals. When everything fits and nothing else does, accept it, for now."
+  }
+ ],
+ "shop": [
+  {
+   "id": "m1-d06",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "Headline: \"Coffee drinkers live longer.\" The article underneath: \"A large study found that coffee drinkers were slightly less likely to die during the study period. The researchers say the study cannot show that coffee caused this.\"",
+   "prompt": "What does the article itself actually claim?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Drinking coffee makes you live longer.",
+     "correct": false,
+     "feedback": "This is the headline's reading. The researchers explicitly say the study can't show that coffee caused anything. Headlines often claim more than the article."
+    },
+    {
+     "id": "B",
+     "text": "All the coffee drinkers in the study lived longer than the people in it who didn't drink coffee.",
+     "correct": false,
+     "feedback": "\"Slightly less likely to die\" is about averages, not every person. This adds an \"all\" that isn't there."
+    },
+    {
+     "id": "C",
+     "text": "Coffee has no effect on how long you live.",
+     "correct": false,
+     "feedback": "This overcorrects. \"Can't show coffee caused it\" is not the same as \"coffee has no effect\". The question is left open."
+    },
+    {
+     "id": "D",
+     "text": "Coffee drinkers died slightly less often during the study, and the cause is unknown.",
+     "correct": true,
+     "feedback": "Right. That's the claim with its limits intact: a small difference, in one period, with the cause unknown."
+    }
+   ],
+   "takeaway": "Compare the headline with the text underneath. The text usually claims less."
+  },
+  {
+   "id": "m1-d09",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "ai": true,
+   "stem": "An AI assistant tells you: \"Studies show that standing desks improve productivity.\"",
+   "prompt": "Which follow-up best pins down this claim?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\"Are standing desks good?\"",
+     "correct": false,
+     "feedback": "This is vaguer than the original claim, so the answer will be too."
+    },
+    {
+     "id": "B",
+     "text": "\"Could you explain in more detail why standing desks improve productivity, with examples from real workplaces?\"",
+     "correct": false,
+     "feedback": "Tempting because it sounds thorough, but it asks the AI to explain why the claim is true before checking whether it is. It invites the AI to agree with itself."
+    },
+    {
+     "id": "C",
+     "text": "\"Do you recommend I get a standing desk?\"",
+     "correct": false,
+     "feedback": "This asks for advice, not for what the claim means. You'd get an answer built on the same unexamined claim."
+    },
+    {
+     "id": "D",
+     "text": "\"Which studies, how did they measure productivity, and how big was the improvement compared with sitting?\"",
+     "correct": true,
+     "feedback": "Right. It asks for the source, the measure and the size of the effect, which turns \"studies show\" into something you can check."
+    }
+   ],
+   "takeaway": "\"Studies show\" is not a source. Ask which studies, measuring what, and how big the effect was."
+  },
+  {
+   "id": "m1-d10",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": true,
+   "fictional": true,
+   "stem": "\"The train from Ashford Vale to Brayton takes 23 minutes and runs every 30 minutes from 6am to 11pm on weekdays.\"",
+   "prompt": "Is there anything vague you'd need to pin down before you could check this?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Yes: journey times vary, so \"23 minutes\" can't be checked.",
+     "correct": false,
+     "feedback": "Too doubtful. A timetabled journey time is a specific figure you can look up. Real trips varying doesn't make the claim vague."
+    },
+    {
+     "id": "B",
+     "text": "Yes: it doesn't say whether trains are ever cancelled or delayed.",
+     "correct": false,
+     "feedback": "That's a question about whether the service is reliable, not about what the claim says. The claim is clear about the timetable."
+    },
+    {
+     "id": "C",
+     "text": "No: it is specific enough to check against a timetable.",
+     "correct": true,
+     "feedback": "Right. It names the route, the time, the frequency and the days. Not every claim needs pinning down. Treating a clear claim as vague is an error too."
+    },
+    {
+     "id": "D",
+     "text": "Yes: \"weekdays\" doesn't say which weeks.",
+     "correct": false,
+     "feedback": "This is nitpicking. In everyday use, \"weekdays\" is clear enough to check."
+    }
+   ],
+   "takeaway": "Some claims are already clear. Spotting that saves time and keeps you from doubting everything."
+  },
+  {
+   "id": "m1-d11",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A face cream's label says it is \"dermatologist tested\".",
+   "prompt": "What does this phrase actually tell you?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Dermatologists recommend the cream.",
+     "correct": false,
+     "feedback": "Tempting, because that's the impression it creates. But \"tested\" is not \"recommended\"."
+    },
+    {
+     "id": "B",
+     "text": "Dermatologists found it safe and effective.",
+     "correct": false,
+     "feedback": "The phrase says nothing about the result of the testing."
+    },
+    {
+     "id": "C",
+     "text": "Some testing involving a dermatologist took place, with no promise about the result.",
+     "correct": true,
+     "feedback": "Right. It tells you a test happened, not how many people, what was tested, or what was found."
+    },
+    {
+     "id": "D",
+     "text": "The cream passed tests showing it is suitable for sensitive and allergy-prone skin types.",
+     "correct": false,
+     "feedback": "This reads a lot into two words. Suitability for sensitive skin is a separate claim the label would need to make, and back up, on its own."
+    }
+   ],
+   "takeaway": "Ask what a phrase promises about the result, not just about the process."
+  },
+  {
+   "id": "m1-d13",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "An advert says: \"Many dentists recommend Brightsmile toothpaste.\"",
+   "prompt": "Which can you conclude from this, if it is true?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Most dentists recommend Brightsmile.",
+     "correct": false,
+     "feedback": "\"Many\" can be a small share. 200 dentists is many, and still a tiny fraction of all dentists."
+    },
+    {
+     "id": "B",
+     "text": "At least some dentists recommend Brightsmile.",
+     "correct": true,
+     "feedback": "Right. \"Many\" guarantees that some dentists recommend it, and nothing more."
+    },
+    {
+     "id": "C",
+     "text": "Brightsmile is the best toothpaste.",
+     "correct": false,
+     "feedback": "The advert doesn't compare it with anything."
+    },
+    {
+     "id": "D",
+     "text": "Dentists who don't recommend it think it's bad.",
+     "correct": false,
+     "feedback": "Not recommending something isn't the same as thinking it's bad. They may never have been asked."
+    }
+   ],
+   "takeaway": "\"Many\", \"some\" and \"most\" are different amounts. Read the word that's there."
+  },
+  {
+   "id": "m1-d14",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A phone shop: \"Every plan we sell includes unlimited texts. Some of our plans also include roaming in Europe.\"",
+   "prompt": "If both statements are true, which must also be true?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Every plan with European roaming includes unlimited texts.",
+     "correct": true,
+     "feedback": "Right. Every plan has unlimited texts, so the roaming plans must too."
+    },
+    {
+     "id": "B",
+     "text": "Every plan with unlimited texts includes roaming.",
+     "correct": false,
+     "feedback": "This reverses the first statement. All plans have unlimited texts, but only some have roaming."
+    },
+    {
+     "id": "C",
+     "text": "Most plans include roaming.",
+     "correct": false,
+     "feedback": "\"Some\" could be one plan. Nothing says most."
+    },
+    {
+     "id": "D",
+     "text": "Plans without roaming are cheaper.",
+     "correct": false,
+     "feedback": "Probably true, but nothing in the statements says anything about price."
+    }
+   ],
+   "takeaway": "\"All A are B\" doesn't mean \"all B are A\". Read the direction."
+  },
+  {
+   "id": "m1-d15",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "ai": true,
+   "stem": "You asked an AI: \"Is it safe to eat eggs after their best-before date?\" It replied: \"Eggs are often safe to eat after their best-before date if they have been stored properly.\"",
+   "prompt": "Which summary goes beyond what the AI said?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The AI said eggs past their best-before date can sometimes be safe.",
+     "correct": false,
+     "feedback": "This is a fair summary. \"Often\" and \"sometimes\" are both hedged."
+    },
+    {
+     "id": "B",
+     "text": "The AI said storage matters.",
+     "correct": false,
+     "feedback": "Fair: \"if they have been stored properly\" is a condition the AI attached."
+    },
+    {
+     "id": "C",
+     "text": "The AI said eggs past their best-before date are safe to eat.",
+     "correct": true,
+     "feedback": "Right. This drops both \"often\" and \"if stored properly\". Losing the hedges turns a careful answer into a risky one."
+    },
+    {
+     "id": "D",
+     "text": "The AI didn't say how long after the date.",
+     "correct": false,
+     "feedback": "True, and a good thing to notice. It doesn't add anything the AI didn't say."
+    }
+   ],
+   "takeaway": "Hedges like \"often\", \"may\" and \"if\" carry the meaning. Don't drop them when you pass a claim on."
+  },
+  {
+   "id": "m1-d18",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "After a team meeting: \"No one at the meeting objected to the new work schedule.\"",
+   "prompt": "Which follows from this?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Everyone at the meeting supports the new work schedule.",
+     "correct": false,
+     "feedback": "Not objecting isn't the same as supporting. People stay quiet for many reasons."
+    },
+    {
+     "id": "B",
+     "text": "Nobody at the meeting spoke up against the new work schedule.",
+     "correct": true,
+     "feedback": "Right. That's all the statement tells you."
+    },
+    {
+     "id": "C",
+     "text": "The new work schedule is a good one.",
+     "correct": false,
+     "feedback": "Silence in one meeting says nothing about whether the schedule works."
+    },
+    {
+     "id": "D",
+     "text": "People who missed the meeting are happy with the schedule.",
+     "correct": false,
+     "feedback": "The statement only covers people who were there."
+    }
+   ],
+   "takeaway": "Silence is not agreement. Read what was actually observed."
+  },
+  {
+   "id": "m1-d19",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "An online course says: \"This course will change your life.\"",
+   "prompt": "Which change would make this claim most clearly checkable?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Adding detailed quotes from learners describing how the course changed their careers and relationships.",
+     "correct": false,
+     "feedback": "Detailed quotes add colour and support, not precision. You still wouldn't know what \"change your life\" means or how often it happens."
+    },
+    {
+     "id": "B",
+     "text": "Making the claim shorter.",
+     "correct": false,
+     "feedback": "Length isn't the problem. Vagueness is."
+    },
+    {
+     "id": "C",
+     "text": "Adding the word \"guaranteed\".",
+     "correct": false,
+     "feedback": "A guarantee of something vague is still vague."
+    },
+    {
+     "id": "D",
+     "text": "Saying what changes, by how much and by when, such as \"in a survey three months later, 7 in 10 learners said they had changed how they check news\".",
+     "correct": true,
+     "feedback": "Right. Now it could turn out to be false, which is what makes it worth something."
+    }
+   ],
+   "takeaway": "A claim that can't turn out false can't tell you much."
+  },
+  {
+   "id": "m1-d21",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "Four ways a meditation app could describe itself:",
+   "prompt": "Which one could most clearly be shown to be false?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\"Our app may help some people feel calmer.\"",
+     "correct": false,
+     "feedback": "\"May help some people\" is true of almost anything, so no result could prove it wrong."
+    },
+    {
+     "id": "B",
+     "text": "\"People love our app.\"",
+     "correct": false,
+     "feedback": "\"Love\" is undefined and \"people\" could be any number, so there's no clear result that would prove it wrong."
+    },
+    {
+     "id": "C",
+     "text": "\"Our app supports your wellbeing journey with guided sessions, breathing exercises and daily check-ins designed by experts and loved by users.\"",
+     "correct": false,
+     "feedback": "Detailed, but the only checkable parts are the features. \"Supports your wellbeing journey\" rules nothing out."
+    },
+    {
+     "id": "D",
+     "text": "\"In our 8-week trial, people using the app scored lower on a standard anxiety questionnaire than a group using a note-taking app.\"",
+     "correct": true,
+     "feedback": "Right. It names the measure, the comparison and the time, so a check could find it false."
+    }
+   ],
+   "takeaway": "Ask: what result would prove this wrong? If nothing would, the claim is empty."
+  },
+  {
+   "id": "m1-d22",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": true,
+   "fictional": true,
+   "stem": "A bakery's sign: \"Our sourdough contains four ingredients: flour, water, salt and starter.\"",
+   "prompt": "What does this claim most need before you could check it?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Nothing: it is specific enough to check.",
+     "correct": true,
+     "feedback": "Right. It lists exactly what's in the bread. You could check it by asking to see the recipe or the label."
+    },
+    {
+     "id": "B",
+     "text": "A source for the claim.",
+     "correct": false,
+     "feedback": "The bakery is the source, and it's making a claim about its own product. That's checkable as it stands."
+    },
+    {
+     "id": "C",
+     "text": "A definition of sourdough.",
+     "correct": false,
+     "feedback": "The claim doesn't depend on what counts as sourdough. It lists the ingredients."
+    },
+    {
+     "id": "D",
+     "text": "The amount of each ingredient.",
+     "correct": false,
+     "feedback": "That's more detail, but the claim is about which ingredients, and it's clear about that."
+    }
+   ],
+   "takeaway": "When a claim is already precise, the next question is whether it's true, not what it means."
+  },
+  {
+   "id": "m1-d24",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "A manager tells the team: \"We need to improve customer satisfaction this year.\"",
+   "prompt": "Which version would most clearly let the team know whether they succeeded?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\"We need to make customers much happier with every part of our service, from the first call to the follow-up.\"",
+     "correct": false,
+     "feedback": "Detailed about where, but \"much happier\" is no easier to measure than \"improve satisfaction\"."
+    },
+    {
+     "id": "B",
+     "text": "\"We need to get fewer complaints.\"",
+     "correct": false,
+     "feedback": "Closer: complaints can be counted. But there's no target or deadline, and complaints are only one part of satisfaction."
+    },
+    {
+     "id": "C",
+     "text": "\"Customer satisfaction is our top priority.\"",
+     "correct": false,
+     "feedback": "This says how much it matters, not what success looks like."
+    },
+    {
+     "id": "D",
+     "text": "\"We need to raise our average satisfaction score from 3.6 to 4.0 out of 5 by December, measured by our post-call survey.\"",
+     "correct": true,
+     "feedback": "Right. It has a starting point, a target, a deadline and a measure, so at year end there's a clear answer."
+    }
+   ],
+   "takeaway": "A goal you can't measure is a wish. Add a starting point, a target, a date and a measure."
+  }
+ ],
+ "dive": [
+  {
+   "id": "m5-d01",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "A neighbour posts in the street's group chat: \"My cousin works for the city and says rubbish will only be collected every two weeks.\"",
+   "prompt": "Which question matters most?",
+   "options": [
+    {
+     "id": "A",
+     "text": "How many people in the group have reacted to the post so far?",
+     "correct": false,
+     "feedback": "Reactions show interest, not whether the cousin would know."
+    },
+    {
+     "id": "B",
+     "text": "Whether the post is clearly written and free of spelling mistakes.",
+     "correct": false,
+     "feedback": "Good writing doesn't make a claim better sourced."
+    },
+    {
+     "id": "C",
+     "text": "Whether the cousin's job would give them a way to know.",
+     "correct": true,
+     "feedback": "Right. \"Works for the city\" could mean the waste team or the library. The question is whether they'd actually know about plans for rubbish collection."
+    },
+    {
+     "id": "D",
+     "text": "Whether you'd be happy with collections every two weeks.",
+     "correct": false,
+     "feedback": "Your preference doesn't tell you whether it's true."
+    }
+   ],
+   "takeaway": "\"How would they know?\" is the first question to ask of any source."
+  },
+  {
+   "id": "m5-d02",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "A skincare brand's website says its cream \"reduces wrinkles in 7 days, as shown by our research\".",
+   "prompt": "What's the most sensible response?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Look for testing by someone who doesn't profit from sales.",
+     "correct": true,
+     "feedback": "Right. The brand gains from the claim, which doesn't make it false, but means you want a check by someone without that stake."
+    },
+    {
+     "id": "B",
+     "text": "Dismiss it completely, because companies always lie about their products.",
+     "correct": false,
+     "feedback": "Too far. A stake is a reason to check, not proof of a lie. Some company research is sound."
+    },
+    {
+     "id": "C",
+     "text": "Accept it, since the brand says it has done research to back it up.",
+     "correct": false,
+     "feedback": "Saying \"our research\" isn't the same as showing it, and the brand gains if you believe it."
+    },
+    {
+     "id": "D",
+     "text": "Count the five-star reviews on its site.",
+     "correct": false,
+     "feedback": "The brand chooses what appears on its own site, so these reviews have the same stake."
+    }
+   ],
+   "takeaway": "A source that gains from a claim isn't automatically wrong. It's a reason to find someone who doesn't gain."
+  },
+  {
+   "id": "m5-d03",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "You ask an AI for studies on whether standing desks reduce back pain. It lists three, each with authors, a journal and a year.",
+   "prompt": "What's the best next step before using them?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Use them: the details are so specific that they're very likely to be real.",
+     "correct": false,
+     "feedback": "Invented citations are often very specific. Detail isn't evidence that a study exists."
+    },
+    {
+     "id": "B",
+     "text": "Look each one up yourself to confirm it exists and says that.",
+     "correct": true,
+     "feedback": "Right. AI tools sometimes invent studies that look real, with plausible authors and journals. A quick search for each title settles it."
+    },
+    {
+     "id": "C",
+     "text": "Ask the AI whether the studies are real before you use them anywhere.",
+     "correct": false,
+     "feedback": "It may simply confirm its own mistake. Check outside the AI."
+    },
+    {
+     "id": "D",
+     "text": "Use only the newest one.",
+     "correct": false,
+     "feedback": "Newer isn't always better, and you still don't know whether it exists."
+    }
+   ],
+   "takeaway": "An AI's citations are claims, not proof. Look up each one yourself."
+  },
+  {
+   "id": "m5-d04",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A website you've never heard of, called the \"Institute for Family Health\", shows a shocking statistic about children's screen time.",
+   "prompt": "What's the best first step?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Read more articles on the site to judge its tone.",
+     "correct": false,
+     "feedback": "The site's own pages show you what it wants you to see. Fact-checkers leave the site first and see what others say about it."
+    },
+    {
+     "id": "B",
+     "text": "Check whether the website looks professional and has a modern design.",
+     "correct": false,
+     "feedback": "Anyone can build a professional-looking site cheaply. Design tells you little."
+    },
+    {
+     "id": "C",
+     "text": "Check whether the web address starts with https and shows a padlock.",
+     "correct": false,
+     "feedback": "The padlock means the connection is encrypted, not that the content is trustworthy."
+    },
+    {
+     "id": "D",
+     "text": "Leave the page and search for what others say about the institute.",
+     "correct": true,
+     "feedback": "Right. Fact-checkers do this: they find out who's behind a site from other sources before reading it closely. A site's own pages describe it as it wants to be seen."
+    }
+   ],
+   "takeaway": "To judge a source, leave it. Search what others say about it."
+  },
+  {
+   "id": "m5-d05",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A well-known TV chef says on a talk show that a vitamin supplement \"really boosts your immune system\".",
+   "prompt": "What's the main reason to be cautious?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The chef said it with a lot of confidence and no hesitation at all.",
+     "correct": false,
+     "feedback": "Confidence isn't evidence either way. The question is how they'd know."
+    },
+    {
+     "id": "B",
+     "text": "The talk show is popular and watched by millions of people each week.",
+     "correct": false,
+     "feedback": "The size of the audience doesn't tell you whether the claim is true."
+    },
+    {
+     "id": "C",
+     "text": "Being an expert cook doesn't make someone an expert on immunity.",
+     "correct": true,
+     "feedback": "Right. Expertise doesn't transfer. A great chef has no special way to know what a supplement does to the immune system."
+    },
+    {
+     "id": "D",
+     "text": "Supplements can be expensive.",
+     "correct": false,
+     "feedback": "Cost doesn't tell you whether the claim about immunity is true."
+    }
+   ],
+   "takeaway": "Ask whether someone's expertise is in the thing they're talking about."
+  },
+  {
+   "id": "m5-d06",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A financial adviser recommends a particular investment fund to you.",
+   "prompt": "Which fact about the adviser matters most?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Whether they earn more, or their firm does, if you pick that fund.",
+     "correct": true,
+     "feedback": "Right. If the adviser or their firm gains from this particular choice, the advice could be tilted. You can ask directly whether they're independent and how they're paid."
+    },
+    {
+     "id": "B",
+     "text": "Where their office is.",
+     "correct": false,
+     "feedback": "Location says nothing about whether the advice is good for you."
+    },
+    {
+     "id": "C",
+     "text": "How friendly and patient the adviser was during your first meeting.",
+     "correct": false,
+     "feedback": "Friendliness is pleasant but doesn't tell you whether the advice is tilted."
+    },
+    {
+     "id": "D",
+     "text": "Whether the adviser also owns property as part of their own savings.",
+     "correct": false,
+     "feedback": "Their own choices don't tell you whether this recommendation is in your interest."
+    }
+   ],
+   "takeaway": "Ask how the source gets paid. Advice can be honest and still tilted."
+  },
+  {
+   "id": "m5-d07",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": true,
+   "fictional": true,
+   "stem": "A study paid for by the maker of a sleep supplement found it helped people fall asleep faster. Since then, three university teams with no industry funding repeated the study and found the same.",
+   "prompt": "How much should the original funding worry you now?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A lot: any finding that was first paid for by industry should be thrown out.",
+     "correct": false,
+     "feedback": "That throws out the evidence along with the worry. Independent teams found the same."
+    },
+    {
+     "id": "B",
+     "text": "Not at all: who pays for a study never makes any difference to the results.",
+     "correct": false,
+     "feedback": "Funding can affect what gets studied and reported, which is why the independent repeats matter."
+    },
+    {
+     "id": "C",
+     "text": "Only the first study counts, since the others merely copied it.",
+     "correct": false,
+     "feedback": "Repeating a study independently is how science checks results, not copying."
+    },
+    {
+     "id": "D",
+     "text": "Much less: independent teams found the same result.",
+     "correct": true,
+     "feedback": "Right. Funding was a reason to check, and the check has been done. Repeated independent results are what you'd look for."
+    }
+   ],
+   "takeaway": "A stake is a reason to look for independent checks. When they agree, trust can rise."
+  },
+  {
+   "id": "m5-d08",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "A video of a flooded city street is going round, captioned \"Downtown this morning\".",
+   "prompt": "What's the best way to check it?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Read the comments.",
+     "correct": false,
+     "feedback": "Commenters may be guessing or repeating the caption. That isn't a check of where it came from."
+    },
+    {
+     "id": "B",
+     "text": "Screenshot it and search for the image to see where it first appeared.",
+     "correct": true,
+     "feedback": "Right. Old or foreign footage is often reshared with a new caption. A reverse image search on a screenshot (for example with Google Lens or TinEye) shows where it came from first."
+    },
+    {
+     "id": "C",
+     "text": "See how many times it's been shared, since popular posts get checked more.",
+     "correct": false,
+     "feedback": "Popularity spreads mistakes as easily as truth."
+    },
+    {
+     "id": "D",
+     "text": "Check whether the video is sharp and high quality rather than blurry.",
+     "correct": false,
+     "feedback": "Quality doesn't tell you when or where it was filmed."
+    }
+   ],
+   "takeaway": "For a picture or a video, ask where it first appeared. The caption is the part that's easiest to fake."
+  },
+  {
+   "id": "m5-d09",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "You ask an AI what time your local pharmacy closes today. It says 6pm.",
+   "prompt": "What's the best response if it matters?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Check the pharmacy's own website or call them.",
+     "correct": true,
+     "feedback": "Right. The AI may have old information or be guessing. The pharmacy is the source that actually knows."
+    },
+    {
+     "id": "B",
+     "text": "Trust it: hours are simple facts.",
+     "correct": false,
+     "feedback": "Simple facts change. Holiday hours and local details are where AI answers often go wrong."
+    },
+    {
+     "id": "C",
+     "text": "Ask the AI the same question again to see if it gives the same answer.",
+     "correct": false,
+     "feedback": "A repeated answer can be repeated wrongly. Consistency isn't the same as accuracy."
+    },
+    {
+     "id": "D",
+     "text": "Ask a different AI tool and go with whichever answer the two agree on.",
+     "correct": false,
+     "feedback": "Two AI tools may draw on the same out-of-date information. Go to the pharmacy."
+    }
+   ],
+   "takeaway": "For facts that matter, go to whoever actually knows: here, the pharmacy itself."
+  },
+  {
+   "id": "m5-d10",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": true,
+   "fictional": true,
+   "stem": "The national weather service's forecast says there's a 90% chance of rain in your town tomorrow.",
+   "prompt": "Is this a good source for whether it will rain?",
+   "options": [
+    {
+     "id": "A",
+     "text": "No: weather forecasts are wrong so often that they're not worth checking.",
+     "correct": false,
+     "feedback": "Forecasts are wrong sometimes, but a day ahead they are usually right. \"Sometimes wrong\" isn't the same as useless."
+    },
+    {
+     "id": "B",
+     "text": "Yes: forecasting is its job, it has the data, and its forecasts are checked.",
+     "correct": true,
+     "feedback": "Right. It has the means to know, and its record is measured every day. Forecasts can be wrong, but it's the best source available."
+    },
+    {
+     "id": "C",
+     "text": "Only if a friend who lives in the town agrees it looks like rain.",
+     "correct": false,
+     "feedback": "Your friend has less information than the forecasters, not more."
+    },
+    {
+     "id": "D",
+     "text": "No: the service wants people to keep checking its forecasts.",
+     "correct": false,
+     "feedback": "Everyone wants attention. That doesn't make a reliable, checked source unreliable."
+    }
+   ],
+   "takeaway": "Some sources deserve trust: they have the means to know and a record you can check."
+  },
+  {
+   "id": "m5-d11",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A newspaper story quotes \"a source close to the minister\" saying the minister will resign this week.",
+   "prompt": "Which question matters most?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Whether the newspaper is one of the most popular in the country.",
+     "correct": false,
+     "feedback": "Popular papers can be wrong, and less popular ones can be right."
+    },
+    {
+     "id": "B",
+     "text": "Whether the minister has become unpopular in the polls recently.",
+     "correct": false,
+     "feedback": "Unpopularity might make resignation believable, but it isn't evidence about this source."
+    },
+    {
+     "id": "C",
+     "text": "Whether it's been widely shared.",
+     "correct": false,
+     "feedback": "Sharing shows how far a story has spread, not whether it's reliable."
+    },
+    {
+     "id": "D",
+     "text": "How this person would know, and what they gain from it.",
+     "correct": true,
+     "feedback": "Right. \"Close to\" could mean an adviser or a rival with a reason to spread it. Unnamed sources can be right, but you can't check how they'd know, so wait for confirmation."
+    }
+   ],
+   "takeaway": "With unnamed sources, ask how they'd know and why they're hidden. Then wait for confirmation."
+  },
+  {
+   "id": "m5-d12",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "A group that campaigns for more cycle lanes publishes a survey: 70% of local people want more cycle lanes.",
+   "prompt": "What's most worth checking?",
+   "options": [
+    {
+     "id": "A",
+     "text": "How people were chosen and how the question was worded.",
+     "correct": true,
+     "feedback": "Right. The group's stake means you check the method. Asking only cyclists, or a loaded question, could produce 70% easily."
+    },
+    {
+     "id": "B",
+     "text": "Nothing: ignore it, because the group obviously wants cycle lanes.",
+     "correct": false,
+     "feedback": "A stake is a reason to check, not to dismiss. The survey might be fair."
+    },
+    {
+     "id": "C",
+     "text": "Nothing: accept it, since 70% is a clear majority of people.",
+     "correct": false,
+     "feedback": "A big number from a poor method is still a poor number."
+    },
+    {
+     "id": "D",
+     "text": "Whether the group is a registered charity rather than a company.",
+     "correct": false,
+     "feedback": "Its legal status doesn't tell you whether the survey was fair."
+    }
+   ],
+   "takeaway": "When a source has a stake, check its method rather than dismissing its result."
+  },
+  {
+   "id": "m5-d13",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A news article says \"a new study shows coffee prevents dementia\".",
+   "prompt": "What's the best next step?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Check whether other news sites are reporting the same story today.",
+     "correct": false,
+     "feedback": "Several sites often copy the same press release, so agreement between them adds little."
+    },
+    {
+     "id": "B",
+     "text": "Look at the reporter's other articles.",
+     "correct": false,
+     "feedback": "That tells you about the reporter, not about what this study found."
+    },
+    {
+     "id": "C",
+     "text": "Find the study and see what it actually measured.",
+     "correct": true,
+     "feedback": "Right. Headlines often stretch findings. The study might show a link in a survey, not that coffee prevents anything."
+    },
+    {
+     "id": "D",
+     "text": "Read the comments under the article to see what readers think of it.",
+     "correct": false,
+     "feedback": "Readers' views don't tell you what the study measured."
+    }
+   ],
+   "takeaway": "Trace a claim back to where it started. The further from the source, the more it stretches."
+  },
+  {
+   "id": "m5-d14",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "You ask an AI to summarise a 60-page city report. It says the report recommends closing two libraries. You plan to tell your neighbours.",
+   "prompt": "What should you do first?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Trust it: summarising long documents is one of the things AI does best.",
+     "correct": false,
+     "feedback": "AI is often good at summaries, but it can still get key details wrong. Something you'll pass on deserves a check."
+    },
+    {
+     "id": "B",
+     "text": "Find that part of the report and read it yourself.",
+     "correct": true,
+     "feedback": "Right. AI summaries can misstate or invent details. Before you pass it on, check the claim against the original."
+    },
+    {
+     "id": "C",
+     "text": "Ask the AI for a shorter summary.",
+     "correct": false,
+     "feedback": "A shorter summary from the same source doesn't check the first one."
+    },
+    {
+     "id": "D",
+     "text": "Check how long the report is and when the city published it online.",
+     "correct": false,
+     "feedback": "Length and date don't confirm what it recommends."
+    }
+   ],
+   "takeaway": "Before passing on what an AI said a document says, read that part of the document."
+  },
+  {
+   "id": "m5-d15",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "Two reviews of a hotel. One says: \"Stayed three nights in March; the room was very noisy.\" The other says: \"Friends told me it's noisy.\"",
+   "prompt": "Which is better evidence about the noise?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The first: only that reviewer actually stayed there.",
+     "correct": true,
+     "feedback": "Right. First-hand experience beats second-hand. The first reviewer was in a position to know."
+    },
+    {
+     "id": "B",
+     "text": "The second: it's based on the views of several friends rather than one person.",
+     "correct": false,
+     "feedback": "More people at second hand isn't better than one person at first hand. You don't know when or where the friends stayed."
+    },
+    {
+     "id": "C",
+     "text": "They're equal, since both reviews say the same thing about the noise.",
+     "correct": false,
+     "feedback": "Saying the same thing doesn't make them equally good evidence. One reviewer was there."
+    },
+    {
+     "id": "D",
+     "text": "Neither: reviews are useless.",
+     "correct": false,
+     "feedback": "Too far. Reviews vary, and first-hand detail like this is useful."
+    }
+   ],
+   "takeaway": "First-hand beats second-hand. Ask whether the person was in a position to know."
+  },
+  {
+   "id": "m5-d16",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A tech reviewer praises a new phone. At the bottom: \"This phone was provided free by the manufacturer.\"",
+   "prompt": "How should this affect you?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ignore the review entirely, since the reviewer has clearly been bought.",
+     "correct": false,
+     "feedback": "Too far. Many honest reviewers get free devices. It's a reason to compare, not to dismiss."
+    },
+    {
+     "id": "B",
+     "text": "It makes no difference: they declared it, so there's nothing to worry about.",
+     "correct": false,
+     "feedback": "Declaring a stake is honest, but the stake is still there. Comparing helps."
+    },
+    {
+     "id": "C",
+     "text": "Trust it more, since the manufacturer must think highly of the reviewer.",
+     "correct": false,
+     "feedback": "The manufacturer may simply choose reviewers likely to be kind."
+    },
+    {
+     "id": "D",
+     "text": "Read it with care, and compare with reviewers who bought theirs.",
+     "correct": true,
+     "feedback": "Right. A free phone is a small stake, and declaring it is good practice. It isn't proof of bias, but other reviews help."
+    }
+   ],
+   "takeaway": "Declared stakes are a reason for care, not dismissal. Compare with sources that have none."
+  },
+  {
+   "id": "m5-d17",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A forum post says a new national law bans electric scooters from all public roads from next month.",
+   "prompt": "What's the best way to check?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Check whether other forums and pages are saying the same thing.",
+     "correct": false,
+     "feedback": "Posts copy each other. Ten copies of a mistake are still a mistake."
+    },
+    {
+     "id": "B",
+     "text": "Find the law or announcement on the government's own website.",
+     "correct": true,
+     "feedback": "Right. Go to the original source. Posts often get details wrong: which areas, which dates, or whether it's a proposal rather than a law."
+    },
+    {
+     "id": "C",
+     "text": "Ask the poster where they heard it.",
+     "correct": false,
+     "feedback": "It might help a little, but they may be repeating someone else. Go to the source."
+    },
+    {
+     "id": "D",
+     "text": "See whether the post has many upvotes from other users of the forum.",
+     "correct": false,
+     "feedback": "Upvotes show that people agree with it, not that it's accurate."
+    }
+   ],
+   "takeaway": "For rules and laws, the original is usually easy to find. Go there first."
+  },
+  {
+   "id": "m5-d18",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": true,
+   "fictional": true,
+   "stem": "You ask an AI to convert 5 miles to kilometres. It says about 8 km, and shows its working: 5 × 1.609 = 8.045.",
+   "prompt": "How much checking does this need?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A lot: check every AI answer against at least three separate websites.",
+     "correct": false,
+     "feedback": "That's more effort than this needs. The working is in front of you and easy to verify."
+    },
+    {
+     "id": "B",
+     "text": "None at all: AI tools never make mistakes with numbers or sums.",
+     "correct": false,
+     "feedback": "They do make arithmetic mistakes sometimes. Here, though, the working lets you check in seconds."
+    },
+    {
+     "id": "C",
+     "text": "Little: the working is shown and quick to check yourself.",
+     "correct": true,
+     "feedback": "Right. You can see how it got there, and a quick sum confirms it. Checking should match the stakes and the risk."
+    },
+    {
+     "id": "D",
+     "text": "Ask the AI the same question again and see if the answer changes.",
+     "correct": false,
+     "feedback": "A repeat doesn't check anything. Checking the working does."
+    }
+   ],
+   "takeaway": "Match your checking to the stakes. Shown working you can verify yourself needs little more."
+  },
+  {
+   "id": "m5-d19",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "A property agent tells you the house you're viewing will \"definitely go up in value\".",
+   "prompt": "What's the main reason to be cautious?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Property agents aren't allowed to give opinions on house prices.",
+     "correct": false,
+     "feedback": "They can give opinions. The issue is their stake and the certainty of the claim."
+    },
+    {
+     "id": "B",
+     "text": "House prices sometimes fall for a short while before recovering.",
+     "correct": false,
+     "feedback": "True, but the bigger problem is the agent's stake and the word \"definitely\"."
+    },
+    {
+     "id": "C",
+     "text": "The agent may not have lived in the area for very long.",
+     "correct": false,
+     "feedback": "Possibly, but the agent's stake in the sale matters far more here."
+    },
+    {
+     "id": "D",
+     "text": "The agent gains if you buy, and nobody can know \"definitely\".",
+     "correct": true,
+     "feedback": "Right. The agent is paid when the house sells, and future prices are uncertain. Both are reasons for caution."
+    }
+   ],
+   "takeaway": "When someone gains from your choice, notice it. When they say \"definitely\", notice that too."
+  },
+  {
+   "id": "m5-d21",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "An AI tells you: \"According to a 2023 survey, 64% of teachers use AI tools weekly.\" It gives no link.",
+   "prompt": "You want to use the figure in a talk. What should you do?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Don't use it at all until you've found the survey yourself.",
+     "correct": true,
+     "feedback": "Right. Without a source, the figure may be wrong, misremembered or made up. If you can't find the survey, don't use the number."
+    },
+    {
+     "id": "B",
+     "text": "Use it as it is: a figure that precise is unlikely to be made up.",
+     "correct": false,
+     "feedback": "Precise numbers can be invented as easily as round ones."
+    },
+    {
+     "id": "C",
+     "text": "Round it to \"most teachers\" so that it's safe even if slightly wrong.",
+     "correct": false,
+     "feedback": "Rounding doesn't help if the survey doesn't exist or says something else."
+    },
+    {
+     "id": "D",
+     "text": "Ask the AI if it's sure.",
+     "correct": false,
+     "feedback": "An AI's confidence isn't a source. You need the survey itself."
+    }
+   ],
+   "takeaway": "If you can't find where a number came from, don't repeat it."
+  },
+  {
+   "id": "m5-d22",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": true,
+   "fictional": true,
+   "stem": "The city's official website says the main street will be closed on Saturday for resurfacing.",
+   "prompt": "How far should you trust this?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Trust it: the city decides closures, so it's the source that knows.",
+     "correct": true,
+     "feedback": "Right. The city is the source that makes the decision. Plans can change, but this is as good as it gets."
+    },
+    {
+     "id": "B",
+     "text": "Check with a few friends who live nearby before you believe it.",
+     "correct": false,
+     "feedback": "Your friends know less about the city's plans than the city does."
+    },
+    {
+     "id": "C",
+     "text": "Doubt it: cities often change their plans at the last minute.",
+     "correct": false,
+     "feedback": "Plans can change, but that's a reason to look again on Friday, not to doubt the source."
+    },
+    {
+     "id": "D",
+     "text": "Only trust it if it also appears on local social media pages.",
+     "correct": false,
+     "feedback": "Social media usually repeats the city's notice. It doesn't add a check."
+    }
+   ],
+   "takeaway": "Some sources are the source: the people who make the decision. Trust them, and check for updates."
+  }
+ ],
+ "gap": [
+  {
+   "id": "m2-d02",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"Tom got top marks in maths, so he must have studied hard.\"",
+   "prompt": "What else has to be true for the conclusion to follow?",
+   "options": [
+    {
+     "id": "A",
+     "text": "That Tom enjoys maths more than any of his other subjects at school.",
+     "correct": false,
+     "feedback": "Enjoying it might explain studying, but the argument doesn't rely on it. Tom could hate maths and the argument would be just as strong or weak."
+    },
+    {
+     "id": "B",
+     "text": "That top marks in maths always come from hard study.",
+     "correct": true,
+     "feedback": "Right. \"Must have\" only follows if there's no other route to top marks, such as talent, an easy test or having learned it before."
+    },
+    {
+     "id": "C",
+     "text": "That other students who studied hard also got top marks.",
+     "correct": false,
+     "feedback": "That runs the wrong way. It says hard work leads to top marks; the argument needs top marks to come only from hard work."
+    },
+    {
+     "id": "D",
+     "text": "Nothing more: if the reasons are true, the conclusion must be.",
+     "correct": false,
+     "feedback": "Tempting, but top marks can come from talent, an easy test or learning it before. \"Must have\" needs top marks to come only from hard work, and that's the hidden step."
+    }
+   ],
+   "takeaway": "\"Must have\" claims hide a big assumption: that there was no other way it could have happened."
+  },
+  {
+   "id": "m2-d03",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "You ask an AI assistant about a recipe. It replies: \"This recipe is healthy because it is low in fat.\"",
+   "prompt": "What link is the AI taking for granted?",
+   "options": [
+    {
+     "id": "A",
+     "text": "That being low in fat is enough to make a recipe healthy.",
+     "correct": true,
+     "feedback": "Right. A recipe can be low in fat and high in sugar or salt. The AI's answer only works if fat is the whole story."
+    },
+    {
+     "id": "B",
+     "text": "That fat is harmful in every amount.",
+     "correct": false,
+     "feedback": "Too strong. The answer doesn't need fat to be always harmful, only that low fat makes this recipe healthy. Strong-sounding options are often more than the argument needs."
+    },
+    {
+     "id": "C",
+     "text": "That the recipe is also low in calories.",
+     "correct": false,
+     "feedback": "The argument doesn't need this. Its reason is fat, not calories. A low-calorie recipe would be a different argument."
+    },
+    {
+     "id": "D",
+     "text": "That the AI read the full list of ingredients carefully before answering.",
+     "correct": false,
+     "feedback": "Fair worry, but that's about whether the reason is true, not the link between reason and conclusion. Even if the recipe is low in fat, the gap is still there."
+    }
+   ],
+   "takeaway": "When one feature is used to call something healthy, safe or good, ask: is that one feature enough?"
+  },
+  {
+   "id": "m2-d04",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"This restaurant has a 4.8-star rating online, so I'll enjoy eating there.\"",
+   "prompt": "What else has to be true for the conclusion to follow?",
+   "options": [
+    {
+     "id": "A",
+     "text": "That the restaurant is more expensive than most.",
+     "correct": false,
+     "feedback": "Price isn't part of the argument. The step to look for is between \"others rated it highly\" and \"I'll enjoy it\"."
+    },
+    {
+     "id": "B",
+     "text": "Nothing more: a rating that high means anyone will enjoy it.",
+     "correct": false,
+     "feedback": "A high rating shows many people enjoyed it, not that everyone will. The gap is whether the raters' tastes match theirs."
+    },
+    {
+     "id": "C",
+     "text": "That they will order the most popular dish on the menu.",
+     "correct": false,
+     "feedback": "That might help, but the argument doesn't depend on it. They could order anything and the gap would be the same."
+    },
+    {
+     "id": "D",
+     "text": "That the people who rated it like the same things in a restaurant as the speaker does.",
+     "correct": true,
+     "feedback": "Right. A high rating tells you that other people enjoyed it. It only predicts your enjoyment if your tastes are like theirs."
+    }
+   ],
+   "takeaway": "Other people's ratings only predict your experience if you want what they wanted."
+  },
+  {
+   "id": "m2-d05",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"The town centre needs more parking. Shoppers say they can't find spaces, so they go to the out-of-town mall instead.\"",
+   "prompt": "Which of these must be true for the argument to work? Try turning each one into its opposite.",
+   "options": [
+    {
+     "id": "A",
+     "text": "More parking would bring at least some of those shoppers back.",
+     "correct": true,
+     "feedback": "Right. Turn it round: \"More parking would bring none of them back.\" Then the argument collapses. That's how you know it's needed."
+    },
+    {
+     "id": "B",
+     "text": "Every shopper in the town arrives by car.",
+     "correct": false,
+     "feedback": "Too strong. Turn it round: \"Not every shopper drives.\" The argument still works, because it only needs some shoppers to drive."
+    },
+    {
+     "id": "C",
+     "text": "The new parking would be free to use.",
+     "correct": false,
+     "feedback": "Turn it round: \"The new parking would cost money.\" The argument could still work if people pay to park. Helpful, but not needed."
+    },
+    {
+     "id": "D",
+     "text": "Prices in the town's shops are lower than at the out-of-town mall.",
+     "correct": false,
+     "feedback": "Not needed. Turn it round and nothing breaks: people might come back for convenience, not price."
+    }
+   ],
+   "takeaway": "The negation test: if the opposite of a statement would sink the argument, the argument needs that statement."
+  },
+  {
+   "id": "m2-d06",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"Ella will pass her driving test this time. She has had twice as many lessons as before her last test.\"",
+   "prompt": "Which of these does the argument need? Turn each one into its opposite.",
+   "options": [
+    {
+     "id": "A",
+     "text": "Everyone who has a lot of driving lessons goes on to pass their test.",
+     "correct": false,
+     "feedback": "Too strong. The argument only needs the lessons to have helped Ella, not to guarantee a pass for everyone."
+    },
+    {
+     "id": "B",
+     "text": "Her instructor is the best in the area.",
+     "correct": false,
+     "feedback": "Not needed. Turn it round: an average instructor could still have improved her driving."
+    },
+    {
+     "id": "C",
+     "text": "The extra lessons have actually improved her driving.",
+     "correct": true,
+     "feedback": "Right. Turn it round: \"The extra lessons haven't improved her driving.\" Then more lessons are no reason to expect a pass."
+    },
+    {
+     "id": "D",
+     "text": "The test is easier this year than last year.",
+     "correct": false,
+     "feedback": "This would make a pass more likely, but the argument doesn't rely on it. Its reason is the lessons, not the test."
+    }
+   ],
+   "takeaway": "Count the reason as evidence only if it did what the argument says it did. More lessons only matter if they helped."
+  },
+  {
+   "id": "m2-d07",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"The library should stay open until 9pm instead of 7pm. Last year, the hour before closing was its busiest hour of the day.\"",
+   "prompt": "Which of these must be true for the argument to work?",
+   "options": [
+    {
+     "id": "A",
+     "text": "People would use the library after 7pm.",
+     "correct": true,
+     "feedback": "Right. Turn it round: \"Nobody would come after 7pm.\" Then staying open later achieves nothing. A busy last hour hints at demand, but it doesn't prove it continues."
+    },
+    {
+     "id": "B",
+     "text": "Most people who come in the last hour come straight from work.",
+     "correct": false,
+     "feedback": "That says who comes, not whether anyone would use 7pm to 9pm. Turn it round and the argument isn't sunk, so it isn't needed."
+    },
+    {
+     "id": "C",
+     "text": "Staying open later costs less than any other way of helping these users.",
+     "correct": false,
+     "feedback": "Too strong. The argument says later opening is worth doing, not that it's the cheapest option available."
+    },
+    {
+     "id": "D",
+     "text": "The library is busier than other libraries in the area.",
+     "correct": false,
+     "feedback": "Comparing with other libraries doesn't touch the argument, which is about when this library's users want to come."
+    }
+   ],
+   "takeaway": "A busy last hour suggests people want more time, but the argument needs them to use the extra hours. That's the gap."
+  },
+  {
+   "id": "m2-d08",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A manager says: \"We'll finish the project by Friday. We've just added two more people to the team.\"",
+   "prompt": "Which of these does the manager's argument need?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The two new people are experts in this kind of project.",
+     "correct": false,
+     "feedback": "Too strong. They don't need to be experts, only to speed things up overall."
+    },
+    {
+     "id": "B",
+     "text": "The new people will speed the work up rather than slow it down.",
+     "correct": true,
+     "feedback": "Right. Turn it round: \"The new people will slow things down at first.\" Then adding them is no reason to expect Friday. Late projects often slow down when people are added."
+    },
+    {
+     "id": "C",
+     "text": "The project was behind schedule before they joined.",
+     "correct": false,
+     "feedback": "Not needed. Whether it was behind or on track, the argument depends on the new people helping."
+    },
+    {
+     "id": "D",
+     "text": "Friday is the deadline the client agreed to.",
+     "correct": false,
+     "feedback": "The deadline's origin doesn't matter here. The question is whether the reason, more people, leads to finishing by Friday."
+    }
+   ],
+   "takeaway": "\"More people\" or \"more money\" only helps if it actually speeds things up. That's often the hidden step."
+  },
+  {
+   "id": "m2-d09",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "Sam says: \"I'll get to the airport in time. It's a 30-minute drive and I've left 45 minutes.\"",
+   "prompt": "Which fact would most break the link between Sam's reasons and the conclusion?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Sam's car is fairly old.",
+     "correct": false,
+     "feedback": "Possibly a risk, but nothing here says the car is unreliable. It doesn't attack the link."
+    },
+    {
+     "id": "B",
+     "text": "Sam's flight leaves from terminal 2.",
+     "correct": false,
+     "feedback": "Which terminal doesn't affect the driving time Sam's argument depends on."
+    },
+    {
+     "id": "C",
+     "text": "Sam has driven this exact route to the airport many times before without trouble.",
+     "correct": false,
+     "feedback": "This supports Sam's argument rather than breaking it."
+    },
+    {
+     "id": "D",
+     "text": "Repairs on the main road are adding 30 minutes to journeys today.",
+     "correct": true,
+     "feedback": "Right. Sam's argument assumes today's drive will take the usual 30 minutes. The repairs break exactly that link."
+    }
+   ],
+   "takeaway": "To break an argument, aim at its hidden link, here \"today's drive will take the usual time\"."
+  },
+  {
+   "id": "m2-d10",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "You ask a chatbot whether you need a visa for a trip. It says: \"No visa needed. Tourists from your country can visit without one.\"",
+   "prompt": "Which fact would most break the chatbot's reasoning?",
+   "options": [
+    {
+     "id": "A",
+     "text": "You're going there to work for six months, not as a tourist.",
+     "correct": true,
+     "feedback": "Right. The chatbot's answer assumes you're a tourist on a short visit. If you're not, its reason doesn't apply to you at all."
+    },
+    {
+     "id": "B",
+     "text": "The chatbot answered in under a second.",
+     "correct": false,
+     "feedback": "Speed doesn't tell you whether the reasoning fits your case. The question is whether the rule it quotes applies to you."
+    },
+    {
+     "id": "C",
+     "text": "The country is a popular tourist destination.",
+     "correct": false,
+     "feedback": "This doesn't touch the link between the rule about tourists and your trip."
+    },
+    {
+     "id": "D",
+     "text": "You've visited that country before as a tourist and didn't need a visa then.",
+     "correct": false,
+     "feedback": "This, if anything, supports the answer, and the rules may have changed since. It doesn't break the link."
+    }
+   ],
+   "takeaway": "AI answers often apply a general rule to you. Check that you really fit the rule."
+  },
+  {
+   "id": "m2-d11",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A team leader says: \"Our new website is a success. Visits doubled in its first month.\"",
+   "prompt": "Which fact would most break the link between more visits and success?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The website was designed by an outside agency.",
+     "correct": false,
+     "feedback": "Who designed it doesn't affect whether doubled visits mean success."
+    },
+    {
+     "id": "B",
+     "text": "In the same month, sales and sign-ups made through the website fell.",
+     "correct": true,
+     "feedback": "Right. The argument assumes more visits means the site is doing its job. If sales and sign-ups fell, visits weren't the measure that mattered."
+    },
+    {
+     "id": "C",
+     "text": "Visits doubled again in the second month.",
+     "correct": false,
+     "feedback": "This strengthens the case for more visits. It doesn't break the link between visits and success."
+    },
+    {
+     "id": "D",
+     "text": "Most visitors used a phone rather than a computer.",
+     "correct": false,
+     "feedback": "This tells you how people visited, not whether visits meant success. On its own it doesn't break the link."
+    }
+   ],
+   "takeaway": "\"Success\" needs a measure. Ask whether the number given is the one that matters."
+  },
+  {
+   "id": "m2-d12",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"Reviews of the hotel mention its friendly staff more than anything else. So the staff must be the hotel's biggest strength.\"",
+   "prompt": "Which fact would most weaken the argument?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Most guests stay for only one night.",
+     "correct": false,
+     "feedback": "Short stays don't affect what reviewers chose to mention, so this doesn't break the link."
+    },
+    {
+     "id": "B",
+     "text": "The hotel employs more staff per guest than most other hotels in the same city do.",
+     "correct": false,
+     "feedback": "If anything, this makes friendly, attentive staff more believable. It supports the conclusion."
+    },
+    {
+     "id": "C",
+     "text": "The hotel gives guests a discount if they name a member of staff in their review.",
+     "correct": true,
+     "feedback": "Right. The argument assumes that mentions reflect what guests valued most. A discount for naming staff explains the mentions another way."
+    },
+    {
+     "id": "D",
+     "text": "Several reviews also praise the breakfast.",
+     "correct": false,
+     "feedback": "The argument says staff are mentioned most, not only. Some praise for breakfast fits with that."
+    }
+   ],
+   "takeaway": "Counts of mentions only show what people valued if nothing else pushed them to mention it."
+  },
+  {
+   "id": "m2-d13",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": true,
+   "fictional": true,
+   "stem": "An airline emails: \"All our flights to Rome this week are fully booked. Your flight, AB123, is to Rome on Thursday this week. So your flight is fully booked.\"",
+   "prompt": "What else has to be true for the conclusion to follow?",
+   "options": [
+    {
+     "id": "A",
+     "text": "That flights to Rome are usually popular.",
+     "correct": false,
+     "feedback": "Not needed. The email already says these flights are full, so their usual popularity adds nothing."
+    },
+    {
+     "id": "B",
+     "text": "Nothing more: if the reasons are true, the conclusion must be.",
+     "correct": true,
+     "feedback": "Right. If every Rome flight this week is full and yours is one of them, yours is full. Not every argument hides a gap. Spotting that is part of the skill."
+    },
+    {
+     "id": "C",
+     "text": "That you have a valid ticket for the flight.",
+     "correct": false,
+     "feedback": "That matters for whether you fly, but not for whether the flight is full."
+    },
+    {
+     "id": "D",
+     "text": "That the airline's booking system is up to date and shows the right numbers.",
+     "correct": false,
+     "feedback": "That questions whether the first reason is true, which is a fair thing to check. But the question was what else the link needs. If the reasons are true, nothing else is needed."
+    }
+   ],
+   "takeaway": "Sometimes nothing is missing. If true reasons force the conclusion, say so, and then check the reasons themselves."
+  },
+  {
+   "id": "m2-d14",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"Every student who passed the course handed in all the assignments. Priya handed in all the assignments. So Priya passed.\"",
+   "prompt": "Does the conclusion follow?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Yes. Priya did what every passing student did.",
+     "correct": false,
+     "feedback": "This is the trap. Doing what passers did is needed, not enough. A student who handed in weak work also did that."
+    },
+    {
+     "id": "B",
+     "text": "No, because examiners don't care whether work is handed in.",
+     "correct": false,
+     "feedback": "The stem says every student who passed handed everything in, so it clearly matters. The problem is mixing up \"needed to pass\" with \"enough to pass\"."
+    },
+    {
+     "id": "C",
+     "text": "Yes, as long as the assignments were graded fairly.",
+     "correct": false,
+     "feedback": "Fair grading doesn't close the gap. The problem is mixing up \"needed to pass\" with \"enough to pass\"."
+    },
+    {
+     "id": "D",
+     "text": "No. Handing everything in was needed, but not enough, to pass.",
+     "correct": true,
+     "feedback": "Right. Everyone who passed handed in everything; that doesn't mean everyone who handed in everything passed. Priya could have handed in everything and still failed."
+    }
+   ],
+   "takeaway": "Needed isn't the same as enough. \"Everyone who passed did X\" doesn't mean \"everyone who did X passed\"."
+  },
+  {
+   "id": "m2-d15",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": true,
+   "fictional": true,
+   "stem": "\"You need at least 60% to pass this exam. Jo's final score is 58%. So Jo hasn't passed.\"",
+   "prompt": "What else has to be true for the conclusion to follow?",
+   "options": [
+    {
+     "id": "A",
+     "text": "That Jo didn't study enough.",
+     "correct": false,
+     "feedback": "Why Jo got 58% doesn't matter to whether 58% is a pass."
+    },
+    {
+     "id": "B",
+     "text": "That 58% is a low score for this exam.",
+     "correct": false,
+     "feedback": "Not needed. The pass mark is stated, so how 58% compares with other scores doesn't matter."
+    },
+    {
+     "id": "C",
+     "text": "Nothing more: if the reasons are true, the conclusion must be.",
+     "correct": true,
+     "feedback": "Right. If 60% is required and Jo's final score is 58%, Jo hasn't passed. Nothing is hidden."
+    },
+    {
+     "id": "D",
+     "text": "That other students passed the exam.",
+     "correct": false,
+     "feedback": "Other students' results don't affect whether Jo's score reaches 60%."
+    }
+   ],
+   "takeaway": "When a rule and a fact are stated clearly, the conclusion can follow with nothing missing."
+  },
+  {
+   "id": "m2-d16",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "\"To get this job, you need a driving licence. Alex has a driving licence. So Alex will get the job.\"",
+   "prompt": "Does the conclusion follow?",
+   "options": [
+    {
+     "id": "A",
+     "text": "No. A licence is needed, but it never guarantees the job on its own.",
+     "correct": true,
+     "feedback": "Right. A licence gets Alex past one requirement. Other candidates may have licences too, and there will be other requirements."
+    },
+    {
+     "id": "B",
+     "text": "Yes. Alex meets the requirement, so Alex gets the job.",
+     "correct": false,
+     "feedback": "This is the trap: treating something needed as if it were enough."
+    },
+    {
+     "id": "C",
+     "text": "Yes, as long as Alex's licence is valid.",
+     "correct": false,
+     "feedback": "A valid licence still only meets one requirement. It doesn't make Alex the person who gets the job."
+    },
+    {
+     "id": "D",
+     "text": "No, because a driving licence isn't a real qualification.",
+     "correct": false,
+     "feedback": "Here it's a stated requirement, so it does count. The real problem is that meeting one requirement isn't enough to get the job."
+    }
+   ],
+   "takeaway": "\"You need X\" and \"X is enough\" are different claims. Ads and AI answers blur them often."
+  },
+  {
+   "id": "m2-d18",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "A friend says: \"Professional hairdressers use this shampoo, so it'll work well on my hair.\"",
+   "prompt": "What else has to be true for the conclusion to follow?",
+   "options": [
+    {
+     "id": "A",
+     "text": "That what suits hairdressers suits your friend's hair.",
+     "correct": true,
+     "feedback": "Right. Hairdressers might choose it for many hair types, for cost or for a deal with the brand. The argument needs their choice to fit your friend's hair."
+    },
+    {
+     "id": "B",
+     "text": "That this shampoo is the most expensive on the shelf.",
+     "correct": false,
+     "feedback": "Price isn't part of the argument. Look for the step between \"hairdressers use it\" and \"it'll work for me\"."
+    },
+    {
+     "id": "C",
+     "text": "That every single hairdresser in the country uses this particular shampoo.",
+     "correct": false,
+     "feedback": "Too strong. The argument doesn't need every hairdresser, just that their choice tells your friend something about their own hair."
+    },
+    {
+     "id": "D",
+     "text": "Nothing more: if the reasons are true, the conclusion must be.",
+     "correct": false,
+     "feedback": "Professionals may choose it for one hair type, for cost or because of a deal with the brand. Whether it suits your friend's hair is the hidden step."
+    }
+   ],
+   "takeaway": "\"Experts use it\" only helps if the experts' reasons for using it fit your situation."
+  },
+  {
+   "id": "m2-d19",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "A café owner says: \"We'll raise the price of a coffee by 10%. That will increase our profit.\"",
+   "prompt": "Which of these must be true for the owner's argument to work?",
+   "options": [
+    {
+     "id": "A",
+     "text": "No customers at all will stop buying coffee from the café because of the price rise.",
+     "correct": false,
+     "feedback": "Too strong. A few lost customers is fine if the rest pay more. The argument doesn't need zero."
+    },
+    {
+     "id": "B",
+     "text": "Other cafés nearby have raised their prices by more than 10%.",
+     "correct": false,
+     "feedback": "This may make the rise easier to accept, but the argument doesn't need it. Turn it round and it can still work."
+    },
+    {
+     "id": "C",
+     "text": "The cost of coffee beans has gone up this year.",
+     "correct": false,
+     "feedback": "This might be why the owner wants to raise prices, but it isn't needed for the price rise to increase profit."
+    },
+    {
+     "id": "D",
+     "text": "Sales won't fall so much that the café makes less profit overall.",
+     "correct": true,
+     "feedback": "Right. Turn it round: \"Sales will fall so much that profit drops.\" Then the argument collapses. Some customers can leave; just not too many."
+    }
+   ],
+   "takeaway": "Watch for options that say \"no\", \"all\" or \"every\". Arguments usually need less than that."
+  },
+  {
+   "id": "m2-d21",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "An AI summary says: \"Most experts agree the new policy will cut the cost of running public hospitals, so it will save taxpayers money.\"",
+   "prompt": "Which fact would most weaken the step from \"cut costs\" to \"save taxpayers money\"?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The savings come from moving the costs onto city governments, which taxpayers also fund.",
+     "correct": true,
+     "feedback": "Right. The argument assumes cutting hospitals' costs means less spending overall. If the costs just move to the cities, taxpayers pay anyway."
+    },
+    {
+     "id": "B",
+     "text": "The summary was written by an AI in a few seconds.",
+     "correct": false,
+     "feedback": "How fast it was written doesn't tell you whether the reasoning holds. Look at the step between the two claims."
+    },
+    {
+     "id": "C",
+     "text": "Some experts disagree that the policy will cut costs.",
+     "correct": false,
+     "feedback": "\"Most experts\" already allows some to disagree. And this is about the first claim, not the step to saving money."
+    },
+    {
+     "id": "D",
+     "text": "The policy was proposed by the government.",
+     "correct": false,
+     "feedback": "Who proposed it doesn't affect the link between cutting hospital costs and saving taxpayers money."
+    }
+   ],
+   "takeaway": "Savings in one place can be costs moved somewhere else. Ask whether the cost disappeared or just moved."
+  },
+  {
+   "id": "m2-d22",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": true,
+   "fictional": true,
+   "stem": "\"If the train is cancelled, the 8:15 bus is the only way Leah can get to work on time. Today the train is cancelled, and Leah missed the 8:15 bus. So Leah won't get to work on time.\"",
+   "prompt": "What else has to be true for the conclusion to follow?",
+   "options": [
+    {
+     "id": "A",
+     "text": "That the 8:15 bus was running on time today.",
+     "correct": false,
+     "feedback": "Not needed. Whether it ran on time or late, she missed it, and it was the only way to get there on time."
+    },
+    {
+     "id": "B",
+     "text": "That Leah wanted to get to work on time.",
+     "correct": false,
+     "feedback": "Her wishes don't change whether she can get there on time."
+    },
+    {
+     "id": "C",
+     "text": "Nothing more: if the reasons are true, the conclusion must be.",
+     "correct": true,
+     "feedback": "Right. The bus was the only way, given the cancelled train, and she missed it. If the reasons are true, the conclusion is forced."
+    },
+    {
+     "id": "D",
+     "text": "That Leah's manager will mind if she's late.",
+     "correct": false,
+     "feedback": "That's about what happens next, not whether she'll be late."
+    }
+   ],
+   "takeaway": "Check whether a worry is already ruled out by the reasons. Here \"the only way\" does the work."
+  },
+  {
+   "id": "m2-d24",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": true,
+   "fictional": true,
+   "stem": "At check-in: \"This bag weighs 26 kg. The airline's limit for checked bags is 23 kg, with no exceptions. So this bag is over the limit.\"",
+   "prompt": "What else has to be true for the conclusion to follow?",
+   "options": [
+    {
+     "id": "A",
+     "text": "That the airport's check-in scales are accurate and were weighing correctly.",
+     "correct": false,
+     "feedback": "Fair to check, but that asks whether the first reason is true. The question is about the link, and if the bag weighs 26 kg the link holds."
+    },
+    {
+     "id": "B",
+     "text": "That the passenger knew the limit before packing.",
+     "correct": false,
+     "feedback": "What they knew doesn't change whether the bag is over the limit."
+    },
+    {
+     "id": "C",
+     "text": "That other airlines have the same limit.",
+     "correct": false,
+     "feedback": "Other airlines don't matter here. This airline's limit is the one stated."
+    },
+    {
+     "id": "D",
+     "text": "Nothing more: if the reasons are true, the conclusion must be.",
+     "correct": true,
+     "feedback": "Right. 26 is more than 23, and there are no exceptions. If the reasons are true, the conclusion is forced."
+    }
+   ],
+   "takeaway": "Two questions, kept apart: is the link sound, and are the reasons true? Here the link is sound."
+  }
+ ],
+ "ask": [
+  {
+   "id": "ai-01",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": false,
+   "fictional": true,
+   "stem": "You ask an AI: \"Why is intermittent fasting the best way to lose weight?\" It gives five convincing reasons.",
+   "prompt": "What's the main problem?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Five reasons isn't enough to cover a topic this complicated.",
+     "correct": false,
+     "feedback": "More reasons wouldn't fix it. The problem is the question, which assumed the answer."
+    },
+    {
+     "id": "B",
+     "text": "The AI didn't say which reason matters most.",
+     "correct": false,
+     "feedback": "Ranking the reasons wouldn't help. They all rest on the question's assumption."
+    },
+    {
+     "id": "C",
+     "text": "The question assumed it's the best, so the answer was built on that.",
+     "correct": true,
+     "feedback": "Right. A loaded question gets a loaded answer: AI tools tend to go along with what the question takes for granted. Ask how it compares with other ways of losing weight instead."
+    },
+    {
+     "id": "D",
+     "text": "Intermittent fasting doesn't work for anyone.",
+     "correct": false,
+     "feedback": "That's not true either: it helps some people lose weight, about as well as other ways of eating less. The problem here is how the question was asked."
+    }
+   ],
+   "takeaway": "Questions that assume an answer get answers that agree. Ask neutral questions."
+  },
+  {
+   "id": "ai-02",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "You're considering a cheaper electric car and want an honest picture of whether it suits you.",
+   "prompt": "Which question to an AI is most likely to get a balanced answer?",
+   "options": [
+    {
+     "id": "A",
+     "text": "What are the main pros and cons of this car for someone who mostly makes short trips in the city?",
+     "correct": true,
+     "feedback": "Right. It asks for both sides and gives your situation, without hinting at the answer you want. That's what makes it better than a short, vague question."
+    },
+    {
+     "id": "B",
+     "text": "Why is this cheap electric car such a smart choice for someone like me?",
+     "correct": false,
+     "feedback": "\"Smart choice\" tells the AI what you want to hear, and it will tend to agree."
+    },
+    {
+     "id": "C",
+     "text": "Give me the reasons this car is a mistake, so I don't regret buying it.",
+     "correct": false,
+     "feedback": "This is loaded the other way. You'll get one side, just the opposite one."
+    },
+    {
+     "id": "D",
+     "text": "Is this car good?",
+     "correct": false,
+     "feedback": "Neutral, but too vague: good for what? Without your situation, you'll get a generic answer."
+    }
+   ],
+   "takeaway": "A good question asks for both sides and says what matters to you, without hinting at the answer."
+  },
+  {
+   "id": "ai-03",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "An AI tells you a medicine is safe with alcohol. You reply \"Are you sure? I read it isn't.\" It says: \"You're right, I apologise. It shouldn't be taken with alcohol.\"",
+   "prompt": "What does this exchange tell you?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The second answer is right, because the AI corrected itself after thinking about it again more carefully.",
+     "correct": false,
+     "feedback": "Changing its answer because you disagreed isn't the same as checking. It might have been right the first time."
+    },
+    {
+     "id": "B",
+     "text": "It changed its answer under pressure, so rely on neither: check the leaflet or ask a pharmacist.",
+     "correct": true,
+     "feedback": "Right. AI tools often switch answers when users push back, whether or not they were right. For a medicine, go to the leaflet or a pharmacist."
+    },
+    {
+     "id": "C",
+     "text": "The first answer is right, because the AI only changed it to please you.",
+     "correct": false,
+     "feedback": "You can't tell that either. Neither answer has been checked against a source."
+    },
+    {
+     "id": "D",
+     "text": "Pushing back is a reliable way to make an AI give you a more accurate answer.",
+     "correct": false,
+     "feedback": "Pushing back makes many AI tools agree with you, which is not the same as being accurate."
+    }
+   ],
+   "takeaway": "If an AI changes its answer when you push back, go to a source that doesn't care what you think."
+  },
+  {
+   "id": "ai-04",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": true,
+   "fictional": true,
+   "stem": "You ask an AI to draft a polite email to your landlord about broken heating. It writes a clear, polite email using the facts you gave it.",
+   "prompt": "How much checking does this need before you send it?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Check every sentence against an outside source before sending it to your landlord, just in case.",
+     "correct": false,
+     "feedback": "There's nothing to look up: the facts are yours. Match the checking to the task."
+    },
+    {
+     "id": "B",
+     "text": "None: AI is good at writing emails, so send it as it is.",
+     "correct": false,
+     "feedback": "Usually fine, but it may have added a detail or a tone you didn't intend. Read it before it goes out in your name."
+    },
+    {
+     "id": "C",
+     "text": "Check the facts are right, but don't worry about the tone.",
+     "correct": false,
+     "feedback": "Tone matters in an email to a landlord, and it goes out in your name. Read for both."
+    },
+    {
+     "id": "D",
+     "text": "Read it through: no added facts or promises, and the right tone?",
+     "correct": true,
+     "feedback": "Right. You know the facts, so careful reading is the check. Watch for anything the AI added that you didn't tell it, such as dates, rights or threats."
+    }
+   ],
+   "takeaway": "Match checking to the task. When you know the facts, careful reading is the check."
+  },
+  {
+   "id": "ai-05",
+   "type": "choice",
+   "difficulty": 3,
+   "sound": false,
+   "fictional": true,
+   "stem": "You ask an AI whether your town should close its main street to cars. It lists arguments on both sides and ends: \"On balance, closing it is the right choice.\"",
+   "prompt": "What's the best way to use this answer?",
+   "options": [
+    {
+     "id": "A",
+     "text": "As a map of the arguments: check the strongest on each side, then decide.",
+     "correct": true,
+     "feedback": "Right. The list of arguments is useful. The verdict is the AI's weighing, which you can't see or check. Your decision should rest on evidence you've looked at."
+    },
+    {
+     "id": "B",
+     "text": "Accept the verdict, since the AI has weighed both sides already.",
+     "correct": false,
+     "feedback": "You can't see how it weighed them, and it doesn't know what matters most to your town. Use the arguments, not the verdict."
+    },
+    {
+     "id": "C",
+     "text": "Ignore it completely: AI can't help with local decisions.",
+     "correct": false,
+     "feedback": "Too far. A list of arguments on both sides is a good starting point."
+    },
+    {
+     "id": "D",
+     "text": "Ask the AI the same question several times and go with whichever verdict comes up most often.",
+     "correct": false,
+     "feedback": "Repeating the question doesn't check anything. You'd be counting the AI's guesses."
+    }
+   ],
+   "takeaway": "Use AI to find the arguments. Do the weighing yourself, on evidence you've seen."
+  },
+  {
+   "id": "ai-07",
+   "type": "choice",
+   "difficulty": 1,
+   "sound": true,
+   "fictional": true,
+   "stem": "You ask an AI to explain compound interest. It shows $1,000 at 5% a year: $1,050 after one year, then $1,102.50 after two, and explains why the second year earns more.",
+   "prompt": "How far can you rely on this?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Not at all until you find the same explanation in a textbook.",
+     "correct": false,
+     "feedback": "That's more checking than this needs. You can verify the working yourself in seconds."
+    },
+    {
+     "id": "B",
+     "text": "Fairly far, but only if it also gives you a source for the explanation.",
+     "correct": false,
+     "feedback": "A source isn't needed when you can check the sums yourself. Your own check is stronger."
+    },
+    {
+     "id": "C",
+     "text": "Quite far: you can follow the working and check the sums.",
+     "correct": true,
+     "feedback": "Right. The example shows its working and you can check it yourself: 5% of $1,050 is $52.50. Checking it yourself is what makes it reliable here."
+    },
+    {
+     "id": "D",
+     "text": "Only if the AI says it's confident in the explanation it has given.",
+     "correct": false,
+     "feedback": "An AI's confidence isn't a check. Your own check of the sums is."
+    }
+   ],
+   "takeaway": "When you can check the working yourself, do it. Then you can rely on it."
+  },
+  {
+   "id": "ai-08",
+   "type": "choice",
+   "difficulty": 2,
+   "sound": false,
+   "fictional": true,
+   "stem": "You want to decide whether to switch to a new mobile phone provider, and plan to ask an AI for help.",
+   "prompt": "What's the best order to do things in?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ask the AI first, so you don't waste time thinking about things it would cover anyway.",
+     "correct": false,
+     "feedback": "Asking first tends to make you adopt its framing. Thinking first keeps your own priorities in charge."
+    },
+    {
+     "id": "B",
+     "text": "Ask the AI which provider is cheapest and switch to it.",
+     "correct": false,
+     "feedback": "Prices change often and the AI may not know today's deals. And cheapest may not be what matters most to you."
+    },
+    {
+     "id": "C",
+     "text": "Skip the AI and read every provider's website in full before deciding.",
+     "correct": false,
+     "feedback": "Thorough, but slow, and you'd miss what the AI could add. Use it, after thinking first."
+    },
+    {
+     "id": "D",
+     "text": "Write down what matters to you, then ask the AI, then check prices yourself.",
+     "correct": true,
+     "feedback": "Right. Thinking first means the AI's answer doesn't set the terms. The AI helps you see what you missed, and you check prices where they're published."
+    }
+   ],
+   "takeaway": "Think first, then ask, then check. That keeps you doing the thinking."
+  }
+ ]
+}

@@ -6,14 +6,36 @@ import { onRequestGet } from "../functions/results.js";
 // A tiny stand-in for the D1 database that records what was written.
 function fakeDB(rows = {}) {
   const writes = [];
-  const stmt = (sql) => ({ sql, args: [], bind(...a) { this.args = a; return this; }, async run() { writes.push(this); }, async all() { return { results: rows[Object.keys(rows).find((k) => sql.includes(k))] || [] }; } });
-  return { writes, prepare: stmt, async batch(list) { writes.push(...list); } };
+  const stmt = (sql) => ({
+    sql,
+    args: [],
+    bind(...a) {
+      this.args = a;
+      return this;
+    },
+    async run() {
+      writes.push(this);
+    },
+    async all() {
+      return { results: rows[Object.keys(rows).find((k) => sql.includes(k))] || [] };
+    },
+  });
+  return {
+    writes,
+    prepare: stmt,
+    async batch(list) {
+      writes.push(...list);
+    },
+  };
 }
 const post = (body) => new Request("https://x/api/record", { method: "POST", body: JSON.stringify(body) });
 
 test("stores an answer with only the allowed fields", async () => {
   const DB = fakeDB();
-  const r = await onRequestPost({ request: post({ type: "answer", source: "practice", item: "m1-d01", chosen: "B", correct: true, reason: "my name is Sam" }), env: { DB } });
+  const r = await onRequestPost({
+    request: post({ type: "answer", source: "practice", item: "m1-d01", chosen: "B", correct: true, reason: "my name is Sam" }),
+    env: { DB },
+  });
   assert.equal(r.status, 204);
   assert.equal(DB.writes.length, 1);
   assert.deepEqual(DB.writes[0].args.slice(1), ["practice", "m1-d01", "B", 1]);
@@ -55,4 +77,31 @@ test("results page escapes stored text", async () => {
   const res = await onRequestGet({ request: new Request("https://x/results?key=k"), env: { RESULTS_KEY: "k", DB } });
   const html = await res.text();
   assert.ok(html.includes("&lt;b&gt;x&lt;/b&gt;") && !html.includes("<b>x</b>"));
+});
+
+test("accepts the games' answers and shows starts, finishes and shares", async () => {
+  const DB = fakeDB();
+  for (const [source, item] of [
+    ["start", "crowd"],
+    ["game", "crowd-tea"],
+    ["mixed", "mix-7"],
+    ["friend", "trap-1-trap"],
+    ["share", "wild"],
+  ]) {
+    assert.equal((await onRequestPost({ request: post({ type: "answer", source, item, chosen: "A", correct: true }), env: { DB } })).status, 204);
+  }
+  assert.equal(DB.writes.length, 5);
+  const counts = [
+    { source: "start", item: "crowd", n: 8, r: 0 },
+    { source: "game", item: "crowd-tea", n: 6, r: 3 },
+    { source: "share", item: "wild", n: 2, r: 0 },
+    { source: "friend", item: "trap-1-trap", n: 4, r: 1 },
+  ];
+  const res = await onRequestGet({
+    request: new Request("https://x/results?key=k"),
+    env: { RESULTS_KEY: "k", DB: fakeDB({ "SELECT source, item, COUNT(*) n": counts }) },
+  });
+  const html = await res.text();
+  assert.match(html, /What else is different\?<\/td><td>8<\/td><td>6<\/td><td>75%<\/td><td>50%/);
+  assert.match(html, /<td>0<\/td><td>2<\/td><td>4<\/td><td>25%<\/td>/);
 });
