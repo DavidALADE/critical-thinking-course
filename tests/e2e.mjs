@@ -46,7 +46,7 @@ try {
     // Practice: answer correctly until mastered; handle reasons and text drills.
     let practised = 0;
     while (practised < 15) {
-      if (await page.getByRole("heading", { name: /Move learned|Come back tomorrow/ }).count()) break;
+      if (await page.getByText("Skill unlocked", { exact: true }).count() || await page.getByRole("heading", { name: /Come back tomorrow/ }).count()) break;
       await page.locator(".drill").waitFor();
       if (await page.locator("textarea#answer").count()) {
         await page.fill("textarea#answer", "A specific number, when it was measured and by whom.");
@@ -76,12 +76,13 @@ try {
       await page.getByRole("button", { name: "Continue" }).click();
       practised++;
     }
-    await page.getByRole("heading", { name: "Move learned" }).waitFor();
+    await page.getByText("Skill unlocked", { exact: true }).waitFor();
+    if (move.id === "m1") { await page.waitForTimeout(600); await page.screenshot({ path: "/tmp/ctc-unlock.png" }); }
     assert.ok(practised >= 5 && practised <= 6, `${move.id} mastered after ${practised}`);
     results.push(`${move.id}: ${practised}`);
       await page.locator("#mission").check();
     await page.getByRole("button", { name: "Save" }).click();
-    await page.getByText(`Move ${move.number} · Done`).waitFor();
+    await page.getByText(`Skill ${move.number} · Done`).waitFor();
   }
 
   async function takeCheck(hash, heading) {
