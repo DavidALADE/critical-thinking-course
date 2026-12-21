@@ -154,7 +154,7 @@ function renderDrill(drill, { phase, stageLabel, requireReason = false, onDone }
         el("p", {}, el("strong", { text: `You chose ${pick.id}. ` }), pick.feedback),
         pick.correct ? null : el("p", {}, el("strong", { text: `Best answer: ${best.id}. ` }), best.feedback.replace(/^Right\.\s*/, "")),
         allOptions(drill),
-      ], { correct: pick.correct, confidence, reason, chosenText: `${pick.id}. ${pick.text}` }, onDone);
+      ], { correct: pick.correct, confidence, reason, chosen: pick.id, chosenText: `${pick.id}. ${pick.text}` }, onDone);
     } else if (drill.type === "text") {
       const ticks = drill.checklist.map((c, i) => el("input", { type: "checkbox", id: `ck${i}` }));
       const mark = el("button", { class: "btn", type: "button", text: "Mark my answer" });
@@ -294,7 +294,7 @@ function aiCasesScreen() {
   show(el("p", { class: "stage", text: `${aiCases.title} · case ${i + 1} of ${aiCases.drills.length}` }),
     i === 0 && !state.ai.done.length ? el("p", { class: "muted", text: aiCases.intro }) : null,
     renderDrill(next, { phase: "capstone", requireReason: i % 3 === 2, onDone: (o) => {
-      E.recordAttempt(state, { move: { id: "ai" }, drill: next, correct: o.correct, confidence: o.confidence, phase: "capstone", reason: o.reason });
+      logAttempt({ move: { id: "ai" }, drill: next, correct: o.correct, confidence: o.confidence, phase: "capstone", reason: o.reason }, o);
       state.ai.done.push(next.id);
       if (state.ai.done.length >= aiCases.drills.length) state.ai.completedAt = Date.now();
       save(); aiCasesScreen();
@@ -446,6 +446,28 @@ function howItWorks() {
 function launchIds() { return index.moves.filter((m) => m.available).map((m) => m.id); }
 function moveName(id) { const m = index.moves.find((x) => x.id === id); return m ? `Skill ${m.number}: ${m.title}` : id; }
 
+// ---------- anonymous results: no names, emails, typed text or device ids ----------
+// Sends only which option was picked and whether it was right, plus check scores.
+// Failures are ignored: the course works the same offline.
+function report(data) {
+  try {
+    fetch("/api/record", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), keepalive: true }).catch(() => {});
+  } catch (e) { /* ignore */ }
+}
+
+function logAttempt(args, o) {
+  E.recordAttempt(state, args);
+  report({ type: "answer", source: args.phase, item: args.drill.id, chosen: o.chosen || null, correct: !!o.correct });
+}
+
+function reportCheck(kind, form, answers, items) {
+  const score = E.checkScore(answers, items).right;
+  const start = state.checks && state.checks.start;
+  const startScore = kind === "end" && start ? E.checkScore(start.answers, checks.forms[start.form]).right : null;
+  report({ type: "check", kind, form, score, total: items.length, startScore,
+    answers: answers.map((a) => ({ item: a.id, chosen: a.chosen, correct: !!a.correct })) });
+}
+
 function runCheck(kind) {
   const forms = E.checkForms(state); save();
   const form = forms[kind];
@@ -456,6 +478,7 @@ function runCheck(kind) {
   const step = (i) => {
     if (i >= items.length) {
       E.recordCheck(state, kind, form, answers); save();
+      reportCheck(kind, form, answers, items);
       return checkResult(kind);
     }
     const item = items[i];
@@ -585,7 +608,7 @@ function lesson(moveId) {
       el("h1", { text: "Try this first" }),
       el("p", { class: "muted", text: "This one isn't scored. It shows you what the skill is for." }),
       renderDrill(move.cold, { phase: "cold", onDone: (o) => {
-        E.recordAttempt(state, { move, drill: move.cold, correct: o.correct, confidence: null, phase: "cold" });
+        logAttempt({ move, drill: move.cold, correct: o.correct, confidence: null, phase: "cold" }, o);
         ms.stage = "worked"; save(); lesson(moveId);
       } }));
   }
@@ -607,7 +630,7 @@ function lesson(moveId) {
     return show(header,
       el("h1", { text: "Half done: you finish it" }),
       renderDrill(move.halfWorked, { phase: "guided", onDone: (o) => {
-        E.recordAttempt(state, { move, drill: move.halfWorked, correct: o.correct, confidence: o.confidence, phase: "guided" });
+        logAttempt({ move, drill: move.halfWorked, correct: o.correct, confidence: o.confidence, phase: "guided" }, o);
         ms.stage = "practice"; save(); lesson(moveId);
       } }));
   }
@@ -625,7 +648,7 @@ function lesson(moveId) {
       el("p", { class: "small muted", text: `Practice ${ms.practiceCount + 1} · aim for ${E.MASTERY_NEEDED} right of your last ${E.MASTERY_WINDOW}` }),
       meter,
       renderDrill(drill, { phase: "practice", requireReason: E.needsReason(ms.practiceCount), onDone: (o) => {
-        E.recordAttempt(state, { move, drill, correct: o.correct, confidence: o.confidence, phase: "practice", reason: o.reason });
+        logAttempt({ move, drill, correct: o.correct, confidence: o.confidence, phase: "practice", reason: o.reason }, o);
         save(); lesson(moveId);
       } }));
   }
@@ -674,7 +697,7 @@ function review() {
   if (!item) { state.review = state.review.filter((r) => r !== due[0]); save(); return review(); }
   show(el("p", { class: "stage", text: `Review · ${due.length} due` }),
     renderDrill(item.drill, { phase: "review", onDone: (o) => {
-      E.recordAttempt(state, { move: item.move, drill: item.drill, correct: o.correct, confidence: o.confidence, phase: "review" });
+      logAttempt({ move: item.move, drill: item.drill, correct: o.correct, confidence: o.confidence, phase: "review" }, o);
       save(); review();
     } }));
 }
@@ -720,7 +743,7 @@ function about() {
     el("p", { text: "Critical thinking, here, means deciding what to believe or do by checking the reasons and evidence behind a claim, considering what else could be true, and holding your conclusion only as firmly as the evidence allows, plus the habit of doing this when it matters." }),
     el("p", { text: "You learn it by doing: a solved example, a half-solved one, then practice with feedback on every answer. Every case in these drills is made up for practice unless it names a source." }),
     el("h2", { text: "Privacy" }),
-    el("p", { text: "No sign-up. Your answers and progress are stored only in this browser." }));
+    el("p", { text: "No sign-up, no names, no emails. Your progress is saved in this browser. To improve the questions, the course also sends anonymous answer counts: which option you picked, whether it was right, and your check scores. Nothing you type is sent, and nothing identifies you or your device." }));
 }
 
 function route() {

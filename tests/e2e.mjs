@@ -16,6 +16,9 @@ try {
   const ctx = await browser.newContext({ ...devices["iPhone 13"] });
   await ctx.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
   const page = await ctx.newPage();
+  // Capture the anonymous results the app sends, and check they hold nothing personal.
+  const sent = [];
+  await page.route("**/api/record", async (route) => { sent.push(JSON.parse(route.request().postData())); await route.fulfill({ status: 204 }); });
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 
@@ -145,6 +148,13 @@ try {
   await page.screenshot({ path: "/tmp/ctc-progress.png" });
 
   assert.deepEqual(errors, []);
+  const checkSent = sent.filter((d) => d.type === "check");
+  assert.deepEqual(checkSent.map((d) => d.kind), ["start", "end"], "both check scores sent");
+  assert.ok(checkSent.every((d) => d.total === 12 && d.answers.length === 12));
+  assert.equal(typeof checkSent[1].startScore, "number", "final check carries the starting score");
+  const answerSent = sent.filter((d) => d.type === "answer");
+  assert.ok(answerSent.length > 20, "lesson answers sent");
+  for (const d of answerSent) assert.deepEqual(Object.keys(d).sort(), ["chosen", "correct", "item", "source", "type"], "no extra fields such as typed reasons");
   console.log(`E2E passed. Practice drills to mastery: ${results.join(", ")}.`);
 } finally {
   await browser.close();
