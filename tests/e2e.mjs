@@ -98,10 +98,16 @@ try {
   const index = await (await fetch(`http://localhost:${PORT}/content/index.json`)).json();
   const results = [];
   await page.goto(`http://localhost:${PORT}/`);
-  await page.getByRole("heading", { name: "Critical thinking for everyday life, and for using AI." }).waitFor();
-  await page.screenshot({ path: "/tmp/ctc-welcome.png", fullPage: true });
-  await page.getByRole("button", { name: "Start with the quick check" }).click();
+  await page.getByRole("heading", { name: /skill, not a talent/ }).waitFor();
+  await page.screenshot({ path: "/tmp/ctc-welcome.png" });
+  await page.getByRole("button", { name: /keener students/ }).click();
+  await page.getByText("Nice.").waitFor();
+  await page.screenshot({ path: "/tmp/ctc-welcome-answered.png", fullPage: true });
+  await page.getByRole("button", { name: "Keep going: start the course" }).click();
   await page.getByText("Starting check · 1 of 12").waitFor();
+  // The full explanation stays one tap away.
+  await page.goto(`http://localhost:${PORT}/#how`);
+  await page.getByRole("heading", { name: "Critical thinking for everyday life, and for using AI." }).waitFor();
   await takeCheck("check-start", "Your starting point");
   for (const move of index.moves.filter((m) => m.available)) await walk(move);
   await page.goto(`http://localhost:${PORT}/`);
