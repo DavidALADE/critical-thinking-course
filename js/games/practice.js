@@ -13,10 +13,10 @@ export default async function practice(game) {
   if (!content) return;
   const from = game ? [game] : GAMES.filter(played).length ? GAMES.filter(played) : GAMES;
   const pool = from.flatMap((g) => content[g].map((c) => ({ ...c, game: g })));
-  play(pickRound(pool, state.practice.seen), 0, [], game);
+  play(pickRound(pool, state.practice.seen), 0, [], { game, pool });
 }
 
-function play(round, i, said, game) {
+function play(round, i, said, set) {
   const c = round[i];
   TOOLS[c.game](c, `Round ${i + 1} of ${round.length}`, (ok, message, foot) => {
     state.practice.seen[c.id] = { ok, at: Date.now() };
@@ -24,11 +24,11 @@ function play(round, i, said, game) {
     report({ source: "practice", item: c.id, chosen: ok ? "A" : "B", correct: ok });
     const all = [...said, ok];
     const last = i === round.length - 1;
-    next(foot, message, last ? "See how I did" : "Next round", () => (last ? done(round, all, game) : play(round, i + 1, all, game)));
+    next(foot, message, last ? "See how I did" : "Next round", () => (last ? done(round, all, set) : play(round, i + 1, all, set)));
   });
 }
 
-function done(round, said, game) {
+function done(round, said, { game, pool }) {
   state.practice.rounds += 1;
   save();
   const screen = game || "practice";
@@ -41,6 +41,9 @@ function done(round, said, game) {
         `<li class="${said[i] ? "" : "x"}"><i aria-label="${said[i] ? "Right" : "Missed"}">${said[i] ? "✓" : "✗"}</i><b>${esc(claimOf(c))}</b><span>${c.sound ? "This one held up. " : ""}${c.why}</span></li>`,
     )
     .join("")}</ul><div class="gap"></div>`;
-  next(foot, "", "Play three more", () => practice(game));
+  const more = pool.some((c) => !state.practice.seen[c.id]);
+  next(foot, more ? "" : "<p>You’ve played every round here. You can go again to make it stick.</p>", more ? "Play three more" : "Play them again", () =>
+    practice(game),
+  );
   foot.append(textButton("See all five questions", () => go("home")));
 }

@@ -247,7 +247,7 @@ try {
       await v.look(`${game}-practice-end`);
       assert.equal(v.sent.filter((s) => s.source === "practice" && s.correct).length, 3);
       assert.equal(await v.page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("tit.v2")).practice.seen).length), 3);
-      await v.tap("Play three more");
+      await v.tap("Play them again");
       await v.sees("Round 1 of 3");
       await v.close();
     }
