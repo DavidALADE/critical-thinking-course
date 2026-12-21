@@ -9,12 +9,12 @@
         "difficulty": 2,
         "sound": false,
         "fictional": true,
-        "stem": "\"We should leave earlier on Saturday. The motorway gets busy after 9am, and the match starts at noon.\"",
+        "stem": "\"We should leave earlier on Saturday. The main road gets busy after 9am, and the match starts at noon.\"",
         "prompt": "What is the main claim?",
         "options": [
           {
             "id": "A",
-            "text": "The motorway gets busy after 9am.",
+            "text": "The main road gets busy after 9am.",
             "correct": false,
             "feedback": "This is a reason offered for leaving earlier, not the point being argued."
           },
@@ -32,7 +32,7 @@
           },
           {
             "id": "D",
-            "text": "Busy motorways make journeys slower and more stressful.",
+            "text": "Busy roads make journeys slower and more stressful.",
             "correct": false,
             "feedback": "The speaker may believe this, but never says it. It's an unstated assumption."
           }
@@ -123,14 +123,14 @@
         "difficulty": 2,
         "sound": false,
         "fictional": true,
-        "stem": "Priya says: \"This hotel is right by the beach, so it's perfect for our family holiday.\"",
+        "stem": "Priya says: \"This hotel is right by the beach, so it's perfect for our family trip.\"",
         "prompt": "What is Priya taking for granted?",
         "options": [
           {
             "id": "A",
             "text": "That being by the beach is enough to make a hotel right for her family.",
             "correct": true,
-            "feedback": "Right. The reason is about location; the conclusion is about the whole holiday. If price, food or a pool matter too, it doesn't follow."
+            "feedback": "Right. The reason is about location; the conclusion is about the whole trip. If price, food or a pool matter too, it doesn't follow."
           },
           {
             "id": "B",
@@ -256,7 +256,7 @@
             "id": "C",
             "text": "What else changed at the same time?",
             "correct": true,
-            "feedback": "Right. A new menu, the season, a rival closing or roadworks ending could explain it."
+            "feedback": "Right. A new menu, the season, a rival closing or road repairs ending could explain it."
           },
           {
             "id": "D",
@@ -313,7 +313,7 @@
         "difficulty": 2,
         "sound": false,
         "fictional": true,
-        "stem": "A primary school with 15 pupils in its top year came top of the county's test results this year.",
+        "stem": "A small school with 15 pupils in its final year got the best test results in its region this year.",
         "prompt": "Which is the most likely explanation?",
         "options": [
           {
@@ -324,7 +324,7 @@
           },
           {
             "id": "B",
-            "text": "The school's teaching is the best in the county.",
+            "text": "The school's teaching is the best in the region.",
             "correct": false,
             "feedback": "Possible, but one year with 15 pupils can't show it. Small groups produce extreme results by chance."
           },
@@ -351,7 +351,7 @@
         "difficulty": 2,
         "sound": false,
         "fictional": true,
-        "stem": "On a sports podcast, a former footballer says interest rates will definitely fall next month.",
+        "stem": "On a sports podcast, a retired athlete says interest rates will definitely fall next month.",
         "prompt": "What's the main reason to be cautious?",
         "options": [
           {
@@ -362,7 +362,7 @@
           },
           {
             "id": "B",
-            "text": "Football gives them no special way to know about interest rates.",
+            "text": "Sport gives them no special way to know about interest rates.",
             "correct": true,
             "feedback": "Right. Fame in one field isn't knowledge in another. And nobody can know \"definitely\"."
           },
@@ -467,18 +467,18 @@
         "difficulty": 2,
         "sound": false,
         "fictional": true,
-        "stem": "\"The streetlight on Elm Road has been out for a month, and two people have tripped there. The council needs to fix it.\"",
+        "stem": "\"The streetlight on Elm Road has been out for a month, and two people have tripped there. The city needs to fix it.\"",
         "prompt": "What is the main claim?",
         "options": [
           {
             "id": "A",
             "text": "Two people have tripped on Elm Road because of the dark.",
             "correct": false,
-            "feedback": "This is one of the reasons, with a cause added. The speaker is arguing that the council should act."
+            "feedback": "This is one of the reasons, with a cause added. The speaker is arguing that the city should act."
           },
           {
             "id": "B",
-            "text": "The council needs to fix the Elm Road streetlight.",
+            "text": "The city needs to fix the Elm Road streetlight.",
             "correct": true,
             "feedback": "Right. It comes last, but the other two statements are reasons for it. Try the \"because\" test."
           },
@@ -490,7 +490,7 @@
           },
           {
             "id": "D",
-            "text": "Unlit pavements are a danger to anyone walking at night.",
+            "text": "Unlit streets are a danger to anyone walking at night.",
             "correct": false,
             "feedback": "The speaker may believe this, but never says it. It's an unstated assumption."
           }
@@ -581,14 +581,14 @@
         "difficulty": 2,
         "sound": false,
         "fictional": true,
-        "stem": "Tom says: \"This car does the most miles per gallon of any we've seen, so it's the right car for us.\"",
+        "stem": "Tom says: \"This car uses less fuel than any other we've seen, so it's the right car for us.\"",
         "prompt": "What is Tom taking for granted?",
         "options": [
           {
             "id": "A",
             "text": "That fuel prices will keep rising over the next few years.",
             "correct": false,
-            "feedback": "That would make economy more valuable, but his argument doesn't depend on it. The gap is between \"most miles per gallon\" and \"right for us\"."
+            "feedback": "That would make economy more valuable, but his argument doesn't depend on it. The gap is between \"uses less fuel\" and \"right for us\"."
           },
           {
             "id": "B",
@@ -708,7 +708,7 @@
             "id": "B",
             "text": "Did anything else happen around the time the sign went up?",
             "correct": true,
-            "feedback": "Right. The season, a sale, a rival closing or roadworks ending could explain it."
+            "feedback": "Right. The season, a sale, a rival closing or road repairs ending could explain it."
           },
           {
             "id": "C",
@@ -809,7 +809,7 @@
         "difficulty": 2,
         "sound": false,
         "fictional": true,
-        "stem": "On a chat show, a famous actor says house prices will definitely crash next year.",
+        "stem": "On a talk show, a famous actor says house prices will definitely crash next year.",
         "prompt": "What's the main reason to be cautious?",
         "options": [
           {
@@ -885,7 +885,7 @@
         "difficulty": 2,
         "sound": false,
         "fictional": true,
-        "stem": "You ask an AI when your council tax payment is due this month. It says the 15th.",
+        "stem": "You ask an AI when your electricity bill is due this month. It says the 15th.",
         "prompt": "What should you do?",
         "options": [
           {
@@ -902,9 +902,9 @@
           },
           {
             "id": "C",
-            "text": "Always check your bill or the council's website before relying on it.",
+            "text": "Always check your bill or the electricity company's website before relying on it.",
             "correct": true,
-            "feedback": "Right. The AI can't see your bill and may be guessing. Your bill and the council are the sources that know."
+            "feedback": "Right. The AI can't see your bill and may be guessing. Your bill and the company are the sources that know."
           },
           {
             "id": "D",

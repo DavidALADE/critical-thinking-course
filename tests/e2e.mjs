@@ -109,7 +109,7 @@ try {
   await page.goto(`http://localhost:${PORT}/`);
   await page.getByRole("heading", { name: /skill, not a talent/ }).waitFor();
   await page.screenshot({ path: "/tmp/ctc-welcome.png" });
-  await page.getByRole("button", { name: /keener students/ }).click();
+  await page.getByRole("button", { name: /more motivated students/ }).click();
   await page.getByText("Nice.").waitFor();
   await page.screenshot({ path: "/tmp/ctc-welcome-answered.png", fullPage: true });
   await page.getByRole("button", { name: "Keep going: start the course" }).click();
