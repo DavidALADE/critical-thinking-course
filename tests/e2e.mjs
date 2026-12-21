@@ -21,7 +21,7 @@ try {
 
   async function walk(move) {
     await page.goto(`http://localhost:${PORT}/`);
-    await page.getByRole("link", { name: new RegExp(move.title) }).click();
+    await page.getByRole("link", { name: new RegExp(move.title) }).last().click();
 
     // Cold case: unscored, no confidence asked.
     await page.getByRole("heading", { name: "Try this first" }).waitFor();
@@ -82,7 +82,7 @@ try {
     results.push(`${move.id}: ${practised}`);
       await page.locator("#mission").check();
     await page.getByRole("button", { name: "Save" }).click();
-    await page.getByText(`Skill ${move.number} · Done`).waitFor();
+    await page.getByText(`Skill ${move.number} · Unlocked`).waitFor();
   }
 
   async function takeCheck(hash, heading) {
