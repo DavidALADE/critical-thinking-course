@@ -82,7 +82,7 @@ try {
     results.push(`${move.id}: ${practised}`);
       await page.locator("#mission").check();
     await page.getByRole("button", { name: "Save" }).click();
-    await page.getByText(`Skill ${move.number} · Unlocked`).waitFor();
+    await page.getByRole("link", { name: `Skill ${move.number}: ${move.title}, Unlocked` }).waitFor();
   }
 
   async function takeCheck(hash, heading) {
