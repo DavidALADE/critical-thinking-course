@@ -32,7 +32,8 @@ export default async function practice(game) {
   show(pickRound(pool(game), state.practice.seen), 0, [], game);
 }
 
-const size = (stem) => (stem.length <= 95 ? "case" : "case long");
+const size = (stem) => (stem.length <= 125 ? "case" : "case long");
+const sentence = (t) => (/[.?!”]$/.test(t) ? t : t + ".");
 const best = (q) => q.options.find((o) => o.correct);
 
 function show(round, i, said, game) {
@@ -52,8 +53,8 @@ function show(round, i, said, game) {
       const sources = (q.sources || []).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(", ");
       next(
         foot,
-        `<p><strong>${ok ? "✓ Right." : "✗ Not quite."}</strong> ${esc(o.feedback.replace(/^Right[.:]\s*/, ""))}</p>` +
-          (ok ? "" : `<p><strong>Best answer: ${esc(right.text)}</strong> ${esc(right.feedback.replace(/^Right[.:]\s*/, ""))}</p>`) +
+        `<p class="hint">You said: ${esc(o.text)}</p><p><strong>${ok ? "✓ Right." : "✗ Not quite."}</strong> ${esc(o.feedback.replace(/^Right[.:]\s*/, ""))}</p>` +
+          (ok ? "" : `<p><strong>Best answer: ${esc(sentence(right.text))}</strong> ${esc(right.feedback.replace(/^Right[.:]\s*/, ""))}</p>`) +
           (sources ? `<p class="hint">Source: ${sources}</p>` : ""),
         i < round.length - 1 ? "Next case" : "See how I did",
         () => (i < round.length - 1 ? show(round, i + 1, [...said, ok], game) : done(round, [...said, ok], game)),

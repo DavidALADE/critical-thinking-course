@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ROUND, level, pickRound } from "../js/practice-picker.js";
+import { readFileSync } from "node:fs";
 import { decode, encode } from "../js/trap-code.js";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -46,4 +47,19 @@ test("questions get harder with right answers, and never run out", () => {
   const all = Object.fromEntries(pool.map((q, i) => [q.id, { ok: true, at: i }]));
   assert.equal(pickRound(pool, all, DAY).length, ROUND);
   assert.equal(pickRound(pool.slice(0, 3), {}).length, 3);
+});
+
+test("the real questions always give one or two that hold up, and never near-twins", () => {
+  const content = JSON.parse(readFileSync(new URL("../content/practice.json", import.meta.url), "utf8"));
+  const twins = ["m2-d13", "m2-d15", "m2-d24"];
+  for (const list of [...Object.values(content), Object.values(content).flat()]) {
+    const seen = {};
+    for (let round = 0; round < 60; round++) {
+      const picked = pickRound(list, seen, round * DAY);
+      const sound = picked.filter((q) => q.sound).length;
+      assert.ok(picked.length === ROUND && sound >= 1 && sound <= 2, `${sound} hold up`);
+      assert.ok(picked.filter((q) => twins.includes(q.id)).length <= 1);
+      picked.forEach((q, i) => (seen[q.id] = { ok: i % 3 > 0, at: round * DAY }));
+    }
+  }
 });

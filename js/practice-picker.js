@@ -2,6 +2,7 @@
 export const ROUND = 5;
 const REST = 8 * 60 * 60 * 1000; // a missed question can come back after a night's break
 const MAX_RETRIES = 2;
+const MAX_SOUND = 2;
 
 // More right answers bring harder questions.
 export function level(seen, pool) {
@@ -18,8 +19,18 @@ function shuffle(list, rng) {
   return a;
 }
 
+// Questions so alike that seeing both in one round would give the second away.
+const ALIKE = [
+  ["m2-d13", "m2-d15", "m2-d24"],
+  ["m3-d05", "m3-d11"],
+  ["g-m3-d13", "g-m3-d21", "m3-d08"],
+  ["m5-d17", "g-m5-d13"],
+];
+const alike = (a, b) => ALIKE.some((set) => set.includes(a.id) && set.includes(b.id));
+
 // Up to two missed questions return, then new ones closest to the learner's level, then the ones
-// seen longest ago. Every round has at least one claim that holds up, so doubting everything loses.
+// seen longest ago. One or two claims in every round hold up, so neither doubting everything
+// nor believing everything wins.
 export function pickRound(pool, seen, now = Date.now(), rng = Math.random) {
   const at = level(seen, pool);
   const mixed = shuffle(pool, rng);
@@ -27,10 +38,14 @@ export function pickRound(pool, seen, now = Date.now(), rng = Math.random) {
   const fresh = mixed.filter((q) => !seen[q.id]).sort((a, b) => Math.abs(a.difficulty - at) - Math.abs(b.difficulty - at));
   const old = mixed.filter((q) => seen[q.id] && !retries.includes(q)).sort((a, b) => seen[a.id].at - seen[b.id].at);
   const order = [...retries, ...fresh, ...old];
-  const round = order.slice(0, ROUND);
-  if (round.length && !round.some((q) => q.sound)) {
-    const sound = order.find((q) => q.sound);
-    if (sound) round[round.length - 1] = sound;
+  const round = [];
+  const sound = () => round.filter((q) => q.sound).length;
+  const fits = (q) => !round.includes(q) && !round.some((r) => alike(r, q));
+  while (round.length < ROUND) {
+    const needsSound = round.length === ROUND - 1 && sound() === 0;
+    const pick = order.find((q) => fits(q) && (q.sound ? sound() < MAX_SOUND : !needsSound)) || order.find((q) => !round.includes(q)); // a small pool can't always meet every rule
+    if (!pick) break;
+    round.push(pick);
   }
   return shuffle(round, rng).sort((a, b) => a.difficulty - b.difficulty);
 }
