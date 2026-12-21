@@ -221,23 +221,35 @@ function talkButton(drill, outcome) {
 function home() {
   const due = E.dueReviews(state).length;
   const days = E.streak(state.sessionDays);
+  const launch = index.moves.filter((m) => m.available);
+  const doneCount = launch.filter((m) => state.moves[m.id] && state.moves[m.id].completedAt).length;
+  const next = launch.find((m) => !(state.moves[m.id] && state.moves[m.id].completedAt));
+  const nextStarted = next && state.moves[next.id];
+  const band = el("section", { class: "home-band" },
+    el("span", { class: "hero-eyebrow", text: "Your skills" }),
+    el("h1", { text: `${doneCount} of ${launch.length} skills unlocked` }),
+    el("div", { class: "home-bar", "aria-hidden": "true" }, launch.map((_, i) => el("i", { class: i < doneCount ? "on" : "" }))),
+    next ? el("a", { class: "continue", href: `#move-${next.id}` },
+      el("span", { class: `move-icon ${(MOVE_ICONS[next.id] || ["", "i1"])[1]}`, "aria-hidden": "true", text: (MOVE_ICONS[next.id] || ["•"])[0] }),
+      el("span", { class: "continue-text" }, el("small", { text: `${nextStarted ? "Continue" : "Start"} · Skill ${next.number}` }), el("b", { text: next.title })),
+      el("span", { class: "continue-go", text: "Go" }))
+      : el("p", { class: "home-band-note", text: "Every skill so far is unlocked. Reviews will keep them fresh." }),
+    days > 1 ? el("p", { class: "home-band-note", text: `You've practised ${days} days in a row.` }) : null);
   show(
-    el("p", { class: "stage", text: "Critical thinking, practised" }),
-    el("h1", { text: "Think clearly about what you read, hear and ask AI." }),
-    el("p", { class: "muted", text: "Each skill is one question worth asking. You learn it by trying real cases, seeing why each answer is right or wrong, and practising until you get four of your last five right. About 15 minutes a day." }),
-    days ? el("p", { class: "small", text: `You've practised ${days} day${days === 1 ? "" : "s"} in a row.` }) : null,
+    band,
     checkCard(),
-    due ? el("div", { class: "card" }, el("p", { text: `${due} review case${due === 1 ? " is" : "s are"} due.` }), el("a", { class: "btn", href: "#review", text: "Do your review" })) : null,
-    el("h2", { text: "Your skills" }),
-    el("p", { class: "muted small", text: "Each skill is one critical thinking question, practised until it's a habit." }),
-    index.moves.map((m) => {
+    due ? el("div", { class: "card due" }, el("p", { text: `${due} review case${due === 1 ? " is" : "s are"} due.` }), el("a", { class: "btn", href: "#review", text: "Do your review" })) : null,
+    el("h2", { text: "All skills" }),
+    el("div", { class: "skill-grid" }, index.moves.map((m) => {
       const ms = state.moves[m.id];
-      const status = !m.available ? "Coming soon" : !ms ? "Not started" : ms.completedAt ? "Done" : "In progress";
-      return el(m.available ? "a" : "div", { class: "card move-card", href: m.available ? `#move-${m.id}` : null, "aria-disabled": m.available ? null : "true" },
-        el("span", { class: "label", text: `Skill ${m.number} · ${status}` }),
-        el("span", { class: "title", text: ` ${m.title}` }),
-        el("p", { class: "muted", text: m.question }));
-    }),
+      const done = !!(ms && ms.completedAt);
+      const status = !m.available ? "Coming soon" : done ? "Unlocked" : ms ? "In progress" : "Not started";
+      const [glyph, cls] = MOVE_ICONS[m.id] || ["•", "i1"];
+      return el(m.available ? "a" : "div", { class: `skill-tile${done ? " done" : ""}${next && m.id === next.id ? " now" : ""}`, href: m.available ? `#move-${m.id}` : null, "aria-disabled": m.available ? null : "true" },
+        el("span", { class: `move-icon ${cls}`, "aria-hidden": "true", text: glyph }),
+        el("span", { class: "skill-status", text: `Skill ${m.number} · ${status}` }),
+        el("strong", { text: m.title }));
+    })),
     aiCard(),
   );
 }
@@ -251,10 +263,9 @@ function aiCard() {
   const n = aiDone().length;
   const unlockMove = index.moves.find((m) => m.id === aiCases.unlockAfter);
   const status = !unlocked ? `Opens after skill ${unlockMove ? unlockMove.number : ""}` : n >= aiCases.drills.length ? "Done" : n ? `${n} of ${aiCases.drills.length} done` : "Ready";
-  return el(unlocked ? "a" : "div", { class: "card move-card", href: unlocked ? "#ai-cases" : null, "aria-disabled": unlocked ? null : "true" },
-    el("span", { class: "label", text: `Bringing it together · ${status}` }),
-    el("span", { class: "title", text: ` ${aiCases.title}` }),
-    el("p", { class: "muted", text: aiCases.question }));
+  return el(unlocked ? "a" : "div", { class: `ai-tile${unlocked ? "" : " locked"}`, href: unlocked ? "#ai-cases" : null, "aria-disabled": unlocked ? null : "true" },
+    el("span", { class: "ai-icon", "aria-hidden": "true", text: "✦" }),
+    el("span", { class: "ai-text" }, el("small", { text: `Bringing it together · ${status}` }), el("b", { text: aiCases.title }), el("span", { class: "small", text: aiCases.question })));
 }
 
 function aiCasesScreen() {
@@ -528,7 +539,13 @@ function lesson(moveId) {
   const move = moves[moveId];
   if (!move) return home();
   const ms = E.moveState(state, moveId);
-  const header = el("p", { class: "stage", text: `Skill ${move.number} · ${move.title}` });
+  const STEPS = ["cold", "worked", "half", "practice", "mission"];
+  const at = Math.max(0, STEPS.indexOf(ms.stage === "done" ? "mission" : ms.stage));
+  const [glyph, cls] = MOVE_ICONS[moveId] || ["•", "i1"];
+  const header = el("div", { class: "lesson-band" },
+    el("span", { class: `move-icon ${cls}`, "aria-hidden": "true", text: glyph }),
+    el("span", { class: "lesson-band-text" }, el("small", { text: `Skill ${move.number}` }), el("b", { text: move.title })),
+    el("span", { class: "lesson-dots", role: "img", "aria-label": `Step ${at + 1} of ${STEPS.length}` }, STEPS.map((_, i) => el("i", { class: i <= at ? "on" : "" }))));
 
   if (ms.stage === "cold") {
     return show(header,
