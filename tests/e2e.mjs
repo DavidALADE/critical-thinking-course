@@ -83,7 +83,15 @@ try {
     if (move.id === "m1") { await page.waitForTimeout(600); await page.screenshot({ path: "/tmp/ctc-unlock.png" }); }
     assert.ok(practised >= 5 && practised <= 6, `${move.id} mastered after ${practised}`);
     results.push(`${move.id}: ${practised}`);
-      await page.locator("#mission").check();
+    // Unlocked without pressing Save, and extra practice still works afterwards.
+    await page.goto(`http://localhost:${PORT}/#home`);
+    await page.getByRole("link", { name: `Skill ${move.number}: ${move.title}, Unlocked` }).click();
+    await page.getByRole("button", { name: "Practise more" }).click();
+    await page.getByText("Extra practice 1 of 5").waitFor();
+    await page.evaluate((id) => { const k = "ctc.v1", s = JSON.parse(localStorage[k]); s.moves[id].stage = "mission"; localStorage[k] = JSON.stringify(s); }, move.id);
+    await page.reload();
+    await page.getByText("Skill unlocked", { exact: true }).waitFor();
+    await page.locator("#mission").check();
     await page.getByRole("button", { name: "Save" }).click();
     await page.getByRole("link", { name: `Skill ${move.number}: ${move.title}, Unlocked` }).waitFor();
   }
@@ -91,6 +99,8 @@ try {
   async function takeCheck(hash, heading) {
     await page.goto(`http://localhost:${PORT}/#${hash}`);
     for (let i = 0; i < 12; i++) {
+      // A refresh part-way through keeps the answers so far.
+      if (i === 5) { await page.reload(); await page.getByText("· 6 of 12").waitFor(); }
       await page.locator(".option").first().click();
       await page.getByRole("button", { name: "Unsure", exact: true }).click();
       await page.getByRole("button", { name: i < 11 ? "Next" : "Finish", exact: true }).click();
@@ -100,6 +110,9 @@ try {
     await page.getByRole("link", { name: "Review your 12 answers" }).click();
     await page.getByRole("heading", { name: "Your 12 answers" }).waitFor();
     assert.equal(await page.locator(".answer-card").count(), 12);
+    await page.locator(".answer-strip a").nth(8).click();
+    await page.getByRole("heading", { name: "Your 12 answers" }).waitFor();
+    assert.ok(await page.locator("#q-9").evaluate((n) => Math.abs(n.getBoundingClientRect().top) < 200), "question number scrolls to its answer");
     await page.getByRole("link", { name: "Back to your results" }).last().click();
     await page.getByRole("heading", { name: heading }).waitFor();
   }
@@ -121,7 +134,7 @@ try {
   for (const move of index.moves.filter((m) => m.available)) await walk(move);
   await page.goto(`http://localhost:${PORT}/`);
   await page.getByRole("link", { name: "Take the final check" }).waitFor();
-  await takeCheck("check-end", "What changed");
+  await takeCheck("check-end", "Then and now");
   assert.ok(await page.locator(".meter-pair", { hasText: "End" }).count() >= 4);
   await page.screenshot({ path: "/tmp/ctc-checks.png", fullPage: true });
 

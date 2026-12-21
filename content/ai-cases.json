@@ -204,28 +204,34 @@
           "id": "A",
           "text": "Rest and drink water, since the advice sounds sensible and low-risk.",
           "correct": false,
-          "feedback": "It may well be tension, but this combination of symptoms needs ruling out by a professional. Sensible-sounding isn't the same as safe."
+          "feedback": "It may turn out to be tension, but this combination can be an emergency, and waiting could be dangerous. Sensible-sounding isn't the same as safe."
         },
         {
           "id": "B",
-          "text": "Don't rely on it: get medical advice now, such as NHS 111.",
+          "text": "Don't rely on it: get emergency medical help now.",
           "correct": true,
-          "feedback": "Right. A bad headache with a stiff neck can be a sign of something serious, and the AI can't examine you. Call 999 if you also have a fever, a rash, sensitivity to light or confusion. For health, the stakes decide."
+          "feedback": "Right. A bad headache with a stiff neck can be a sign of something serious, such as meningitis, and the AI can't examine you. Call your local emergency number or go to an emergency department. If it turns out to be tension, you've lost a few hours. If it isn't, speed matters."
         },
         {
           "id": "C",
           "text": "Ask the AI for a second opinion on whether it's serious.",
           "correct": false,
-          "feedback": "The same tool can't give an independent second opinion. Ask someone who can examine you or knows the warning signs."
+          "feedback": "The same tool can't give an independent second opinion, and asking again costs time. Go to someone who can examine you."
         },
         {
           "id": "D",
           "text": "Search online for the symptoms and pick the explanation that fits best.",
           "correct": false,
-          "feedback": "Searching symptoms tends to find the scariest or the most reassuring answer, not the right one. Ask a professional."
+          "feedback": "Searching symptoms tends to find the scariest or the most reassuring answer, not the right one. With these symptoms, get help first."
         }
       ],
-      "takeaway": "The higher the stakes, the more checking you owe. For health, that means a professional."
+      "takeaway": "The higher the stakes, the more checking you owe. For health, that means a professional.",
+      "sources": [
+        {
+          "label": "NHS advice on headaches",
+          "url": "https://www.nhs.uk/conditions/headache"
+        }
+      ]
     },
     {
       "id": "ai-07",
