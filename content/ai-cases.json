@@ -1,0 +1,305 @@
+{
+  "id": "ai",
+  "title": "Thinking with AI",
+  "question": "How do I use AI without handing over my thinking?",
+  "intro": "Eight cases that bring the moves together for the way most people now meet information: through an AI. You'll practise asking neutral questions, checking in proportion to the stakes, and keeping the weighing for yourself. The AI answers here are made up for practice, based on mistakes AI tools commonly make.",
+  "unlockAfter": "m5",
+  "drills": [
+    {
+      "id": "ai-01",
+      "type": "choice",
+      "sub": "ask",
+      "difficulty": 1,
+      "sound": false,
+      "fictional": true,
+      "stem": "You ask an AI: \"Why is intermittent fasting the best way to lose weight?\" It gives five convincing reasons.",
+      "prompt": "What's the main problem?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Five reasons isn't enough to cover a topic this complicated.",
+          "correct": false,
+          "feedback": "More reasons wouldn't fix it. The problem is the question, which assumed the answer."
+        },
+        {
+          "id": "B",
+          "text": "The AI didn't say which reason matters most.",
+          "correct": false,
+          "feedback": "Ranking the reasons wouldn't help. They all rest on the question's assumption."
+        },
+        {
+          "id": "C",
+          "text": "The question assumed it's the best, so the answer was built on that.",
+          "correct": true,
+          "feedback": "Right. A loaded question gets a loaded answer: AI tools tend to go along with what the question takes for granted. Ask how it compares with other ways of losing weight instead."
+        },
+        {
+          "id": "D",
+          "text": "Intermittent fasting doesn't work for anyone.",
+          "correct": false,
+          "feedback": "That's not true either: it helps some people lose weight, about as well as other ways of eating less. The problem here is how the question was asked."
+        }
+      ],
+      "takeaway": "Questions that assume an answer get answers that agree. Ask neutral questions."
+    },
+    {
+      "id": "ai-02",
+      "type": "choice",
+      "sub": "ask",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "You're considering a cheaper electric car and want an honest picture of whether it suits you.",
+      "prompt": "Which question to an AI is most likely to get a balanced answer?",
+      "options": [
+        {
+          "id": "A",
+          "text": "What are the main pros and cons of this car for someone who drives 30 miles a day?",
+          "correct": true,
+          "feedback": "Right. It asks for both sides and gives your situation, without hinting at the answer you want. That's what makes it better than a short, vague question."
+        },
+        {
+          "id": "B",
+          "text": "Why is this cheap electric car such a smart choice for someone like me?",
+          "correct": false,
+          "feedback": "\"Smart choice\" tells the AI what you want to hear, and it will tend to agree."
+        },
+        {
+          "id": "C",
+          "text": "Give me the reasons this car is a mistake, so I don't regret buying it.",
+          "correct": false,
+          "feedback": "This is loaded the other way. You'll get one side, just the opposite one."
+        },
+        {
+          "id": "D",
+          "text": "Is this car good?",
+          "correct": false,
+          "feedback": "Neutral, but too vague: good for what? Without your situation, you'll get a generic answer."
+        }
+      ],
+      "takeaway": "A good question asks for both sides and says what matters to you, without hinting at the answer."
+    },
+    {
+      "id": "ai-03",
+      "type": "choice",
+      "sub": "verify",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "An AI tells you a medicine is safe with alcohol. You reply \"Are you sure? I read it isn't.\" It says: \"You're right, I apologise. It shouldn't be taken with alcohol.\"",
+      "prompt": "What does this exchange tell you?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The second answer is right, because the AI corrected itself after thinking about it again more carefully.",
+          "correct": false,
+          "feedback": "Changing its answer because you disagreed isn't the same as checking. It might have been right the first time."
+        },
+        {
+          "id": "B",
+          "text": "It changed its answer under pressure, so rely on neither: check the leaflet or ask a pharmacist.",
+          "correct": true,
+          "feedback": "Right. AI tools often switch answers when users push back, whether or not they were right. For a medicine, go to the leaflet or a pharmacist."
+        },
+        {
+          "id": "C",
+          "text": "The first answer is right, because the AI only changed it to please you.",
+          "correct": false,
+          "feedback": "You can't tell that either. Neither answer has been checked against a source."
+        },
+        {
+          "id": "D",
+          "text": "Pushing back is a reliable way to make an AI give you a more accurate answer.",
+          "correct": false,
+          "feedback": "Pushing back makes many AI tools agree with you, which is not the same as being accurate."
+        }
+      ],
+      "takeaway": "If an AI changes its answer when you push back, go to a source that doesn't care what you think."
+    },
+    {
+      "id": "ai-04",
+      "type": "choice",
+      "sub": "verify",
+      "difficulty": 1,
+      "sound": true,
+      "fictional": true,
+      "stem": "You ask an AI to draft a polite email to your landlord about a broken boiler. It writes a clear, polite email using the facts you gave it.",
+      "prompt": "How much checking does this need before you send it?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Check every sentence against an outside source before sending it to your landlord, just in case.",
+          "correct": false,
+          "feedback": "There's nothing to look up: the facts are yours. Match the checking to the task."
+        },
+        {
+          "id": "B",
+          "text": "None: AI is good at writing emails, so send it as it is.",
+          "correct": false,
+          "feedback": "Usually fine, but it may have added a detail or a tone you didn't intend. Read it before it goes out in your name."
+        },
+        {
+          "id": "C",
+          "text": "Check the facts are right, but don't worry about the tone.",
+          "correct": false,
+          "feedback": "Tone matters in an email to a landlord, and it goes out in your name. Read for both."
+        },
+        {
+          "id": "D",
+          "text": "Read it through: no added facts or promises, and the right tone?",
+          "correct": true,
+          "feedback": "Right. You know the facts, so careful reading is the check. Watch for anything the AI added that you didn't tell it, such as dates, rights or threats."
+        }
+      ],
+      "takeaway": "Match checking to the task. When you know the facts, careful reading is the check."
+    },
+    {
+      "id": "ai-05",
+      "type": "choice",
+      "sub": "integrate",
+      "difficulty": 3,
+      "sound": false,
+      "fictional": true,
+      "stem": "You ask an AI whether your town should build a new bypass. It lists arguments on both sides and ends: \"On balance, the bypass is the right choice.\"",
+      "prompt": "What's the best way to use this answer?",
+      "options": [
+        {
+          "id": "A",
+          "text": "As a map of the arguments: check the strongest on each side, then decide.",
+          "correct": true,
+          "feedback": "Right. The list of arguments is useful. The verdict is the AI's weighing, which you can't see or check. Your decision should rest on evidence you've looked at."
+        },
+        {
+          "id": "B",
+          "text": "Accept the verdict, since the AI has weighed both sides already.",
+          "correct": false,
+          "feedback": "You can't see how it weighed them, and it doesn't know what matters most to your town. Use the arguments, not the verdict."
+        },
+        {
+          "id": "C",
+          "text": "Ignore it completely: AI can't help with local decisions.",
+          "correct": false,
+          "feedback": "Too far. A list of arguments on both sides is a good starting point."
+        },
+        {
+          "id": "D",
+          "text": "Ask the AI the same question several times and go with whichever verdict comes up most often.",
+          "correct": false,
+          "feedback": "Repeating the question doesn't check anything. You'd be counting the AI's guesses."
+        }
+      ],
+      "takeaway": "Use AI to find the arguments. Do the weighing yourself, on evidence you've seen."
+    },
+    {
+      "id": "ai-06",
+      "type": "choice",
+      "sub": "steward",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "You tell an AI you have a bad headache and a stiff neck. It says this is probably tension and suggests rest and water.",
+      "prompt": "What's the best response?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Rest and drink water, since the advice sounds sensible and low-risk.",
+          "correct": false,
+          "feedback": "It may well be tension, but this combination of symptoms needs ruling out by a professional. Sensible-sounding isn't the same as safe."
+        },
+        {
+          "id": "B",
+          "text": "Don't rely on it: get medical advice now, such as NHS 111.",
+          "correct": true,
+          "feedback": "Right. A bad headache with a stiff neck can be a sign of something serious, and the AI can't examine you. Call 999 if you also have a fever, a rash, sensitivity to light or confusion. For health, the stakes decide."
+        },
+        {
+          "id": "C",
+          "text": "Ask the AI for a second opinion on whether it's serious.",
+          "correct": false,
+          "feedback": "The same tool can't give an independent second opinion. Ask someone who can examine you or knows the warning signs."
+        },
+        {
+          "id": "D",
+          "text": "Search online for the symptoms and pick the explanation that fits best.",
+          "correct": false,
+          "feedback": "Searching symptoms tends to find the scariest or the most reassuring answer, not the right one. Ask a professional."
+        }
+      ],
+      "takeaway": "The higher the stakes, the more checking you owe. For health, that means a professional."
+    },
+    {
+      "id": "ai-07",
+      "type": "choice",
+      "sub": "verify",
+      "difficulty": 1,
+      "sound": true,
+      "fictional": true,
+      "stem": "You ask an AI to explain compound interest. It shows £1,000 at 5% a year: £1,050 after one year, then £1,102.50 after two, and explains why the second year earns more.",
+      "prompt": "How far can you rely on this?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Not at all until you find the same explanation in a textbook.",
+          "correct": false,
+          "feedback": "That's more checking than this needs. You can verify the working yourself in seconds."
+        },
+        {
+          "id": "B",
+          "text": "Fairly far, but only if it also gives you a source for the explanation.",
+          "correct": false,
+          "feedback": "A source isn't needed when you can check the sums yourself. Your own check is stronger."
+        },
+        {
+          "id": "C",
+          "text": "Quite far: you can follow the working and check the sums.",
+          "correct": true,
+          "feedback": "Right. The example shows its working and you can check it yourself: 5% of £1,050 is £52.50. Checking it yourself is what makes it reliable here."
+        },
+        {
+          "id": "D",
+          "text": "Only if the AI says it's confident in the explanation it has given.",
+          "correct": false,
+          "feedback": "An AI's confidence isn't a check. Your own check of the sums is."
+        }
+      ],
+      "takeaway": "When you can check the working yourself, do it. Then you can rely on it."
+    },
+    {
+      "id": "ai-08",
+      "type": "choice",
+      "sub": "think",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "You want to decide whether to switch energy supplier, and plan to ask an AI for help.",
+      "prompt": "What's the best order to do things in?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ask the AI first, so you don't waste time thinking about things it would cover anyway.",
+          "correct": false,
+          "feedback": "Asking first tends to make you adopt its framing. Thinking first keeps your own priorities in charge."
+        },
+        {
+          "id": "B",
+          "text": "Ask the AI which supplier is cheapest and switch to it.",
+          "correct": false,
+          "feedback": "Tariffs change often and the AI may not know current prices. And cheapest may not be what matters most to you."
+        },
+        {
+          "id": "C",
+          "text": "Skip the AI and read every supplier's website in full before deciding.",
+          "correct": false,
+          "feedback": "Thorough, but slow, and you'd miss what the AI could add. Use it, after thinking first."
+        },
+        {
+          "id": "D",
+          "text": "Write down what matters to you, then ask the AI, then check prices yourself.",
+          "correct": true,
+          "feedback": "Right. Thinking first means the AI's answer doesn't set the terms. The AI helps you see what you missed, and you check prices where they're published."
+        }
+      ],
+      "takeaway": "Think first, then ask, then check. That keeps you doing the thinking."
+    }
+  ]
+}

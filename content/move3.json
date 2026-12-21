@@ -1,0 +1,992 @@
+{
+  "id": "m3",
+  "number": 3,
+  "title": "Look for other explanations",
+  "question": "What else could cause this?",
+  "why": "When two things happen together, the first explanation that comes to mind feels like the answer. Often it isn't. The other thing might cause the first, something else might cause both, or it might be chance. Most bad decisions about health, money and work rest on a cause that was never tested against its rivals.",
+  "check": "Before accepting a cause, name at least two other explanations. Then ask what you'd expect to see if each were true, and look.",
+  "subskills": [
+    {
+      "id": "rivals",
+      "name": "Think of other explanations"
+    },
+    {
+      "id": "reverse",
+      "name": "Check which way the cause runs"
+    },
+    {
+      "id": "chance",
+      "name": "Rule out chance and bouncing back"
+    },
+    {
+      "id": "test",
+      "name": "Find the evidence that tells explanations apart"
+    }
+  ],
+  "cold": {
+    "id": "m3-cold",
+    "type": "choice",
+    "sub": "rivals",
+    "difficulty": 1,
+    "sound": false,
+    "fictional": true,
+    "stem": "\"Since the town put up speed cameras, deaths on its roads have fallen. So the cameras saved lives.\"",
+    "prompt": "Before you agree, what is the most useful question to ask?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Did anything else change, or would deaths have fallen anyway?",
+        "correct": true,
+        "feedback": "Right. Roads, cars and weather change too, and cameras usually go where there has just been a bad run of accidents, which often ends by itself."
+      },
+      {
+        "id": "B",
+        "text": "How much did the cameras cost the council to buy and put up?",
+        "correct": false,
+        "feedback": "Cost matters for whether they were worth it, not whether they caused the fall."
+      },
+      {
+        "id": "C",
+        "text": "Do drivers in the town like having speed cameras on their roads?",
+        "correct": false,
+        "feedback": "Drivers' opinions don't tell you what caused the fall."
+      },
+      {
+        "id": "D",
+        "text": "How many cameras were put up, and on which particular roads?",
+        "correct": false,
+        "feedback": "Useful detail later, but it doesn't test whether the cameras were the cause."
+      }
+    ],
+    "takeaway": "A change followed by an improvement isn't proof. This move is about asking what else could explain it."
+  },
+  "worked": {
+    "stem": "A headline says: \"People who drink a glass of wine a day live longer than people who don't drink at all. So moderate drinking is good for you.\"",
+    "steps": [
+      {
+        "label": "Name the claimed cause",
+        "text": "The claim is that wine causes longer life. The evidence is that the two go together."
+      },
+      {
+        "label": "Third factors",
+        "text": "What else comes with being a moderate wine drinker? Perhaps more money, better diets, more social contact. Any of these could cause longer life."
+      },
+      {
+        "label": "Who is in the comparison group",
+        "text": "\"People who don't drink\" can include people who stopped because they were already ill. That would make non-drinkers look less healthy, whatever wine does."
+      },
+      {
+        "label": "Which way does it run",
+        "text": "Being healthy may let people keep drinking a little, while poor health makes them stop."
+      },
+      {
+        "label": "What would tell them apart",
+        "text": "Compare with people who have never drunk, and with people of similar income and health. Researchers do this, and when they do, the apparent benefit often shrinks."
+      }
+    ]
+  },
+  "halfWorked": {
+    "id": "m3-half",
+    "type": "choice",
+    "sub": "test",
+    "difficulty": 1,
+    "sound": false,
+    "fictional": true,
+    "stem": "A café owner notices that sales went up in the week she started playing jazz.",
+    "steps": [
+      {
+        "label": "Name the claimed cause",
+        "text": "Jazz music caused the rise in sales."
+      },
+      {
+        "label": "List other explanations",
+        "text": "The weather, payday, a local event, a new dish on the menu, or just a normal good week."
+      }
+    ],
+    "prompt": "Which check would best tell whether the music made the difference?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ask customers at the till whether they like listening to jazz while they eat.",
+        "correct": false,
+        "feedback": "Liking the music doesn't show it changes what people spend."
+      },
+      {
+        "id": "B",
+        "text": "Play the jazz louder next week and see if sales go up even more.",
+        "correct": false,
+        "feedback": "One more week can't separate the music from everything else that changes week to week."
+      },
+      {
+        "id": "C",
+        "text": "Play jazz some weeks and not others for two months, then compare.",
+        "correct": true,
+        "feedback": "Right. Switching it on and off, several times, means weather, paydays and events average out across both kinds of week."
+      },
+      {
+        "id": "D",
+        "text": "Count how many customers mention the music in their online reviews.",
+        "correct": false,
+        "feedback": "Mentions show people noticed, not that the music changed sales."
+      }
+    ],
+    "takeaway": "Switching the possible cause on and off, several times, is one of the best checks you can do yourself."
+  },
+  "mission": "Today, notice one \"since X, Y happened\" or \"people who X are more Y\" claim, from the news, a friend or an AI. Write down two other explanations, and one thing you could look at to tell them apart.",
+  "drills": [
+    {
+      "id": "m3-d01",
+      "type": "choice",
+      "sub": "rivals",
+      "difficulty": 1,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"Children who eat breakfast do better at school. So breakfast boosts school results.\"",
+      "prompt": "Which other explanation is most worth worrying about?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Some children simply don't like eating anything first thing in the morning.",
+          "correct": false,
+          "feedback": "True of some children, but it doesn't explain why breakfast-eaters do better."
+        },
+        {
+          "id": "B",
+          "text": "None really: breakfast clearly helps children concentrate.",
+          "correct": false,
+          "feedback": "That's one way breakfast might help, but the pattern alone doesn't show it. A supportive home is a serious rival that the pattern can't rule out."
+        },
+        {
+          "id": "C",
+          "text": "Families who make sure of breakfast may also help with sleep and homework.",
+          "correct": true,
+          "feedback": "Right. Breakfast could be a sign of an organised, supportive home, and that home could be what raises results."
+        },
+        {
+          "id": "D",
+          "text": "Many breakfast cereals have added vitamins and minerals.",
+          "correct": false,
+          "feedback": "This would support the breakfast explanation, not offer a different one."
+        }
+      ],
+      "takeaway": "When two things go together, ask what else comes with the first one. That \"something else\" may be the real cause."
+    },
+    {
+      "id": "m3-d02",
+      "type": "choice",
+      "sub": "reverse",
+      "difficulty": 1,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"People who exercise a lot say they're happier. So exercise makes people happier.\"",
+      "prompt": "Which explanation turns cause and effect around?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Happier people may have more energy to exercise.",
+          "correct": true,
+          "feedback": "Right. The arrow could run the other way: being happier could lead to exercising, rather than the reverse. Both could be partly true."
+        },
+        {
+          "id": "B",
+          "text": "Some unhappy people exercise a lot.",
+          "correct": false,
+          "feedback": "That's an exception, not an explanation of the overall pattern."
+        },
+        {
+          "id": "C",
+          "text": "Exercise is good for your heart and lungs as well as your mood.",
+          "correct": false,
+          "feedback": "This is about other benefits of exercise. It doesn't turn the cause around."
+        },
+        {
+          "id": "D",
+          "text": "People may overstate how much exercise they do when asked in a survey.",
+          "correct": false,
+          "feedback": "That's a worry about measurement, and a fair one. But it doesn't reverse the direction of cause."
+        }
+      ],
+      "takeaway": "Always ask: could the \"effect\" be causing the \"cause\"?"
+    },
+    {
+      "id": "m3-d03",
+      "type": "choice",
+      "sub": "chance",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "A football club sacked its manager after a run of awful results. Under the new manager, results improved. Fans say the new manager is clearly better.",
+      "prompt": "Which other explanation is most worth worrying about?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The new manager may be paid a great deal more than the old manager was.",
+          "correct": false,
+          "feedback": "Pay doesn't explain the improvement in results."
+        },
+        {
+          "id": "B",
+          "text": "Awful runs tend to end on their own; results drift back towards normal.",
+          "correct": true,
+          "feedback": "Right. Clubs sack managers at the lowest point, so some recovery was likely whoever took over. Comparing with the club's usual results would help."
+        },
+        {
+          "id": "C",
+          "text": "Fans may simply like the new manager more as a person than the old one.",
+          "correct": false,
+          "feedback": "Liking a manager doesn't explain the results, though it may colour how fans read them."
+        },
+        {
+          "id": "D",
+          "text": "None: results improved straight after the change.",
+          "correct": false,
+          "feedback": "Timing alone doesn't settle it. Managers are sacked at the low point, so results were likely to recover whoever took over."
+        }
+      ],
+      "takeaway": "Things picked at their worst point usually get better anyway. Ask what \"normal\" looks like."
+    },
+    {
+      "id": "m3-d04",
+      "type": "choice",
+      "sub": "test",
+      "difficulty": 3,
+      "sound": false,
+      "fictional": true,
+      "stem": "A company says staff who use its wellbeing app take fewer sick days than staff who don't.",
+      "prompt": "Which information would best show whether the app is the cause?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Whether app users say in a survey that they feel healthier since they started using it.",
+          "correct": false,
+          "feedback": "Feeling healthier isn't the same as fewer sick days, and app users may want to say nice things about it."
+        },
+        {
+          "id": "B",
+          "text": "How many staff across the whole company have downloaded the app so far this year.",
+          "correct": false,
+          "feedback": "Downloads tell you about popularity, not whether the app reduces sick days."
+        },
+        {
+          "id": "C",
+          "text": "What ratings the app gets from users in the app store.",
+          "correct": false,
+          "feedback": "Ratings measure whether people like it, not whether it reduces sick days."
+        },
+        {
+          "id": "D",
+          "text": "Sick days before and after starting the app, against similar staff who didn't.",
+          "correct": true,
+          "feedback": "Right. This compares people with themselves before and after, and against similar people over the same time. It still can't fully rule out that keener staff choose the app; offering it to a random half of staff would be the cleanest test."
+        }
+      ],
+      "takeaway": "A good test compares like with like: the same people before and after, against similar people who didn't change.",
+      "role": "review"
+    },
+    {
+      "id": "m3-d05",
+      "type": "choice",
+      "sub": "reverse",
+      "difficulty": 1,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"Areas with more police officers have more crime. So police presence causes crime.\"",
+      "prompt": "What's the most likely explanation of the pattern?",
+      "options": [
+        {
+          "id": "A",
+          "text": "More police are sent to areas that already have more crime.",
+          "correct": true,
+          "feedback": "Right. Crime causes police to be sent, not the other way round."
+        },
+        {
+          "id": "B",
+          "text": "Police officers sometimes make mistakes when they arrest people on the street.",
+          "correct": false,
+          "feedback": "Mistakes happen, but they don't explain why busier policing goes with more crime."
+        },
+        {
+          "id": "C",
+          "text": "Crime figures are published by the government every year.",
+          "correct": false,
+          "feedback": "When figures are published doesn't explain the pattern."
+        },
+        {
+          "id": "D",
+          "text": "Some areas with few police officers also have a fair amount of crime.",
+          "correct": false,
+          "feedback": "An exception doesn't explain the overall pattern."
+        }
+      ],
+      "takeaway": "When a solution goes with a problem, the problem may have brought the solution."
+    },
+    {
+      "id": "m3-d06",
+      "type": "choice",
+      "sub": "rivals",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "Since a new gym opened in the town, fewer people have been visiting the local doctors' surgery. The council says the gym has improved the town's health.",
+      "prompt": "Which fact would most suggest a different explanation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The gym charges a monthly fee that many people in the town can't easily afford.",
+          "correct": false,
+          "feedback": "This might limit the gym's effect, but it doesn't explain the drop in surgery visits."
+        },
+        {
+          "id": "B",
+          "text": "Some of the gym's members live in neighbouring towns.",
+          "correct": false,
+          "feedback": "This doesn't explain fewer visits to this town's surgery."
+        },
+        {
+          "id": "C",
+          "text": "Doctors often recommend regular exercise to their patients.",
+          "correct": false,
+          "feedback": "This fits the council's explanation; it doesn't offer another."
+        },
+        {
+          "id": "D",
+          "text": "The surgery started offering phone and online appointments that same month.",
+          "correct": true,
+          "feedback": "Right. If many visits moved to phone and online, in-person visits would fall with no change in health."
+        }
+      ],
+      "takeaway": "Before crediting a change, ask what else changed at the same time."
+    },
+    {
+      "id": "m3-d07",
+      "type": "choice",
+      "sub": "rivals",
+      "difficulty": 3,
+      "sound": false,
+      "fictional": true,
+      "stem": "You ask an AI why your houseplant's leaves are turning yellow. It answers: \"Overwatering. Water it once a week instead.\"",
+      "prompt": "What's the best thing to do before following the advice?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Follow it straight away, since the AI has read far more about plants than you have.",
+          "correct": false,
+          "feedback": "The AI may know a lot, but it gave one cause without seeing your plant. Ask for the alternatives."
+        },
+        {
+          "id": "B",
+          "text": "Ask what else turns leaves yellow, and what signs would tell the causes apart.",
+          "correct": true,
+          "feedback": "Right. Yellow leaves can come from too much water, too little light, too little water or pests. Checking the soil and the leaves tells you which."
+        },
+        {
+          "id": "C",
+          "text": "Ask the AI to explain in detail how overwatering damages a plant's roots.",
+          "correct": false,
+          "feedback": "This deepens one explanation without checking whether it's the right one."
+        },
+        {
+          "id": "D",
+          "text": "Water it less and also move it to a sunnier spot, to cover both causes at once.",
+          "correct": false,
+          "feedback": "Changing two things at once means you'll never know which one mattered, or if either did."
+        }
+      ],
+      "takeaway": "When an AI gives you one cause, ask it for the others and how to tell them apart."
+    },
+    {
+      "id": "m3-d08",
+      "type": "choice",
+      "sub": "rivals",
+      "difficulty": 2,
+      "sound": true,
+      "fictional": true,
+      "stem": "In a trial, 2,000 volunteers were split at random into two groups. One got a vaccine, the other a dummy injection, and nobody knew which. 10 people in the vaccine group got ill, against 90 in the other group.",
+      "prompt": "Which other explanation is most worth worrying about?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The vaccine group may have been healthier than the other group to start with.",
+          "correct": false,
+          "feedback": "The random split makes that very unlikely with 1,000 people in each group."
+        },
+        {
+          "id": "B",
+          "text": "People who knew they'd been vaccinated may have taken fewer precautions afterwards.",
+          "correct": false,
+          "feedback": "Nobody knew which injection they'd had, so this can't explain the gap."
+        },
+        {
+          "id": "C",
+          "text": "None of these: the random, blind split makes them very unlikely.",
+          "correct": true,
+          "feedback": "Right. Random assignment makes the groups alike in everything but the vaccine, and blinding stops behaviour changing. 10 against 90 is far too big a gap for chance."
+        },
+        {
+          "id": "D",
+          "text": "Illness may have been more common at the time of year the trial took place.",
+          "correct": false,
+          "feedback": "Both groups were tested at the same time, so the season affects them equally."
+        }
+      ],
+      "takeaway": "A fair test, with random groups and blinding, is what rules rivals out. Notice when it has been done."
+    },
+    {
+      "id": "m3-d09",
+      "type": "choice",
+      "sub": "chance",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "A new teacher's class got the best exam results in the school this year. The class has 12 pupils.",
+      "prompt": "Which other explanation is most worth worrying about?",
+      "options": [
+        {
+          "id": "A",
+          "text": "With only 12 pupils, a few strong students could explain it.",
+          "correct": true,
+          "feedback": "Right. Small groups swing a lot from year to year. You'd want several years, or more classes, before crediting the teacher."
+        },
+        {
+          "id": "B",
+          "text": "The new teacher may be especially popular with pupils and with their parents.",
+          "correct": false,
+          "feedback": "Popularity doesn't explain results on its own."
+        },
+        {
+          "id": "C",
+          "text": "The exams may have been easier this year for every pupil who took them.",
+          "correct": false,
+          "feedback": "Easier exams would lift every class, so they can't explain why this class came top."
+        },
+        {
+          "id": "D",
+          "text": "None of these: coming top of the whole school is strong evidence.",
+          "correct": false,
+          "feedback": "With only 12 pupils, coming top can easily happen by chance. You'd want several years or more classes before crediting the teacher."
+        }
+      ],
+      "takeaway": "Small groups produce extreme results, good and bad, by chance. Be slow to credit or blame."
+    },
+    {
+      "id": "m3-d10",
+      "type": "choice",
+      "sub": "rivals",
+      "difficulty": 1,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"Students who sit at the front of the class get better marks. So sitting at the front improves your marks.\"",
+      "prompt": "Which is the strongest other explanation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Classrooms differ in size and in how many rows of desks they have.",
+          "correct": false,
+          "feedback": "True, but it doesn't explain why front-sitters get better marks."
+        },
+        {
+          "id": "B",
+          "text": "Front rows are closer to the board, so students there can see better.",
+          "correct": false,
+          "feedback": "That's a way sitting at the front might help, so it supports the claim rather than offering another explanation."
+        },
+        {
+          "id": "C",
+          "text": "Some students sitting at the back of the room still do very well.",
+          "correct": false,
+          "feedback": "An exception doesn't explain the overall pattern."
+        },
+        {
+          "id": "D",
+          "text": "Keener students may choose to sit at the front.",
+          "correct": true,
+          "feedback": "Right. Keenness could lead to both sitting at the front and getting good marks."
+        }
+      ],
+      "takeaway": "Ask who chooses the \"cause\". The kind of person who chooses it may be the real explanation."
+    },
+    {
+      "id": "m3-d11",
+      "type": "choice",
+      "sub": "reverse",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"People who use sleep-tracking apps sleep worse than people who don't. So sleep apps harm your sleep.\"",
+      "prompt": "Which explanation turns cause and effect around?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Phone screens give off light that may make it harder to fall asleep.",
+          "correct": false,
+          "feedback": "This supports the claim that the apps harm sleep. It doesn't turn the cause around."
+        },
+        {
+          "id": "B",
+          "text": "People who already sleep badly are more likely to download a sleep app.",
+          "correct": true,
+          "feedback": "Right. Poor sleep may lead people to the app, rather than the app causing poor sleep."
+        },
+        {
+          "id": "C",
+          "text": "Some sleep-tracking apps charge a monthly fee to use their full features.",
+          "correct": false,
+          "feedback": "Cost doesn't explain the link between apps and poor sleep."
+        },
+        {
+          "id": "D",
+          "text": "Sleep apps are popular in many countries around the world.",
+          "correct": false,
+          "feedback": "Popularity doesn't explain why app users sleep worse."
+        }
+      ],
+      "takeaway": "People often take up a fix because they have the problem. Then the fix and the problem appear together.",
+      "role": "review"
+    },
+    {
+      "id": "m3-d12",
+      "type": "choice",
+      "sub": "reverse",
+      "difficulty": 3,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"Companies that spend more on advertising have higher sales. So advertising drives sales.\"",
+      "prompt": "Which is the strongest reason to doubt the direction of cause?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Some adverts annoy viewers so much that they avoid the brand entirely.",
+          "correct": false,
+          "feedback": "This suggests some adverts backfire, but it doesn't touch the direction of cause."
+        },
+        {
+          "id": "B",
+          "text": "Bigger companies tend to advertise on television rather than online.",
+          "correct": false,
+          "feedback": "This is about where companies advertise, not which way the cause runs."
+        },
+        {
+          "id": "C",
+          "text": "Many companies set their advertising budget as a share of their sales.",
+          "correct": true,
+          "feedback": "Right. If budgets follow sales, higher sales cause more advertising. The pattern would appear even if adverts did little."
+        },
+        {
+          "id": "D",
+          "text": "Advertising online now works better than advertising in newspapers.",
+          "correct": false,
+          "feedback": "This compares types of advert. It doesn't question the direction."
+        }
+      ],
+      "takeaway": "Ask how the \"cause\" gets decided. If it's set by the \"effect\", the arrow runs backwards."
+    },
+    {
+      "id": "m3-d13",
+      "type": "choice",
+      "sub": "reverse",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"Children who read a lot have bigger vocabularies. So reading builds vocabulary.\"",
+      "prompt": "Which explanation turns cause and effect around?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Children with bigger vocabularies find reading easier, so they read more.",
+          "correct": true,
+          "feedback": "Right. A big vocabulary makes reading enjoyable, which leads to more reading. Both directions can be true at once; the pattern alone can't tell you how much each matters."
+        },
+        {
+          "id": "B",
+          "text": "Some children prefer to read comics rather than full-length novels.",
+          "correct": false,
+          "feedback": "This is about what children read, not which way the cause runs."
+        },
+        {
+          "id": "C",
+          "text": "Schools test children's vocabulary at different ages and in different ways.",
+          "correct": false,
+          "feedback": "Testing methods don't explain the direction of the link."
+        },
+        {
+          "id": "D",
+          "text": "Parents who read aloud to their children every night also help their vocabulary.",
+          "correct": false,
+          "feedback": "That's a third factor, worth thinking about. But it doesn't run the cause the other way."
+        }
+      ],
+      "takeaway": "Both directions can be true together. The pattern alone can't tell you which matters more."
+    },
+    {
+      "id": "m3-d14",
+      "type": "choice",
+      "sub": "chance",
+      "difficulty": 1,
+      "sound": false,
+      "fictional": true,
+      "stem": "\"I wore my lucky socks and we won the match. I'm wearing them every week from now on.\"",
+      "prompt": "What's the main problem with this reasoning?",
+      "options": [
+        {
+          "id": "A",
+          "text": "One win can never show, on its own, that the socks did anything.",
+          "correct": true,
+          "feedback": "Right. Teams win and lose for many reasons. One result can't tell the socks' effect apart from chance."
+        },
+        {
+          "id": "B",
+          "text": "The socks might not be clean.",
+          "correct": false,
+          "feedback": "Funny, but not the problem with the reasoning."
+        },
+        {
+          "id": "C",
+          "text": "Other players in the team probably have their own lucky charms too.",
+          "correct": false,
+          "feedback": "Others having charms doesn't affect whether these socks did anything."
+        },
+        {
+          "id": "D",
+          "text": "Wearing them may give the player confidence, which really can help.",
+          "correct": false,
+          "feedback": "That's a possible way they might help, not a problem with the reasoning. And one win still can't show it."
+        }
+      ],
+      "takeaway": "One case can't separate a cause from luck. Ask how often it would happen anyway."
+    },
+    {
+      "id": "m3-d15",
+      "type": "choice",
+      "sub": "chance",
+      "difficulty": 3,
+      "sound": false,
+      "fictional": true,
+      "stem": "A town of 50,000 people had 6 cases of a rare cancer this year, where about 2 would be expected. Residents blame a new phone mast.",
+      "prompt": "What should you ask first?",
+      "options": [
+        {
+          "id": "A",
+          "text": "How tall the mast is and how much power it transmits each day.",
+          "correct": false,
+          "feedback": "Details of the mast come later. First you need to know whether 6 cases is unusual once chance is taken into account."
+        },
+        {
+          "id": "B",
+          "text": "Across thousands of towns, how often would one get 6 cases by chance?",
+          "correct": true,
+          "feedback": "Right. With thousands of towns, some will have unusually high counts by chance alone. A cluster needs checking, but chance is the first rival to rule out."
+        },
+        {
+          "id": "C",
+          "text": "Whether people living near the mast use their mobile phones more than others.",
+          "correct": false,
+          "feedback": "This assumes the mast is involved before checking whether the count is unusual at all."
+        },
+        {
+          "id": "D",
+          "text": "What the company that owns the mast says about health and safety.",
+          "correct": false,
+          "feedback": "The owner has an interest, and this doesn't address whether 6 cases is unusual."
+        }
+      ],
+      "takeaway": "Look at enough places and some will be extreme by chance. Ask how many places were looked at."
+    },
+    {
+      "id": "m3-d16",
+      "type": "choice",
+      "sub": "chance",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "Sara's hay fever was the worst it had been all summer, so she tried a herbal remedy. Within days she felt much better.",
+      "prompt": "What other explanation should she consider?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Herbal remedies are natural, so they're less likely to have side effects.",
+          "correct": false,
+          "feedback": "That's a claim about safety, not an explanation of why she feels better. And natural doesn't mean safe."
+        },
+        {
+          "id": "B",
+          "text": "She may have paid quite a lot of money for the remedy at the chemist.",
+          "correct": false,
+          "feedback": "Price doesn't explain the improvement, though it may make her want it to have worked."
+        },
+        {
+          "id": "C",
+          "text": "Her friend uses the same remedy and is very happy with it.",
+          "correct": false,
+          "feedback": "Her friend's experience doesn't offer another explanation for Sara's improvement."
+        },
+        {
+          "id": "D",
+          "text": "Symptoms often ease after their worst point, remedy or not.",
+          "correct": true,
+          "feedback": "Right. People try remedies when they feel worst, which is often just before things improve anyway. Pollen counts change too."
+        }
+      ],
+      "takeaway": "We try things at our worst, then credit them for the recovery that was coming anyway.",
+      "role": "review"
+    },
+    {
+      "id": "m3-d17",
+      "type": "choice",
+      "sub": "test",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "A school says its new reading scheme raised pupils' reading scores this year.",
+      "prompt": "Which information would most help you test the claim?",
+      "options": [
+        {
+          "id": "A",
+          "text": "How much the reading scheme cost the school to buy and run this year.",
+          "correct": false,
+          "feedback": "Cost matters for whether it's worth it, not for whether it worked."
+        },
+        {
+          "id": "B",
+          "text": "Whether the teachers enjoyed using the new scheme in their lessons.",
+          "correct": false,
+          "feedback": "Teachers' enjoyment doesn't show whether it raised scores."
+        },
+        {
+          "id": "C",
+          "text": "Whether scores also rose at similar schools without the scheme.",
+          "correct": true,
+          "feedback": "Right. If scores rose just as much elsewhere, something else, such as an easier test, is the likely cause."
+        },
+        {
+          "id": "D",
+          "text": "How many books are included in the scheme for each year group.",
+          "correct": false,
+          "feedback": "The number of books doesn't tell you whether the scheme caused the rise."
+        }
+      ],
+      "takeaway": "\"Compared with what?\" A rise means little until you know what happened without the change."
+    },
+    {
+      "id": "m3-d18",
+      "type": "choice",
+      "sub": "test",
+      "difficulty": 3,
+      "sound": false,
+      "fictional": true,
+      "stem": "Your website's visits dropped in March. An AI tells you: \"This is because of Google's search update in March.\"",
+      "prompt": "Which check would best test the AI's explanation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ask the AI how confident it is in its explanation, on a scale of 1 to 10.",
+          "correct": false,
+          "feedback": "An AI's stated confidence isn't evidence. You need a check against your own data."
+        },
+        {
+          "id": "B",
+          "text": "Check whether visits from email and social media dropped in March too.",
+          "correct": true,
+          "feedback": "Right. A Google update would only cut visits from Google searches. If only search visits fell, that fits the AI's explanation; if visits fell everywhere, something else is going on."
+        },
+        {
+          "id": "C",
+          "text": "Read a news article that confirms Google did release an update in March.",
+          "correct": false,
+          "feedback": "That shows the update happened, not that it caused your drop."
+        },
+        {
+          "id": "D",
+          "text": "Count how many pages your website has and how often you add new ones.",
+          "correct": false,
+          "feedback": "This doesn't separate the AI's explanation from the alternatives."
+        }
+      ],
+      "takeaway": "Test a cause by finding something that should differ if it's true. Here, Google visits versus the rest."
+    },
+    {
+      "id": "m3-d19",
+      "type": "choice",
+      "sub": "test",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "A newspaper reports that Hospital A has a higher death rate than Hospital B, and says Hospital A gives worse care.",
+      "prompt": "What would you most want to know?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Whether Hospital A treats sicker patients than Hospital B.",
+          "correct": true,
+          "feedback": "Right. A hospital that takes the hardest cases will have more deaths even with excellent care. Fair comparisons adjust for how ill patients were."
+        },
+        {
+          "id": "B",
+          "text": "Whether Hospital A's figures cover a longer period.",
+          "correct": false,
+          "feedback": "A longer period means more deaths in total, but a death rate already allows for that, so it doesn't explain a higher rate."
+        },
+        {
+          "id": "C",
+          "text": "Which hospital has the newer buildings and more modern equipment.",
+          "correct": false,
+          "feedback": "This might relate to care, but the bigger rival is the kind of patients each hospital treats."
+        },
+        {
+          "id": "D",
+          "text": "What patients say about the food and the visiting hours at each hospital.",
+          "correct": false,
+          "feedback": "Patients' views on food don't explain death rates."
+        }
+      ],
+      "takeaway": "Before comparing outcomes, ask whether the groups started out the same."
+    },
+    {
+      "id": "m3-d20",
+      "type": "text",
+      "sub": "rivals",
+      "difficulty": 2,
+      "sound": false,
+      "fictional": true,
+      "stem": "Since a new manager arrived at a clothes shop in October, sales are up 15% on the summer.",
+      "prompt": "Write two other explanations for the rise.",
+      "model": "\"October to December is the Christmas shopping season, so sales usually rise. And a rival shop nearby may have closed, sending customers our way.\"",
+      "checklist": [
+        "Two explanations that could cause the rise without the manager",
+        "At least one about timing, such as the season, an event or the wider economy",
+        "At least one you could check, such as last year's sales for the same months"
+      ],
+      "passMark": 2,
+      "takeaway": "Season, events and changes nearby explain a lot of \"since X arrived\" stories."
+    },
+    {
+      "id": "m3-d21",
+      "type": "choice",
+      "sub": "test",
+      "difficulty": 3,
+      "sound": true,
+      "fictional": true,
+      "stem": "A factory picked 100 of its 200 machines by coin toss and switched them to a new oil. Workers weren't told which had it. Over three months, the new-oil machines had 30 breakdowns; the others had 50.",
+      "prompt": "Which other explanation is most worth worrying about?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The machines that got the new oil may have been newer than the others.",
+          "correct": false,
+          "feedback": "The coin toss makes that unlikely: age would be spread across both groups."
+        },
+        {
+          "id": "B",
+          "text": "Machines might break down less in the summer months than in the winter.",
+          "correct": false,
+          "feedback": "Both groups ran over the same three months, so season affects them equally."
+        },
+        {
+          "id": "C",
+          "text": "Workers may have looked after the new-oil machines more carefully than the rest.",
+          "correct": false,
+          "feedback": "Workers weren't told which machines had the new oil, so they couldn't treat them differently."
+        },
+        {
+          "id": "D",
+          "text": "None of these: the design makes them very unlikely.",
+          "correct": true,
+          "feedback": "Right. The coin toss makes the groups alike, both ran over the same three months, workers didn't know which was which, and 30 against 50 across 100 machines each is unlikely to be chance alone."
+        }
+      ],
+      "takeaway": "Random choice, same time period, nobody knowing: those three features rule out most rivals."
+    },
+    {
+      "id": "m3-d22",
+      "type": "choice",
+      "sub": "rivals",
+      "difficulty": 2,
+      "sound": true,
+      "fictional": true,
+      "stem": "Every time Ana eats peanuts, her lips swell within minutes. When she avoids them, it doesn't happen. An allergy test was positive for peanuts.",
+      "prompt": "Which other explanation is most worth worrying about?",
+      "options": [
+        {
+          "id": "A",
+          "text": "None stands out: the timing, avoiding them and the test all agree.",
+          "correct": true,
+          "feedback": "Right. Repeated quick reactions, no reaction without peanuts, and a positive test all point the same way. (Allergy tests alone can give false positives; it's the three together that make the case. Swelling like this needs a doctor's advice.)"
+        },
+        {
+          "id": "B",
+          "text": "It could all be coincidence, since swollen lips are common.",
+          "correct": false,
+          "feedback": "It happens every time and never without peanuts, which makes chance very unlikely."
+        },
+        {
+          "id": "C",
+          "text": "She may be reacting to something else usually eaten together with peanuts.",
+          "correct": false,
+          "feedback": "Possible in principle, but the positive peanut test points at peanuts specifically."
+        },
+        {
+          "id": "D",
+          "text": "Her lips may swell for other reasons on days she happens to be stressed.",
+          "correct": false,
+          "feedback": "Stress can't explain why it happens with peanuts every time and never without them."
+        }
+      ],
+      "takeaway": "When repeated timing, removing the cause and an independent test all agree, the case is strong.",
+      "role": "review"
+    },
+    {
+      "id": "m3-d23",
+      "type": "text",
+      "sub": "test",
+      "difficulty": 3,
+      "sound": false,
+      "fictional": true,
+      "stem": "A friend says her new mattress cured her back pain: the pain went within two weeks of buying it.",
+      "prompt": "Describe one check that would tell her whether the mattress was the cause.",
+      "model": "\"Sleep on a different mattress, such as the guest bed, for a week and see if the pain comes back. Keep everything else the same. And remember that back pain often eases by itself within weeks.\"",
+      "checklist": [
+        "A comparison: with the mattress against without it",
+        "Keeps other things the same, or notes what else changed",
+        "Mentions that back pain often gets better by itself"
+      ],
+      "passMark": 2,
+      "takeaway": "A good check changes one thing and watches what happens. It also asks what would have happened anyway."
+    },
+    {
+      "id": "m3-d24",
+      "type": "choice",
+      "sub": "rivals",
+      "difficulty": 1,
+      "sound": true,
+      "fictional": true,
+      "stem": "At 7pm the lights went out in every house on the street. The electricity company confirms a cable fault on the street at 7pm.",
+      "prompt": "Which other explanation is most worth worrying about?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Every house's light bulbs may have happened to blow at the same moment.",
+          "correct": false,
+          "feedback": "Bulbs blowing at once in every house is far less likely than one cable fault."
+        },
+        {
+          "id": "B",
+          "text": "Someone may have tripped a fuse.",
+          "correct": false,
+          "feedback": "A tripped fuse affects one house, not the whole street."
+        },
+        {
+          "id": "C",
+          "text": "None really: the timing, the whole street and the fault all fit.",
+          "correct": true,
+          "feedback": "Right. Every house, at the same moment, with a confirmed fault: nothing else explains it as well."
+        },
+        {
+          "id": "D",
+          "text": "The electricity company may be wrong about there being a fault at all.",
+          "correct": false,
+          "feedback": "Possible, but there's no reason here to doubt it, and it fits the street-wide cut."
+        }
+      ],
+      "takeaway": "Not every explanation needs rivals. When everything fits and nothing else does, accept it, for now."
+    }
+  ]
+}
