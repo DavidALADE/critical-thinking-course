@@ -2,7 +2,10 @@
 // right or wrong, and check scores. No IP addresses, names, typed text or device ids.
 const ID = /^[A-Za-z0-9_-]{1,40}$/;
 const OPT = /^[A-Za-z0-9]{1,4}$/;
-const SOURCES = new Set(["cold", "guided", "practice", "review", "capstone", "check-start", "check-end"]);
+const SOURCES = new Set([
+  "start", "game", "mixed", "practice", "share", "friend", // the games
+  "cold", "guided", "review", "capstone", "check-start", "check-end", // the first version, for pages still open
+]);
 const ok = () => new Response(null, { status: 204 });
 
 export async function onRequestPost({ request, env }) {

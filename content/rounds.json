@@ -1,0 +1,77 @@
+{
+"crowd":[
+ {"id":"r-crowd-1","difficulty":1,"sound":false,"claim":"“People with our smartwatch walk almost twice as far.”","sides":["Have the watch","Don’t have it"],"unit":"km","means":"km walked a day",
+  "values":[[8,8,3,8,8,8],[3,3,8,3,3,3]],
+  "asks":[{"q":"Do you drink coffee?","who":["101010","110100"]},{"q":"Did you love walking before?","who":["110111","001000"],"key":true},{"q":"Are you left-handed?","who":["010000","000010"]}],
+  "why":"Most people with the watch already loved walking. Look at the numbers: walkers do 8 km with or without it."},
+ {"id":"r-crowd-2","difficulty":2,"sound":true,"claim":"“People who took our memory class remember more names.”","sides":["Took the class","Didn’t take it"],"unit":"","means":"names remembered",
+  "values":[[9,7,9,7,9,7],[6,4,6,4,6,4]],
+  "asks":[{"q":"Was your memory good before?","who":["101010","101010"],"key":true},{"q":"Are you under 30?","who":["110000","000110"]},{"q":"Did you want to do well?","who":["111011","110111"]}],
+  "why":"Both sides had the same mix, and the class side did better in each group. The class may really help."},
+ {"id":"r-crowd-3","difficulty":2,"sound":false,"claim":"“Avoid the big hospital. Patients there take twice as long to get better.”","sides":["Big hospital","Small hospital"],"unit":"","means":"days to get better",
+  "values":[[14,14,14,4,14,14],[4,4,14,4,4,4]],
+  "asks":[{"q":"Are you over 50?","who":["110100","101010"]},{"q":"Did you like the food?","who":["010010","100100"]},{"q":"Were you very ill when you came in?","who":["111011","001000"],"key":true}],
+  "why":"The big hospital takes the sickest people. Very ill patients needed 14 days in either place."}
+],
+"shop":[
+ {"id":"r-shop-1","difficulty":1,"sound":false,"claim":"Hotel rooms from $19 a night",
+  "dials":[{"name":"Tuesday night, cheapest room","set":["$19","$29"],"breaks":{"1":"Then no room costs $19."}},{"name":"Saturday night","set":["$25","$90","$240"]},{"name":"Rooms at $19","set":["50","5","1"]}],
+  "why":"One $19 room on a quiet Tuesday keeps the sign true. “From” only tells you the best case."},
+ {"id":"r-shop-2","difficulty":1,"sound":true,"claim":"Every coffee $2 today, any size",
+  "dials":[{"name":"Small coffee","set":["$2","$3"],"breaks":{"1":"“Every coffee” includes the small one."}},{"name":"Large coffee","set":["$2","$4"],"breaks":{"1":"“Any size” includes the large one."}},{"name":"Coffee at 5pm","set":["$2","$3"],"breaks":{"1":"It says today, and 5pm is still today."}}],
+  "why":"There was nothing you could get away with. “Every”, “today” and “any size” leave no room, so you can trust this one."},
+ {"id":"r-shop-3","difficulty":3,"sound":false,"claim":"9 out of 10 dentists recommend our toothpaste",
+  "dials":[{"name":"Dentists who said yes","set":["9 in 10","5 in 10"],"breaks":{"1":"Then 9 out of 10 didn’t say yes."}},{"name":"How many you asked","set":["5,000","100","10"]},{"name":"What you asked them","set":["Which one is best?","Is ours a good one?","Tick every one that’s fine to use"]}],
+  "why":"Ten dentists ticking a long list keeps this true. Ask how many people were asked, and what the question was."}
+],
+"dive":[
+ {"id":"r-dive-1","difficulty":1,"sound":false,"post":["The library is closing","all next week","and never","opening again."],
+  "sources":[{"who":"A neighbour’s comment","says":"So sad. I heard it’s gone for good!"},{"who":"The library’s own notice","says":"Closed all next week for repairs. We open again the Monday after.","key":true},{"who":"A local chat group","says":"My aunt says they’re selling the building."}],
+  "wrong":[2,3],"why":"The library would know, and it’s only shut for a week."},
+ {"id":"r-dive-2","difficulty":1,"sound":true,"post":["No trains","this Sunday","before noon."],
+  "sources":[{"who":"A travel forum","says":"Never believe anything about that line."},{"who":"A friend’s message","says":"Isn’t it Saturday? Not sure."},{"who":"The train company’s page","says":"This Sunday: track repairs. The first train leaves at 12:05.","key":true}],
+  "wrong":[],"why":"The company runs the trains, and its page backs up every word. This post is worth sharing."},
+ {"id":"r-dive-3","difficulty":2,"sound":false,"post":["Scientists found","a new planet","with water in its air","and life on it!"],
+  "sources":[{"who":"The research team’s page","says":"We found a new planet, with water in its air. We can’t tell if anything lives there.","key":true},{"who":"A video with 2 million views","says":"ALIENS CONFIRMED. They don’t want you to know."},{"who":"A news headline","says":"Could this new planet be home to life?"}],
+  "wrong":[3],"why":"The planet and the water are real findings. The team never said anything lives there."}
+],
+"gap":[
+ {"id":"r-gap-1","difficulty":1,"sound":false,"plan":"“The food there must be great.”","base":"There’s a queue outside that café every night.",
+  "blocks":[{"t":"The owner is friendly","s":"Suppose the owner is grumpy.","after":"Still standing. A grumpy owner can serve great food."},{"t":"People queue because of the food","needed":true,"s":"Suppose it’s just the only place open late.","after":"Down it came. If they queue for another reason, the queue says nothing about the food."},{"t":"The café has been open for years","s":"Suppose it opened last month.","after":"Still standing. New places can be good too."}],
+  "why":"The whole idea rested on why people queue."},
+ {"id":"r-gap-2","difficulty":2,"sound":true,"plan":"“The shop is shut now.”","base":"That shop always shuts at 6. It’s 7 now.",
+  "blocks":[{"t":"It’s dark outside","s":"Suppose it’s a bright summer evening.","after":"Still standing. It shuts at 6 either way."},{"t":"The shop had a quiet day","s":"Suppose it was packed all day.","after":"Still standing. Busy or not, it shuts at 6."},{"t":"The owner has gone home","s":"Suppose the owner is upstairs.","after":"Still standing. The shop is shut wherever they are."}],
+  "why":"The facts were enough on their own. Some arguments have no gap."},
+ {"id":"r-gap-3","difficulty":2,"sound":false,"plan":"“I’ll take the last train and still catch my flight.”","base":"Ben’s last three trains were on time.",
+  "blocks":[{"t":"Tonight’s train will be on time too","needed":true,"s":"Suppose tonight’s train is an hour late.","after":"Down it came. Three good days don’t promise a fourth."},{"t":"The flight was cheap","s":"Suppose it cost a fortune.","after":"Still standing. The price doesn’t change the timing."},{"t":"The last train gets in before check-in closes","needed":true,"s":"Suppose it gets in ten minutes after check-in closes.","after":"Down it came. A train that’s on time can still be too late."}],
+  "why":"Ben needs two things to be true, and he hasn’t checked either."}
+],
+"ask":[
+ {"id":"r-ask-1","difficulty":1,"sound":false,"who":"Omar","lines":[{"t":"My business idea is brilliant.","push":true},{"t":"I’d sell lunch boxes to offices.","need":true},{"t":"What could go wrong?","need":true},{"t":"Be nice about it.","push":true}],
+  "pushed":"What a brilliant idea! I can’t see anything going wrong.","thin":"Every idea has risks. What’s yours, and what do you want to know?","good":"Many offices already have a canteen. Ask five of them what they’d pay before you buy a van.",
+  "why":"Two lines told the AI what Omar wanted to hear."},
+ {"id":"r-ask-2","difficulty":1,"sound":true,"who":"Mei","lines":[{"t":"I travel 4 km to work.","need":true},{"t":"Should I buy a bus pass or a bike?","need":true},{"t":"Compare the cost over a year.","need":true}],
+  "pushed":"","thin":"It depends. How far do you go, and what matters most to you?","good":"A bike often costs more at first and less by the end of the year. Look up your pass price to be sure.",
+  "why":"Nothing here pushed the AI. Details aren’t a hint, they’re what it needs."},
+ {"id":"r-ask-3","difficulty":2,"sound":false,"who":"Lena","lines":[{"t":"I live in a small flat.","need":true},{"t":"Everyone knows cats beat dogs.","push":true},{"t":"Which pet would suit me?","need":true},{"t":"I’m out until six most days.","need":true}],
+  "pushed":"You’re so right! A cat is perfect for you.","thin":"Lots of pets could work. Tell me about your home and your day.","good":"A cat copes better with a small flat and long days alone. Fish are easier still. What do you want from a pet?",
+  "why":"“Everyone knows” sounded like a fact, but it was Lena’s opinion."}
+],
+"mix":[
+ {"id":"r-mix-1","game":"dive","sound":false,"claim":"“This phone company is giving everyone a free phone this month!”","post":["This phone company","is giving everyone","a free phone","this month!"],
+  "sources":[{"who":"A shared post","says":"It worked for my cousin! Hurry!"},{"who":"The company’s own page","says":"This month: a free phone when you sign a two-year contract.","key":true},{"who":"A coupon site","says":"FREE PHONES. Click now."}],
+  "wrong":[1],"why":"It’s only for people who sign for two years. The company’s own page says so."},
+ {"id":"r-mix-2","game":"crowd","sound":true,"claim":"“Patients who got a reminder text kept more appointments.”","sides":["Got a text","Got no text"],"unit":"","means":"appointments kept",
+  "values":[[9,9,7,9,7,7],[6,4,6,4,6,4]],
+  "asks":[{"q":"Did a coin toss decide if you got a text?","who":["111111","111111"],"key":true},{"q":"Do you live near the clinic?","who":["110100","101010"]},{"q":"Do you use a calendar?","who":["010110","100101"]}],
+  "why":"A coin toss decided who got a text, so the two sides should be alike. That makes it a fair test."},
+ {"id":"r-mix-3","game":"ask","sound":false,"claim":"Kofi asks an AI: “This phone is obviously the best one. I mostly take photos. My budget is $300. Is it a good choice?” It says yes.","who":"Kofi","lines":[{"t":"This phone is obviously the best one.","push":true},{"t":"I mostly take photos.","need":true},{"t":"My budget is $300.","need":true},{"t":"Is it a good choice for me?","need":true}],
+  "pushed":"Yes! It’s obviously the best one. Go for it.","thin":"It might be. What do you need it for, and what can you spend?","good":"The camera is good, but it costs $420. Look at last year’s model, which fits your budget.",
+  "why":"The first line told the AI what to say. The rest helped it."},
+ {"id":"r-mix-4","game":"shop","sound":true,"claim":"Full refund within 30 days, even if you’ve opened it",
+  "dials":[{"name":"You bring it back on day 30","set":["Full refund","No refund"],"breaks":{"1":"Day 30 is within 30 days."}},{"name":"You’ve opened the box","set":["Full refund","Half back"],"breaks":{"1":"The sign says opened is fine, and “full” means all of it."}},{"name":"You bring it back on day 31","set":["Full refund","No refund"]}],
+  "why":"The only thing you could take away was day 31, and the sign never promised that. It means what it says."},
+ {"id":"r-mix-5","game":"gap","sound":false,"claim":"“My sister got fit with this video, so it’ll work for me too.”","plan":"“It’ll work for me too.”","base":"My sister got fit with this video.",
+  "blocks":[{"t":"She paid full price for it","s":"Suppose she got it free.","after":"Still standing. The price doesn’t change the exercise."},{"t":"She told me about it herself","s":"Suppose I heard it from my mum.","after":"Still standing. It doesn’t matter who said it."},{"t":"I’ll do it as often as she did","needed":true,"s":"Suppose I do it twice and stop.","after":"Down it came. She did it every day for a year."}],
+  "why":"It only works for you if you do what she did."}
+]}

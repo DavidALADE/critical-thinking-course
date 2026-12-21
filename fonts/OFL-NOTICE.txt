@@ -1,3 +1,3 @@
-Inter (c) The Inter Project Authors, and Space Grotesk (c) The Space Grotesk Project Authors.
+Sofia Sans and Sofia Sans Extra Condensed (c) The Sofia Sans Project Authors.
 Both are licensed under the SIL Open Font License 1.1: https://openfontlicense.org
 Latin subsets, self-hosted so the course makes no requests to third-party font servers.

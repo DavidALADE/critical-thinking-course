@@ -1,10 +1,8 @@
 # Think It Through (working title)
 
-A hands-on critical thinking course for everyday life and AI use. Learners practise
-one "move" at a time: a cold case, a solved example, a half-solved example, then drills
-with feedback on every option until they get four of their last five right.
-
-The course design, research basis and launch plan live in the project's plan document.
+Critical thinking you can play. Five short games each teach one question to ask, by putting
+you in a situation where not asking it costs you something. Then a mixed level with no labels,
+practice rounds, and two things to share with a friend.
 
 ## Run it
 
@@ -17,27 +15,41 @@ python3 -m http.server 8080   # then open http://localhost:8080
 ## Check it
 
 ```bash
-node scripts/check-content.mjs   # content quality rules (fails on any breach)
-node --test tests/engine.test.mjs   # lesson logic
-node tests/e2e.mjs               # walks move 1 on a phone-sized screen (needs Playwright)
+npm run check   # quality rules for the practice rounds
+npm test        # practice picker, share links, score counter
+npm run e2e     # plays every game on a phone-sized screen (needs Playwright)
 ```
+
+`node tests/e2e.mjs some-folder` also saves a picture of each screen.
 
 ## Layout
 
-- `content/` one data file per move, plus `index.json` listing the moves
-- `js/engine.js` lesson logic with no DOM, so it can be tested in Node
-- `js/app.js` screens; all course text is set as text, never as HTML
-- `scripts/check-content.mjs` the machine-checkable quality rules
-- `tests/` engine tests and the browser walkthrough
+- `js/main.js` shows one screen at a time, chosen by the address after `#`
+- `js/ui.js` pieces every game shares; `js/games/` one file per game
+- `js/practice-picker.js` and `js/trap-code.js` logic with no page access, tested in Node
+- `js/store.js` progress in the browser, and the anonymous score counter
+- `content/rounds.json` cases for practice and level 2, grouped by the game whose tool they use
+- `js/games/tools.js` the five tools those cases are played with
+- `functions/` the score counter and the private results page (Cloudflare Pages Functions)
+- `scripts/make-images.mjs` redraws the link picture and icon
 
-## Content rules the checker enforces
+## Rules the games follow
 
-One right answer; feedback of a real sentence on every option; 3 to 5 options;
-case text under 80 words; 15% to 30% of cases sound (nothing wrong); every
-difficulty level present; right answers spread across positions; the right answer
-the longest option in no more than 40% of drills; a source on any real-world case.
+- The player decides before anything is revealed, and there's no single button that solves it.
+- A wrong pick explains itself and leaves the question open.
+- Each game ends with new cases and no hints. The idea is named only after it has been used.
+- Practice uses the hands, not a list of answers: ask people, stretch a sign, dive, pull blocks, fix a message.
+- Some claims hold up, so doubting everything loses.
+- Results show what was right and wrong, with the answer.
+- Nothing needs knowledge of a particular country.
 
-Whether an answer is truly the best one is checked by people and a blind solve,
-not by this script.
+## Privacy
 
-Progress is stored only in the learner's browser.
+Progress stays in the learner's browser. The score counter stores the date, which question,
+which option and whether it was right. It never receives typed text: a "Caught in the wild"
+card is drawn on the device, and a sign sent to a friend is three choices packed into the link.
+
+## The first version
+
+The lesson-based course this replaced is in the history up to commit `a4c67bf`. Its saved
+progress (`ctc.v1` in the browser) is read once and never changed.
