@@ -203,20 +203,19 @@ td.num { white-space: nowrap; }
 /* ---------- Landing page (welcome) ---------- */
 :root { --hero: #1e2a8a; --hero-ink: #ffffff; --mark: #f9dca4; --i1: #3b4bd8; --i2: #0e6b5c; --i3: #b45309; --i4: #7c3aed; }
 @media (prefers-color-scheme: dark) { :root { --hero: #1a2370; --mark: #6b4a12; } }
-body.landing .top { background: var(--hero); border-bottom-color: transparent; }
-body.landing .top a { color: var(--hero-ink); }
 body.landing main { padding-bottom: 7rem; }
 .hero {
   background: var(--hero);
   color: var(--hero-ink);
-  margin: -1.25rem calc(50% - 50vw) 0;
-  padding: 0.75rem max(1rem, calc(50vw - 19rem)) 1.75rem;
+  margin: 0;
+  border-radius: 24px;
+  padding: 1rem 1rem 1.5rem;
   position: relative;
   overflow: hidden;
 }
 .hero::before { content: ""; position: absolute; right: -4rem; top: -3rem; width: 14rem; height: 14rem; border-radius: 50%; background: rgba(143, 153, 243, 0.18); }
 .hero > * { position: relative; }
-.hero-eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin: 0.5rem 0 0; }
+.hero-eyebrow { display: inline-block; background: #ffffff; color: #1e2a8a; font-size: 0.95rem; font-weight: 700; padding: 0.4rem 0.85rem; border-radius: 999px; margin: 0; }
 .hero h1 { font-size: 2.2rem; line-height: 1.1; margin: 0.6rem 0 0.75rem; color: var(--hero-ink); }
 .hero-mark { text-decoration: underline; text-decoration-color: #f9dca4; text-decoration-thickness: 4px; text-underline-offset: 6px; }
 .hero-sub { opacity: 0.88; margin: 0 0 1.1rem; }
