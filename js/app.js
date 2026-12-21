@@ -279,8 +279,115 @@ function aiCasesScreen() {
     } }));
 }
 
-// ---------- welcome: what a first-time learner is about to do ----------
+// ---------- welcome: the landing page a first-time visitor sees ----------
+// Headline variants for a later A/B test. Off until there is enough traffic
+// for the result to mean anything (roughly 400 visitors per variant).
+const HEADLINE_TEST = false;
+const HEADLINES = {
+  skill: { lead: "It's a skill, not a talent. ", mark: "Practise it here." },
+  learn: { lead: "You can learn critical thinking. ", mark: "By doing it, not reading about it." },
+  start: { lead: "Stop wondering how to think critically. ", mark: "Start practising." },
+};
+function headlineId() {
+  if (!HEADLINE_TEST) return "skill";
+  if (!state.headline || !HEADLINES[state.headline]) {
+    const ids = Object.keys(HEADLINES);
+    state.headline = ids[Math.floor(Math.random() * ids.length)];
+    save();
+  }
+  return state.headline;
+}
+
+// A sample case on the page itself, so people try one before reading anything.
+const SAMPLE = {
+  claim: ["“Students who use our revision app score ", "20% higher", ".”"],
+  prompt: "What's the biggest catch?",
+  options: [
+    { text: "The app has thousands of downloads.", correct: false, feedback: "Popularity doesn't tell you whether the app caused the higher scores." },
+    { text: "Maybe keener students chose the app.", correct: true, feedback: "Students who download a revision app were probably keener to start with. The app might have done nothing. Asking \"what else could cause this?\" is one of the moves you'll practise." },
+    { text: "20% sounds like a lot.", correct: false, feedback: "Big or small, the number can't tell you what caused it. The catch is who chose to use the app." },
+  ],
+};
+
+const MOVE_ICONS = { m1: ["?", "i1"], m2: ["→", "i2"], m3: ["⇄", "i3"], m5: ["◎", "i4"] };
+
 function welcome() {
+  const started = Object.keys(state.moves).length > 0;
+  const go = (hash) => { state.welcomedAt ||= Date.now(); save(); location.hash = hash; if (hash === "#home") route(); };
+  const ctaText = started ? "Back to your moves" : "Start the course";
+  const ctaHash = started ? "#home" : (state.checks && state.checks.start ? "#home" : "#check-start");
+  const cta = (text) => { const b = el("button", { class: "btn hero-btn", type: "button", text }); b.addEventListener("click", () => go(ctaHash)); return b; };
+
+  const h = HEADLINES[headlineId()];
+  const result = el("div", { class: "sample-result", "aria-live": "polite" },
+    el("p", { class: "small sample-hint", text: "Tap an answer to see why it's right or wrong." }));
+  const opts = SAMPLE.options.map((o, i) => {
+    const b = el("button", { class: "option", type: "button" },
+      el("span", { class: "key", text: "ABC"[i] }), el("span", { text: o.text }));
+    b.addEventListener("click", () => {
+      buttons.forEach((x, j) => {
+        x.disabled = true;
+        x.classList.add(SAMPLE.options[j].correct ? "is-right" : (x === b ? "is-wrong" : "is-dim"));
+      });
+      result.replaceChildren(
+        el("div", { class: o.correct ? "sample-fb right" : "sample-fb wrong" },
+          el("strong", { text: o.correct ? "Nice. " : "Not quite. " }), o.feedback,
+          o.correct ? null : el("span", {}, " ", el("strong", { text: "The catch: " }), "keener students may have chosen the app.")),
+        cta(started ? "Back to your moves" : "Keep going: start the course"));
+    });
+    return b;
+  });
+  const buttons = opts;
+
+  const hero = el("section", { class: "hero" },
+    el("p", { class: "hero-eyebrow", text: "Want to think more critically?" }),
+    el("h1", {}, h.lead, el("span", { class: "hero-mark", text: h.mark })),
+    el("p", { class: "hero-sub", text: "Real cases from ads, headlines, group chats and AI, with feedback on every answer. 15 minutes a day." }),
+    el("div", { class: "sample" },
+      el("div", { class: "sample-top" }, el("span", { class: "sample-label", text: "Try one now" }), el("span", { class: "small muted", text: "About 20 seconds" })),
+      el("p", { class: "sample-claim" }, SAMPLE.claim[0], el("mark", { text: SAMPLE.claim[1] }), SAMPLE.claim[2]),
+      el("p", { class: "prompt", text: SAMPLE.prompt }),
+      el("div", { class: "options" }, opts),
+      result),
+    el("p", { class: "hero-note", text: "Free · no sign-up · your progress stays on your phone" }),
+    started ? null : el("p", { class: "hero-skip" }, el("a", { href: "#how", text: "Or read how the course works first" })));
+
+  const tiles = el("div", { class: "move-tiles" }, index.moves.filter((m) => m.available).map((m) => {
+    const [glyph, cls] = MOVE_ICONS[m.id] || ["•", "i1"];
+    return el("div", { class: "move-tile" },
+      el("span", { class: `move-icon ${cls}`, "aria-hidden": "true", text: glyph }),
+      el("strong", { text: m.title }),
+      el("span", { class: "small muted", text: m.question }));
+  }));
+
+  const steps = el("div", { class: "mini-steps" }, [["Try", "A real case, cold."], ["See why", "Every answer explained."], ["Repeat", "Until it's a habit."]].map(([t, d], i) =>
+    el("div", { class: "mini-step" }, el("span", { class: "mini-num", text: String(i + 1) }), el("strong", { text: t }), el("span", { class: "small muted", text: d }))));
+
+  const sticky = el("div", { class: "sticky-cta" }, cta(ctaText));
+
+  show(
+    hero,
+    el("h2", { text: "Learn four moves" }),
+    el("p", { class: "muted", text: "A move is one question you learn to ask, practised until you ask it without thinking." }),
+    tiles,
+    el("h2", { text: "How every lesson works" }),
+    steps,
+    el("div", { class: "why-now" },
+      el("p", { class: "why-label", text: "Why now" }),
+      el("p", { class: "why-claim", text: "The more people trusted AI, the less critical thinking they reported doing." }),
+      el("p", { class: "small why-src", text: "Survey of 319 knowledge workers. Lee et al., CHI 2025." })),
+    el("p", {}, el("a", { href: "#how", text: "Read the full explanation of how the course works" })),
+    sticky);
+  document.body.classList.add("landing");
+  // The floating Start button only appears once the hero (with its own buttons) has scrolled away.
+  sticky.hidden = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { sticky.hidden = e.isIntersecting; }, { threshold: 0.05 }).observe(hero);
+  } else sticky.hidden = false;
+}
+
+// ---------- how it works: the full explanation ----------
+function howItWorks() {
   const done = (hash) => { state.welcomedAt ||= Date.now(); save(); location.hash = hash; if (hash === "#home") route(); };
   const start = el("button", { class: "btn", type: "button", text: "Start with the quick check" });
   start.addEventListener("click", () => done("#check-start"));
@@ -288,7 +395,7 @@ function welcome() {
   skip.addEventListener("click", () => { E.checkForms(state); state.checks.skipped = true; done("#home"); });
   const step = (n, title, text) => el("li", {}, el("span", { class: "step-label", text: `${n}. ${title}` }), text);
   show(
-    el("p", { class: "stage", text: "A hands-on critical thinking course" }),
+    el("p", { class: "stage", text: "How it works" }),
     el("h1", { text: "Critical thinking for everyday life, and for using AI." }),
     el("p", { text: "Critical thinking means deciding what to believe or do by checking the reasons and evidence behind a claim, considering what else could be true, and holding your conclusion only as firmly as the evidence allows." }),
     el("p", { text: "Every day you meet claims: in adverts, headlines, group chats, at work, and more and more in answers from AI. This course turns critical thinking into a few practical habits you can use on any of them, with no theory to memorise." }),
@@ -548,7 +655,7 @@ function progress() {
 
 function about() {
   show(el("h1", { text: "About this course" }),
-    el("p", {}, el("a", { href: "#welcome", text: "How the course works" })),
+    el("p", {}, el("a", { href: "#how", text: "How the course works" })),
     el("p", { text: "Critical thinking, here, means deciding what to believe or do by checking the reasons and evidence behind a claim, considering what else could be true, and holding your conclusion only as firmly as the evidence allows, plus the habit of doing this when it matters." }),
     el("p", { text: "You learn it by doing: a solved example, a half-solved one, then practice with feedback on every answer. Every case in these drills is made up for practice unless it names a source." }),
     el("h2", { text: "Privacy" }),
@@ -559,7 +666,9 @@ function route() {
   const hash = location.hash.replace(/^#/, "");
   if (hash.startsWith("move-")) return lesson(hash.slice(5));
   const page = hash;
+  document.body.classList.remove("landing");
   if (page === "welcome") return welcome();
+  if (page === "how") return howItWorks();
   if ((page === "" || page === "home") && !state.welcomedAt && !Object.keys(state.moves).length) return welcome();
   if (page === "check-start") return state.checks && state.checks.start ? checkResult("start") : runCheck("start");
   if (page === "check-end") return state.checks && state.checks.end ? checkResult("end") : runCheck("end");
