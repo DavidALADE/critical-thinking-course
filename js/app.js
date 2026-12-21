@@ -224,48 +224,59 @@ function home() {
   const launch = index.moves.filter((m) => m.available);
   const doneCount = launch.filter((m) => state.moves[m.id] && state.moves[m.id].completedAt).length;
   const next = launch.find((m) => !(state.moves[m.id] && state.moves[m.id].completedAt));
-  const nextStarted = next && state.moves[next.id];
-  const band = el("section", { class: "home-band" },
-    el("span", { class: "hero-eyebrow", text: "Your skills" }),
-    el("h1", { text: `${doneCount} of ${launch.length} skills unlocked` }),
-    el("div", { class: "home-bar", "aria-hidden": "true" }, launch.map((_, i) => el("i", { class: i < doneCount ? "on" : "" }))),
-    next ? el("a", { class: "continue", href: `#move-${next.id}` },
-      el("span", { class: `move-icon ${(MOVE_ICONS[next.id] || ["", "i1"])[1]}`, "aria-hidden": "true", text: (MOVE_ICONS[next.id] || ["•"])[0] }),
-      el("span", { class: "continue-text" }, el("small", { text: `${nextStarted ? "Continue" : "Start"} · Skill ${next.number}` }), el("b", { text: next.title })),
-      el("span", { class: "continue-go", text: "Go" }))
-      : el("p", { class: "home-band-note", text: "Every skill so far is unlocked. Reviews will keep them fresh." }),
-    days > 1 ? el("p", { class: "home-band-note", text: `You've practised ${days} days in a row.` }) : null);
   show(
-    band,
-    checkCard(),
-    due ? el("div", { class: "card due" }, el("p", { text: `${due} review case${due === 1 ? " is" : "s are"} due.` }), el("a", { class: "btn", href: "#review", text: "Do your review" })) : null,
-    el("h2", { text: "All skills" }),
-    el("div", { class: "skill-grid" }, index.moves.map((m) => {
-      const ms = state.moves[m.id];
-      const done = !!(ms && ms.completedAt);
-      const status = !m.available ? "Coming soon" : done ? "Unlocked" : ms ? "In progress" : "Not started";
-      const [glyph, cls] = MOVE_ICONS[m.id] || ["•", "i1"];
-      return el(m.available ? "a" : "div", { class: `skill-tile${done ? " done" : ""}${next && m.id === next.id ? " now" : ""}`, href: m.available ? `#move-${m.id}` : null, "aria-disabled": m.available ? null : "true" },
-        el("span", { class: `move-icon ${cls}`, "aria-hidden": "true", text: glyph }),
-        el("span", { class: "skill-status", text: `Skill ${m.number} · ${status}` }),
-        el("strong", { text: m.title }));
-    })),
-    aiCard(),
+    el("header", { class: "home-head" },
+      el("h1", { text: "Your skills" }),
+      el("p", { class: "muted", text: `${doneCount} of ${launch.length} unlocked${days > 1 ? ` · ${days} days in a row` : ""}` }),
+      el("div", { class: "home-bar", "aria-hidden": "true" }, launch.map((_, i) => el("i", { class: i < doneCount ? "on" : "" })))),
+    nextStep(next, due),
+    el("h2", { class: "list-head", text: "All skills" }),
+    el("ul", { class: "skill-list" },
+      index.moves.map((m) => {
+        const ms = state.moves[m.id];
+        const done = !!(ms && ms.completedAt);
+        const status = !m.available ? "Coming soon" : done ? "Unlocked" : ms ? "In progress" : "";
+        const inner = [
+          el("span", { class: `skill-num${done ? " done" : ""}`, "aria-hidden": "true", text: done ? "✓" : String(m.number) }),
+          el("span", { class: "skill-name" }, el("b", { text: m.title }), status ? el("small", { text: status }) : null),
+        ];
+        return el("li", { class: m.available ? "" : "soon" },
+          m.available ? el("a", { href: `#move-${m.id}`, "aria-label": `Skill ${m.number}: ${m.title}${status ? `, ${status}` : ""}` }, ...inner) : el("div", {}, ...inner));
+      }),
+      aiRow()),
   );
+}
+
+// One clear next step: the only filled button on the page.
+function nextStep(next, due) {
+  const c = state.checks || {};
+  const card = (label, title, text, href, cta, extra) => el("section", { class: "next-step" },
+    el("small", { text: label }), el("p", { class: "prompt", text: title }), text ? el("p", { class: "muted", text }) : null,
+    el("a", { class: "btn", href, text: cta }), extra || null);
+  if (!c.start && !c.skipped) {
+    const skip = el("button", { class: "link-btn", type: "button", text: "Skip it and go straight to skill 1" });
+    skip.addEventListener("click", () => { E.checkForms(state); state.checks.skipped = true; save(); home(); });
+    return card("Next step", "A quick starting check", "12 questions, about 8 minutes, not marked as you go. It shows where you're starting from.", "#check-start", "Take the starting check", skip);
+  }
+  if (due) return card("Next step", `${due} review case${due === 1 ? "" : "s"} due`, "A short look back keeps earlier skills fresh.", "#review", "Do your review");
+  if (next) return card("Next step", `Skill ${next.number}: ${next.title}`, state.moves[next.id] ? "Pick up where you left off." : "About 15 minutes.", `#move-${next.id}`, state.moves[next.id] ? "Continue" : "Start");
+  if (!c.end && E.launchMovesDone(state, launchIds())) return card("Next step", "Take the final check", "12 new questions, matched to the starting check, to see what changed.", "#check-end", "Take the final check");
+  if (aiUnlocked() && aiDone().length < aiCases.drills.length) return card("Next step", aiCases.title, aiCases.question, "#ai-cases", "Open");
+  return el("section", { class: "next-step" }, el("p", { class: "muted", text: "Every skill so far is unlocked. New skills are on the way." }));
 }
 
 // ---------- thinking with AI: eight cases that bring the moves together ----------
 function aiUnlocked() { const ms = state.moves[aiCases.unlockAfter]; return !!(ms && ms.completedAt); }
 function aiDone() { return (state.ai && state.ai.done) || []; }
 
-function aiCard() {
+function aiRow() {
   const unlocked = aiUnlocked();
   const n = aiDone().length;
   const unlockMove = index.moves.find((m) => m.id === aiCases.unlockAfter);
   const status = !unlocked ? `Opens after skill ${unlockMove ? unlockMove.number : ""}` : n >= aiCases.drills.length ? "Done" : n ? `${n} of ${aiCases.drills.length} done` : "Ready";
-  return el(unlocked ? "a" : "div", { class: `ai-tile${unlocked ? "" : " locked"}`, href: unlocked ? "#ai-cases" : null, "aria-disabled": unlocked ? null : "true" },
-    el("span", { class: "ai-icon", "aria-hidden": "true", text: "✦" }),
-    el("span", { class: "ai-text" }, el("small", { text: `Bringing it together · ${status}` }), el("b", { text: aiCases.title }), el("span", { class: "small", text: aiCases.question })));
+  const inner = [el("span", { class: `skill-num ai${n >= aiCases.drills.length ? " done" : ""}`, "aria-hidden": "true", text: "✦" }),
+    el("span", { class: "skill-name" }, el("b", { text: aiCases.title }), el("small", { text: status }))];
+  return el("li", { class: unlocked ? "" : "soon" }, unlocked ? el("a", { href: "#ai-cases" }, ...inner) : el("div", {}, ...inner));
 }
 
 function aiCasesScreen() {
@@ -434,25 +445,6 @@ function howItWorks() {
 // ---------- starting and final checks ----------
 function launchIds() { return index.moves.filter((m) => m.available).map((m) => m.id); }
 function moveName(id) { const m = index.moves.find((x) => x.id === id); return m ? `Skill ${m.number}: ${m.title}` : id; }
-
-function checkCard() {
-  const c = state.checks || {};
-  if (!c.start && !c.skipped) {
-    const skip = el("button", { class: "btn secondary", type: "button", text: "Skip for now" });
-    skip.addEventListener("click", () => { E.checkForms(state); state.checks.skipped = true; save(); home(); });
-    return el("div", { class: "card" },
-      el("p", { class: "prompt", text: "Before you start: a quick check" }),
-      el("p", { class: "muted", text: "12 questions, about 8 minutes. It isn't marked as you go. It shows where you're starting from, so you can see what changed at the end." }),
-      el("div", { class: "actions" }, el("a", { class: "btn", href: "#check-start", text: "Take the starting check" }), skip));
-  }
-  if (!c.end && E.launchMovesDone(state, launchIds())) {
-    return el("div", { class: "card" },
-      el("p", { class: "prompt", text: "You've unlocked every skill so far" }),
-      el("p", { class: "muted", text: "Take the final check: 12 new questions, matched to the starting check, to see what changed." }),
-      el("a", { class: "btn", href: "#check-end", text: "Take the final check" }));
-  }
-  return null;
-}
 
 function runCheck(kind) {
   const forms = E.checkForms(state); save();
