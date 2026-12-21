@@ -53,7 +53,7 @@ test("after a miss the next drill is a fresh case on the same sub-skill", () => 
   assert.notEqual(next.id, first.id);
 });
 
-test("drills are not repeated until the pool is used up, then only after 7 days", () => {
+test("drills are not repeated until the pool is used up, then only after a night's rest", () => {
   const s = E.emptyState(0);
   const pool = move.drills.filter((d) => d.role !== "review");
   const seen = new Set();
@@ -66,6 +66,7 @@ test("drills are not repeated until the pool is used up, then only after 7 days"
     E.recordAttempt(s, { move, drill: d, correct: true, confidence: 0.75, phase: "practice" }, t++);
   }
   assert.equal(E.pickPracticeDrill(move, s, t, fixedRng), null);
+  assert.ok(E.pickPracticeDrill(move, s, t + DAY / 2, fixedRng), "seen cases come back the next day");
   assert.ok(E.pickPracticeDrill(move, s, t + 8 * DAY, fixedRng));
 });
 
@@ -164,4 +165,47 @@ test("launch moves are done only when every one is completed", () => {
   assert.equal(E.launchMovesDone(s, ["m1", "m2"]), false);
   E.moveState(s, "m2").completedAt = 2;
   assert.equal(E.launchMovesDone(s, ["m1", "m2"]), true);
+});
+
+const practise = (s, correct, t) => {
+  const d = E.pickPracticeDrill(move, s, t, fixedRng);
+  E.recordAttempt(s, { move, drill: d, correct, confidence: 0.75, phase: "practice" }, t);
+};
+
+test("a skill unlocks the moment it is mastered, and stays unlocked", () => {
+  const s = E.emptyState(0);
+  for (let i = 0; i < 5; i++) practise(s, true, 1000 + i);
+  const ms = s.moves.m1;
+  assert.equal(ms.completedAt, 1004);
+  E.startMorePractice(ms);
+  assert.equal(E.practiceFinished(ms), false, "extra practice is a real round");
+  for (let i = 0; i < E.EXTRA_PRACTICE; i++) practise(s, false, 2000 + i);
+  assert.equal(E.practiceFinished(ms), true);
+  assert.equal(ms.completedAt, 1004);
+});
+
+test("a learner who hasn't mastered a skill always has cases the next day", () => {
+  const s = E.emptyState(0);
+  for (let day = 1; day <= 6; day++) {
+    if (day > 1) {
+      assert.equal(E.readyToResume(s, "m1", day * DAY), true);
+      E.startMorePractice(s.moves.m1);
+    }
+    for (let i = 0; i < E.MAX_PRACTICE; i++) practise(s, i % 2 === 0, day * DAY + i);
+    s.moves.m1.stage = "mission";
+    assert.equal(E.readyToResume(s, "m1", day * DAY + 60000), false, "not straight away");
+  }
+});
+
+test("an unfinished check keeps its answers until it is recorded", () => {
+  const s = E.emptyState(0);
+  const items = [{ id: "a" }, { id: "b" }];
+  const { start } = E.checkForms(s, () => 0);
+  assert.deepEqual(E.checkDraft(s, "start", start, items), []);
+  E.saveCheckDraft(s, "start", start, [{ id: "a", correct: true }]);
+  assert.equal(E.checkDraft(s, "start", start, items).length, 1);
+  assert.deepEqual(E.checkDraft(s, "end", start, items), [], "not shared between checks");
+  assert.deepEqual(E.checkDraft(s, "start", start, [{ id: "x" }, { id: "b" }]), [], "ignored if the questions changed");
+  E.recordCheck(s, "start", start, [], 1);
+  assert.equal(s.checks.draft, undefined);
 });

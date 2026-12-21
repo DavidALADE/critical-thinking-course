@@ -361,7 +361,7 @@
       "sound": true,
       "fictional": true,
       "stem": "A study paid for by the maker of a sleep supplement found it helped people fall asleep faster. Since then, three university teams with no industry funding repeated the study and found the same.",
-      "prompt": "How much should the dairy funding worry you now?",
+      "prompt": "How much should the original funding worry you now?",
       "options": [
         {
           "id": "A",
