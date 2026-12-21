@@ -1,0 +1,311 @@
+// The five hands-on tools: one short round of what each game teaches. A tool draws one case on its
+// game's screen and calls end(ok, message) once. `ok` means the first full attempt was right.
+import { cancelLater, esc, fig, frame, later, LEO, next, PRIYA, say, see, stage } from "../ui.js";
+
+const RIGHT = "✓ Right.";
+
+function open(game, where) {
+  cancelLater();
+  stage(game);
+  return frame(game, where);
+}
+
+function buttons(box, title, list) {
+  box.innerHTML = `${title ? `<h2>${title}</h2>` : ""}<div class="ops ${list.length === 2 ? "row" : ""}"></div>`;
+  for (const [label, fn] of list) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "op";
+    b.textContent = label;
+    b.onclick = fn;
+    box.querySelector(".ops").append(b);
+  }
+  see(box);
+}
+
+/* ---------- ask the crowd: two questions, then decide ---------- */
+const HAIR = ["#4b1c14", "#7c4527", "#b87446", "#e9b98f"];
+const COLOURS = { none: "#fff7ea", yes: "#ffc400", no: "#3f93e4" };
+
+function personSvg(value, answer, i) {
+  return `<svg viewBox="0 0 48 62" aria-hidden="true"><ellipse cx="28" cy="58" rx="18" ry="3.6" fill="rgba(120,30,40,.26)"/><rect class="shirt" x="10" y="22" width="28" height="36" rx="12" fill="${COLOURS[answer]}"/><circle cx="24" cy="14" r="11" fill="${HAIR[(i * 3) % 4]}"/><text x="24" y="46" text-anchor="middle" font-family="Sofia Sans,Arial,sans-serif" font-weight="800" font-size="16" fill="${answer === "no" ? "#fff" : "#3a0a1e"}">${value}</text></svg>`;
+}
+
+function askCrowd(c, where, end) {
+  const [body, mid, foot] = open("crowd", where);
+  const asked = [];
+  const average = (side) => +(c.values[side].reduce((a, b) => a + b, 0) / 6).toFixed(1);
+  const low = Math.min(average(0), average(1));
+  const high = Math.max(average(0), average(1));
+  body.innerHTML = `<h1>${esc(c.claim)}</h1><p class="job">Is something else different about these people? <strong>You get two questions.</strong></p>`;
+
+  const draw = (ask) => {
+    const yes = (side) => [...ask.who[side]].filter((x) => x === "1").length;
+    mid.innerHTML = `<p class="asked" role="status">${ask ? `“${ask.q}”` : `Shirt numbers: ${c.means}`}</p>
+      <div class="mix">${ask ? '<span><i style="background:#ffc400"></i>Yes</span><span><i style="background:#3f93e4"></i>No</span>' : ""}</div>
+      <div id="field">${[0, 1]
+        .map(
+          (side) =>
+            `<div class="side"><div class="ppl">${c.values[side].map((v, i) => `<span class="pp">${personSvg(v, ask ? (ask.who[side][i] === "1" ? "yes" : "no") : "none", i + side)}</span>`).join("")}</div><div class="blk" style="height:${84 + ((average(side) - low) / (high - low)) * 34}px"><div class="big">${average(side)}${c.unit}</div><span>${c.sides[side]}</span>${ask ? `<span>${yes(side)} yes, ${6 - yes(side)} no</span>` : ""}</div></div>`,
+        )
+        .join("")}</div>`;
+  };
+  const choose = () => {
+    if (asked.length === 2) return decide();
+    const list = c.asks
+      .filter((a) => !asked.includes(a))
+      .map((a) => [
+        a.q,
+        () => {
+          asked.push(a);
+          draw(a);
+          choose();
+        },
+      ]);
+    if (asked.length) list.push(["I’ve seen enough", decide]);
+    buttons(foot, asked.length ? "One question left" : "What do you want to ask everyone?", list);
+  };
+  const decide = () =>
+    buttons(foot, "So what’s behind the difference?", [
+      [c.sound ? "It looks like a fair claim" : "The claim looks fair", () => settle(true)],
+      ["Something else about them", () => settle(false)],
+    ]);
+  const settle = (fair) => {
+    const key = c.asks.find((a) => a.key);
+    const ok = fair === c.sound;
+    draw(key);
+    end(ok, `<p><strong>${ok ? RIGHT : "✗ Not this time."}</strong> ${asked.includes(key) ? "" : `The question to ask was “${key.q}” `}${c.why}</p>`, foot);
+  };
+  draw();
+  choose();
+}
+
+/* ---------- stretch the sign: get away with as much as the words allow ---------- */
+function stretchSign(c, where, end) {
+  const [body, , foot] = open("shop", where);
+  const at = c.dials.map(() => 0);
+  // The worst setting that still keeps the sign true.
+  const worst = c.dials.map((d) =>
+    d.set
+      .map((_, i) => i)
+      .filter((i) => !(d.breaks && d.breaks[i]))
+      .at(-1),
+  );
+  let tries = 0;
+  const broken = () => c.dials.findIndex((d, i) => d.breaks && d.breaks[at[i]]);
+  const draw = () => {
+    const b = broken();
+    body.innerHTML = `<div class="sign ${b < 0 ? "" : "off"}"><h1 class="big">${esc(c.claim)}</h1></div>
+      <p class="lamp" role="status">${b < 0 ? "Sign is true." : `Sign is false. ${c.dials[b].breaks[at[b]]}`}</p>
+      <p class="job tight">You run this place and you’re sneaky. <strong>Make every line as bad for the customer as you can, but keep the sign true.</strong></p>
+      <div class="good">${c.dials.map((d, i) => `<div class="dial"><b>${d.name}</b><div role="group" aria-label="${d.name}">${d.set.map((s, k) => `<button type="button" data-i="${i}" data-k="${k}" aria-pressed="${at[i] === k}">${s}</button>`).join("")}</div></div>`).join("")}</div>`;
+  };
+  const footer = (note = "") => next(foot, note, "That’s the worst I can do", check);
+  const check = () => {
+    tries++;
+    const b = broken();
+    if (b >= 0) return footer(say("The sign is false now, so you’d be caught. Change that line back."));
+    const soft = at.findIndex((v, i) => v < worst[i]);
+    if (soft >= 0) return footer(say(`You’re being too kind. Look at “${c.dials[soft].name}”.`));
+    body.onclick = null;
+    body.querySelectorAll(".dial button").forEach((x) => (x.disabled = true));
+    body.querySelectorAll(".lamp, .job").forEach((x) => (x.hidden = true));
+    const ok = tries === 1;
+    end(ok, `<p><strong>${ok ? "✓ Got it first time." : "Got there."}</strong> ${c.why}</p>`, foot);
+  };
+  body.onclick = (e) => {
+    const b = e.target.closest("[data-k]");
+    if (!b) return;
+    const { i, k } = b.dataset;
+    at[i] = +k;
+    draw();
+    footer();
+    body.querySelector(`[data-i="${i}"][data-k="${k}"]`).focus({ preventScroll: true });
+  };
+  draw();
+  footer();
+}
+
+/* ---------- dive: air for two sources, then cross out what they don't back up ---------- */
+function diveForIt(c, where, end) {
+  const [body, , foot] = open("dive", where);
+  const screen = document.getElementById("dive");
+  screen.classList.remove("up");
+  screen.style.setProperty("--d", "42%");
+  const seen = [];
+  const cut = new Set();
+  const draw = (locked) => {
+    body.innerHTML = `<div class="post"><small>${locked ? "The post" : seen.length ? "Tap any words that aren’t backed up" : "A post you’re about to share"}</small><h1 class="big">${c.post
+      .map((t, i) =>
+        seen.length && !locked
+          ? `<button type="button" class="w ${cut.has(i) ? "cut" : ""}" data-w="${i}" aria-pressed="${cut.has(i)}">${t}</button>`
+          : `<span class="w ${cut.has(i) ? "cut" : ""}">${t}</span>`,
+      )
+      .join(" ")}</h1></div>
+      <p class="job" ${locked ? "hidden" : ""}>${seen.length < 2 ? `Air for <strong>${seen.length ? "one more dive" : "two dives"}</strong>. Who would really know?` : "You’re out of air. Decide with what you’ve found."}</p>
+      <div class="wrecks">${c.sources
+        .map((s, i) =>
+          seen.includes(i)
+            ? `<div class="wreck open"><small>${s.who}</small>“${s.says}”</div>`
+            : `<button type="button" class="wreck" data-s="${i}" ${seen.length > 1 || locked ? "disabled" : ""}>${s.who}</button>`,
+        )
+        .join("")}</div>`;
+  };
+  const footer = () => {
+    if (!seen.length) {
+      foot.innerHTML = '<p class="say" role="status" style="margin:0!important">Tap a source to dive to it.</p>';
+      return see(foot);
+    }
+    next(foot, "", cut.size === c.post.length ? "Don’t share any of it" : cut.size ? "Share what’s left" : "Share all of it", check);
+  };
+  const check = () => {
+    body.onclick = null;
+    const ok = c.wrong.length === cut.size && c.wrong.every((w) => cut.has(w));
+    const key = c.sources.findIndex((s) => s.key);
+    const missed = !seen.includes(key);
+    if (missed) seen.push(key);
+    cut.clear();
+    c.wrong.forEach((w) => cut.add(w));
+    draw(true);
+    end(ok, `<p><strong>${ok ? RIGHT : "✗ Not this time."}</strong> ${missed ? `The one who’d know was “${c.sources[key].who}”. ` : ""}${c.why}</p>`, foot);
+  };
+  body.onclick = (e) => {
+    const s = e.target.closest("[data-s]");
+    const w = e.target.closest("[data-w]");
+    if (s && seen.length < 2) seen.push(+s.dataset.s);
+    else if (w) {
+      const i = +w.dataset.w;
+      if (!cut.delete(i)) cut.add(i);
+    } else return;
+    draw();
+    footer();
+    if (w) body.querySelector(`[data-w="${w.dataset.w}"]`).focus({ preventScroll: true });
+  };
+  draw();
+  footer();
+}
+
+/* ---------- pull the blocks: take out what isn't holding the idea up ---------- */
+function pullBlocks(c, where, end) {
+  const [body, mid, foot] = open("gap", where);
+  const out = new Set();
+  let pick = -1;
+  let busy = false;
+  body.innerHTML = '<p class="job tight"><strong>Pull out every block this idea can stand without.</strong> Don’t let it fall.</p>';
+  const draw = (fall = -1) => {
+    const falling = fall >= 0;
+    mid.innerHTML = `<div class="tow ${falling ? "fall" : ""}">${LEO("fig" + (falling ? " above" : ""))}<div class="bk plan ${falling ? "above" : ""}">${c.plan}</div>${c.blocks
+      .map((b, i) =>
+        out.has(i)
+          ? ""
+          : `<button type="button" class="bk ${pick === i ? "pick" : ""} ${falling && i < fall ? "above" : ""} ${fall === i ? "gone" : ""}" data-b="${i}">${b.t}</button>`,
+      )
+      .join("")}<div class="bk base">${c.base}</div></div>`;
+  };
+  const rest = (note) => {
+    pick = -1;
+    draw();
+    if (!note) {
+      foot.innerHTML = '<p class="say" role="status" style="margin:0!important">Tap a block to test it.</p>';
+      return see(foot);
+    }
+    next(foot, say(note), out.size === c.blocks.length ? "It stands on the facts alone" : "It needs what’s left", check);
+  };
+  const check = () => {
+    const extra = c.blocks.findIndex((b, i) => !b.needed && !out.has(i));
+    mid.onclick = null;
+    if (extra < 0) return end(true, `<p><strong>${RIGHT}</strong> ${c.why}</p>`, foot);
+    c.blocks.forEach((b, i) => !b.needed && out.add(i));
+    const spare = c.blocks[extra];
+    draw();
+    end(false, `<p><strong>✗ It didn’t need “${spare.t}”.</strong> ${spare.s} ${spare.after.replace("Still standing. ", "")}</p><p>${c.why}</p>`, foot);
+  };
+  mid.onclick = (e) => {
+    const b = e.target.closest("[data-b]");
+    if (!b || busy) return;
+    pick = +b.dataset.b;
+    draw();
+    buttons(foot, c.blocks[pick].s, [
+      ["Pull it out", pull],
+      ["Leave it in", () => rest("Left in for now.")],
+    ]);
+  };
+  const pull = () => {
+    const i = pick;
+    const block = c.blocks[i];
+    pick = -1;
+    busy = true;
+    foot.innerHTML = '<p class="say" role="status" style="margin:0!important">Pulling…</p>';
+    if (!block.needed) {
+      mid.querySelector(`[data-b="${i}"]`).classList.add("gone");
+      later(() => {
+        busy = false;
+        out.add(i);
+        rest(block.after);
+      }, 450);
+      return;
+    }
+    draw(i);
+    mid.onclick = null;
+    later(() => {
+      c.blocks.forEach((b, n) => !b.needed && out.add(n));
+      draw();
+      end(false, `<p><strong>✗ ${block.after.replace("Down it came. ", "Down it came. </strong>")}</p><p>${c.why}</p>`, foot);
+    }, 1700);
+  };
+  rest();
+}
+
+/* ---------- fix the message: take out the words that push ---------- */
+const FACES = {
+  Omar: fig(
+    ["#8a4b2d", "#74391f"],
+    ["", '<path d="M53 68q-4-36 33-36t33 36q-6-14-14-18H67q-10 4-14 18z" fill="#2a0715"/><path d="M58 88q28 34 56 0-2 22-28 22T58 88z" fill="#2a0715"/>'],
+    "#2f7fd6",
+  ),
+  Mei: fig(
+    ["#f0c8a0", "#d9a97e"],
+    ['<path d="M50 70q-6-44 36-44t36 44l4 40H46z" fill="#1d0a08"/>', '<path d="M54 66q2-30 32-30t32 30H54z" fill="#1d0a08"/>'],
+    "#0b7a4b",
+  ),
+  Lena: PRIYA,
+  Kofi: LEO(),
+};
+
+function fixMessage(c, where, end) {
+  const [body, , foot] = open("ask", where);
+  const out = new Set();
+  let tries = 0;
+  const draw = (reply, locked) => {
+    body.innerHTML = `<p class="job tight"><strong>Get ${c.who} an honest, useful answer.</strong> Tap a line to take it out or put it back. Some messages are fine as they are.</p>
+      <div class="who small">${FACES[c.who]}<div class="q edit"><small>${c.who}’s message</small>${c.lines.map((l, i) => `<button type="button" class="${out.has(i) ? "out" : ""}" data-l="${i}" aria-pressed="${!out.has(i)}" ${locked ? "disabled" : ""}>${l.t}</button>`).join("")}</div></div>
+      ${reply ? `<div class="a" role="status"><small>The AI</small>${reply}</div>` : ""}`;
+  };
+  const footer = (note = "") => next(foot, note, "Ask the AI", send);
+  const send = () => {
+    tries++;
+    const pushing = c.lines.some((l, i) => l.push && !out.has(i));
+    const thin = c.lines.some((l, i) => l.need && out.has(i));
+    if (pushing || thin) {
+      draw(pushing ? c.pushed : c.thin);
+      return footer(say(pushing ? "It’s just agreeing. Which line is telling it what to say?" : "It has less to go on now. What did it need to know?"));
+    }
+    body.onclick = null;
+    draw(c.good, true);
+    const ok = tries === 1;
+    end(ok, `<p><strong>${ok ? "✓ Got it first time." : "Got there."}</strong> ${c.why}</p>`, foot);
+  };
+  body.onclick = (e) => {
+    const b = e.target.closest("[data-l]");
+    if (!b) return;
+    const i = +b.dataset.l;
+    if (!out.delete(i)) out.add(i);
+    draw();
+    footer();
+    body.querySelector(`[data-l="${i}"]`).focus({ preventScroll: true });
+  };
+  draw();
+  footer();
+}
+
+export const TOOLS = { crowd: askCrowd, shop: stretchSign, dive: diveForIt, gap: pullBlocks, ask: fixMessage };

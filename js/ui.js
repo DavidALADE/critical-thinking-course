@@ -3,6 +3,30 @@ import { state, finish, report } from "./store.js";
 
 export const $ = (id) => document.getElementById(id);
 export const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// The colour behind each screen, seen when a phone scrolls past the end.
+const BEHIND = {
+  crowd: "#3a0a1e",
+  shop: "#07434a",
+  dive: "#04162c",
+  gap: "#3a0a1e",
+  ask: "#560f33",
+  mix: "#3a0a1e",
+  practice: "#3a0a1e",
+  trap: "#15174f",
+  share: "#15174f",
+  wild: "#2f1250",
+  home: "#3a0a1e",
+  about: "#fff1dc",
+};
+
+// Puts one screen in front. Practice borrows the games' screens, so this isn't always the address.
+export function stage(id) {
+  for (const s of document.querySelectorAll(".scr")) s.classList.toggle("on", s.id === id);
+  document.body.style.background = BEHIND[id];
+}
+
+export const say = (text, hidden = false) => `<p class="say" role="status" ${hidden ? "hidden" : ""}>${text}</p>`;
+
 const BACK = '<button class="back" type="button" data-to="home">← All five</button>';
 const CALM = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -128,7 +152,7 @@ export function results(id, list, said, q, how, to, label, again) {
     t.onclick = () => learned(to, label);
   }
 }
-function fig(skin, hair, shirt, cls = "") {
+export function fig(skin, hair, shirt, cls = "") {
   return `<svg class="${cls}" viewBox="0 0 170 200" aria-hidden="true">${hair[0]}<path d="M22 200q0-78 64-78t64 78z" fill="${shirt}"/><path d="M74 100h24v24q-12 12-24 0z" fill="${skin[1]}"/><circle cx="86" cy="74" r="32" fill="${skin[0]}"/>${hair[1]}<circle cx="76" cy="80" r="3.4" fill="#2a0715"/><circle cx="99" cy="80" r="3.4" fill="#2a0715"/><path d="M80 93q8 5 15 0" fill="none" stroke="#2a0715" stroke-width="3" stroke-linecap="round"/></svg>`;
 }
 export const SAM = fig(["#e9b98f", "#d39c70"], ["", '<path d="M52 70q-4-36 36-36 36 2 32 36-8-14-22-16-26 0-34-2-8 6-12 18z" fill="#6b3414"/>'], "#e3203a"),
@@ -185,7 +209,7 @@ function learned(to, label) {
     w = L[4].filter((t, i) => !s[i]);
   b.innerHTML = `<p class="kick">The skill you just practised</p><h1>${L[0]}</h1><div class="lrn"><div><small>The idea</small>${L[1]}</div><div><small>Think of it when you hear</small>${L[2]}</div>${n ? `<div class="hit"><small>✓ You showed it</small>${L[3] || `${n} of ${s.length} right with no hints.`}</div>` : ""}<div class="todo"><small>Work on next</small>${w.length ? w.join(" ") : "Using it when nobody tells you which question to ask. That’s level 2."}</div></div>`;
   next(f, "", label, () => go(to));
-  f.append(textButton("Practise this skill: five quick cases", () => go("practice-" + id)));
+  f.append(textButton("Practise this: three quick rounds", () => go("practice-" + id)));
 }
 export const stand = (f, t) => `<div class="maya">${f}<p>${t}</p></div>`;
 export const talkTo = (f, t) => `<div class="who">${f}<p>${t}</p></div>`;

@@ -1,81 +1,89 @@
-import { ask, frame, next, see, go, textButton } from "../ui.js";
-import { report, started, finish } from "../store.js";
+// Level 2: a claim and no label. Pick the tool that fits, then use it.
+import { esc, frame, go, next, say, see, stage, textButton } from "../ui.js";
+import { finish, report, started } from "../store.js";
+import { loadRounds } from "../content.js";
+import { TOOLS } from "./tools.js";
 
-/* ---------- level 2: no labels ---------- */
+// The question behind each game, its colour, and what it looks like as a tool.
 export const ASK = [
-  ["What else is different?", "#ff8a68", "Hidden differences"],
-  ["What’s the least this could mean?", "#5cc6c4", "Exact words"],
-  ["How would they know?", "#5fbfe4", "Sources"],
-  ["What has to be true?", "#ffd23f", "Assumptions"],
-  ["Did the question pick the answer?", "#ff9dc0", "Leading questions"],
-  ["None. It holds up", "#ffffff", "Trusting what holds up"],
+  ["What else is different?", "#ff8a68", "Ask the people"],
+  ["What’s the least this could mean?", "#5cc6c4", "Stretch the words"],
+  ["How would they know?", "#5fbfe4", "Dive to the source"],
+  ["What has to be true?", "#ffd23f", "Pull out the blocks"],
+  ["Did the question pick the answer?", "#ff9dc0", "Fix the message"],
+  ["None. It holds up", "#ffffff"], // offered on a "Caught in the wild" card, where there may be nothing to catch
 ];
-const M = [
-  [
-    "“Children with a piano at home do better at school.”",
-    0,
-    "Families with a piano may also have more money, time and books. The piano may not be the cause.",
-  ],
-  ["“The pool is closed today. It says so on the pool’s own website.”", 5, "The people who run the pool would know. You can stop checking here."],
-  [
-    "You type: “Tell me why my team needs longer meetings.” The AI says: “Longer meetings build trust.”",
-    4,
-    "You told it what to say. Try “How long should our meetings be?”",
-  ],
-  [
-    "“We tossed a coin for each of 2,000 patients. Those who got a reminder text missed far fewer appointments.”",
-    5,
-    "The coin decided who got a text, so the two groups should be alike in every other way. That’s what makes this a fair test.",
-  ],
-  ["“Our new battery lasts up to three days.”", 1, "It could last one day for you. “Up to” only gives you the best case."],
-  ["“My cousin’s neighbour says every bank is closing on Friday.”", 2, "Ask how a neighbour would know. Then check with your own bank."],
-  [
-    "“Ana learned Spanish in a year by living in Mexico. I’ll use an app for a year, so I’ll speak it as well as she does.”",
-    3,
-    "It only works if an app teaches you as much as living there did.",
-  ],
-];
-export default function mix() {
-  mixed(0, []);
+const IDS = ["crowd", "shop", "dive", "gap", "ask"];
+const HINT = {
+  crowd: "This compares two groups of people. Which tool lets you check who’s in them?",
+  shop: "This is a promise, and the exact words matter. Which tool tests the words?",
+  dive: "Someone out there would know for certain. Which tool gets you to them?",
+  gap: "It goes from one fact to a big “so”. Which tool tests what’s in between?",
+  ask: "Look at what was typed to the AI. Which tool changes that?",
+};
+
+export default async function mix() {
+  const content = await loadRounds("mix", mix);
+  if (content) choose(content.mix, 0, []);
 }
-function mixed(i, said) {
-  const [b, m, f] = frame("mix", `Case ${i + 1} of ${M.length}`),
-    q = M[i];
-  m.innerHTML = `<h1 class="case">${q[0]}</h1>`;
-  f.innerHTML = `<h2>Which question matters most here?</h2><div class="six">${ASK.map((a, k) => `<button type="button" class="op" data-k="${k}" style="background:${a[1]}">${a[0]}</button>`).join("")}</div>`;
-  f.querySelectorAll("button").forEach(
-    (x) =>
-      (x.onclick = () => {
-        const k = +x.dataset.k,
-          ok = k === q[1],
-          all = [...said, k];
-        if (!i) started("mix");
-        report({ source: "mixed", item: `mix-${i + 1}`, chosen: "ABCDEF"[k], correct: ok });
-        next(
-          f,
-          `<p><strong>${ok ? "✓ Right." : `✗ The best fit is “${ASK[q[1]][0]}”.`}</strong> ${q[2]}</p>`,
-          i < M.length - 1 ? "Next case" : "See how I did",
-          () => (i < M.length - 1 ? mixed(i + 1, all) : profile(all)),
-        );
-      }),
-  );
-  see(f);
+
+function choose(list, i, said) {
+  stage("mix");
+  const c = list[i];
+  const want = IDS.indexOf(c.game);
+  const [, mid, foot] = frame("mix", `Case ${i + 1} of ${list.length}`);
+  let first = null;
+  mid.innerHTML = `<h1 class="case ${c.claim.length > 95 ? "smaller" : ""}">${esc(c.claim)}</h1>`;
+  foot.innerHTML = `${say("", true)}<h2>Which tool do you pick up?</h2><div class="six">${ASK.slice(0, IDS.length)
+    .map((a, k) => `<button type="button" data-k="${k}" style="background:${a[1]}">${a[2]}</button>`)
+    .join("")}</div>`;
+  see(foot);
+  foot.onclick = (e) => {
+    const b = e.target.closest("[data-k]");
+    if (!b) return;
+    const k = +b.dataset.k;
+    if (first === null) {
+      first = k === want;
+      if (!i) started("mix");
+      report({ source: "mixed", item: `tool-${i + 1}`, chosen: "ABCDE"[k], correct: first });
+    }
+    if (k !== want) {
+      const p = foot.querySelector(".say");
+      p.textContent = HINT[c.game];
+      p.hidden = false;
+      b.disabled = true;
+      return see(foot);
+    }
+    use(list, i, said, first);
+  };
 }
-function profile(said) {
+
+function use(list, i, said, tool) {
+  const c = list[i];
+  TOOLS[c.game](c, `Case ${i + 1} of ${list.length}`, (ok, message, foot) => {
+    report({ source: "mixed", item: `mix-${i + 1}`, chosen: ok ? "A" : "B", correct: ok });
+    const all = [...said, { tool, ok }];
+    const last = i === list.length - 1;
+    next(foot, message, last ? "See how I did" : "Next case", () => (last ? profile(list, all) : choose(list, i + 1, all)));
+  });
+}
+
+function profile(list, said) {
   finish(
     "mix",
-    said.map((k, i) => k === M[i][1]),
+    said.map((s) => s.tool && s.ok),
   );
-  const n = said.filter((k, i) => k === M[i][1]).length,
-    [b, m, f] = frame("mix", "How you did");
-  b.innerHTML = `<h1 class="got">${n} of ${M.length}, with no labels</h1><div class="sq">${M.map((q, i) => {
-    const ok = said[i] === q[1];
-    return `<i role="img" aria-label="Case ${i + 1}: ${ok ? "right" : "missed"}" style="${ok ? `background:${q[1] === 5 ? "#0b6b45;color:#fff" : ASK[q[1]][1]}` : "border:3px dashed #a98f86"}">${ok ? "✓" : ""}</i>`;
-  }).join("")}</div><div class="prof">${ASK.map((a, k) => {
-    const at = M.map((q, i) => (q[1] === k ? i : -1)).filter((i) => i >= 0),
-      g = at.filter((i) => said[i] === k).length;
-    return `<div><i style="background:${k === 5 ? "#0b6b45" : a[1]}"></i>${a[2]}<b>${g === at.length ? "Showed it" : g ? `${g} of ${at.length}` : "Practise more"}</b></div>`;
-  }).join("")}</div><p style="font-size:16px;margin-bottom:16px">This is one or two cases for each skill, so treat it as a hint and not a verdict.</p>`;
-  next(f, "", "Share something with a friend", () => go("share"));
-  f.append(textButton("Keep practising: five quick cases", () => go("practice")));
+  stage("mix");
+  const [body, , foot] = frame("mix", "How you did");
+  const mark = (ok, word) => `<b class="${ok ? "yes" : "no"}">${ok ? "✓" : "✗"} ${word}</b>`;
+  body.innerHTML = `<h1 class="got">You picked the right tool ${said.filter((s) => s.tool).length} of ${list.length} times</h1><div class="prof">${list
+    .map(
+      (c, i) =>
+        `<div><i style="background:${ASK[IDS.indexOf(c.game)][1]}"></i><span>${ASK[IDS.indexOf(c.game)][2]}</span><span class="marks">${mark(said[i].tool, "Picked")}${mark(said[i].ok, "Used")}</span></div>`,
+    )
+    .join(
+      "",
+    )}</div><p class="hint gap">“Picked” means you chose it first time. “Used” means you got the case right first time. It’s one case each, so treat it as a hint and not a verdict.</p>`;
+  next(foot, "", "Share something with a friend", () => go("share"));
+  foot.append(textButton("Keep practising: three quick rounds", () => go("practice")));
 }

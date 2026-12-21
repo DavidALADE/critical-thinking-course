@@ -1,5 +1,5 @@
 // Shows one screen at a time, chosen by the part of the address after "#".
-import { $, cancelLater, go } from "./ui.js";
+import { $, cancelLater, go, stage } from "./ui.js";
 import { clearProgress, played, state } from "./store.js";
 import crowd from "./games/crowd.js";
 import shop from "./games/shop.js";
@@ -12,20 +12,20 @@ import trap, { fromFriend } from "./games/trap.js";
 import share from "./games/share.js";
 import wild from "./games/wild.js";
 
-// Each screen: the colour behind it (seen when a phone over-scrolls), its title and what builds it.
+// Each screen: its title and what builds it.
 const SCREENS = {
-  crowd: ["#3a0a1e", "What else is different?", crowd],
-  shop: ["#07434a", "What’s the least this could mean?", shop],
-  dive: ["#04162c", "How would they know?", dive],
-  gap: ["#3a0a1e", "What has to be true?", gap],
-  ask: ["#560f33", "Did my question pick the answer?", askAi],
-  mix: ["#3a0a1e", "No labels", mix],
-  practice: ["#3a0a1e", "Practice", practice],
-  trap: ["#15174f", "Trap or straight?", trap],
-  share: ["#15174f", "Share with a friend", share],
-  wild: ["#2f1250", "Caught in the wild", wild],
-  home: ["#3a0a1e", "All five questions", home],
-  about: ["#fff1dc", "About", about],
+  crowd: ["What else is different?", crowd],
+  shop: ["What’s the least this could mean?", shop],
+  dive: ["How would they know?", dive],
+  gap: ["What has to be true?", gap],
+  ask: ["Did my question pick the answer?", askAi],
+  mix: ["No labels", mix],
+  practice: ["Practice", practice],
+  trap: ["Trap or straight?", trap],
+  share: ["Share with a friend", share],
+  wild: ["Caught in the wild", wild],
+  home: ["All five questions", home],
+  about: ["About", about],
 };
 const NAME = "Think It Through";
 
@@ -61,9 +61,8 @@ function route() {
   const known = Object.hasOwn(SCREENS, name);
   // First visit: straight into the first game. After that: the list of games.
   const id = friend !== null ? "trap" : known ? name : GAMES.some(played) || state.returning ? "home" : "crowd";
-  const [colour, title, build] = SCREENS[id];
-  for (const s of document.querySelectorAll(".scr")) s.classList.toggle("on", s.id === id);
-  document.body.style.background = colour;
+  const [title, build] = SCREENS[id];
+  stage(id);
   document.title = `${title} · ${NAME}`;
   if (friend !== null) fromFriend(friend);
   else if (id === "practice") build(GAMES.includes(game) ? game : undefined);

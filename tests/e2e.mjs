@@ -16,9 +16,56 @@ const server = spawn("python3", ["-m", "http.server", String(PORT)], { cwd: new 
 await new Promise((r) => setTimeout(r, 800));
 
 const errors = [];
-const content = JSON.parse(readFileSync(new URL("../content/practice.json", import.meta.url), "utf8"));
-const questions = Object.values(content).flat();
+const content = JSON.parse(readFileSync(new URL("../content/rounds.json", import.meta.url), "utf8"));
+const cases = Object.values(content).flat();
 const browser = await chromium.launch();
+
+const TOOL_NAMES = { crowd: "Ask the people", shop: "Stretch the words", dive: "Dive to the source", gap: "Pull out the blocks", ask: "Fix the message" };
+
+// Which case is on screen.
+async function current(v, game) {
+  const text = (await v.page.locator(`#${game} .top, #${game} .mid`).allInnerTexts()).join(" ").replace(/\s+/g, " ");
+  const c = content[game].find((x) => text.includes(x.claim || x.base || (x.post && x.post.join(" ")) || x.lines[0].t));
+  assert.ok(c, `unknown case on screen: ${text.slice(0, 200)}`);
+  return c;
+}
+
+// Plays one case the right way, using only the data a case holds.
+async function solve(v, c, look = async () => {}) {
+  if (c.values) {
+    await v.tap(c.asks.find((a) => a.key).q);
+    await look("asked");
+    await v.tap("seen enough");
+    await v.tap(c.sound ? "fair claim" : "Something else");
+  } else if (c.dials) {
+    for (const [i, d] of c.dials.entries()) {
+      const worst = d.set
+        .map((_, k) => k)
+        .filter((k) => !d.breaks?.[k])
+        .at(-1);
+      await v.page.click(`[data-i="${i}"][data-k="${worst}"]`);
+    }
+    await look("set");
+    await v.tap("worst I can do");
+  } else if (c.sources) {
+    await v.tap(c.sources.find((s) => s.key).who);
+    for (const w of c.wrong) await v.page.click(`[data-w="${w}"]`);
+    await look("cut");
+    await v.tap(/^Share/);
+  } else if (c.blocks) {
+    for (const [i, b] of c.blocks.entries()) {
+      if (b.needed) continue;
+      await v.page.click(`[data-b="${i}"]`);
+      await look("suppose");
+      await v.tap("Pull it out");
+      await v.sees(b.after);
+    }
+    await v.tap(/It needs what|It stands on/);
+  } else {
+    for (const [i, l] of c.lines.entries()) if (l.push) await v.page.click(`[data-l="${i}"]`);
+    await v.tap("Ask the AI");
+  }
+}
 
 // A fresh visitor. `saved` puts progress in the browser before the page opens.
 async function visitor({ hash = "", saved = {}, width = 390, height = 740, share = "none" } = {}) {
@@ -142,11 +189,15 @@ try {
     await taps("Ask the AI", "on my own", "pushes", "Next q", "fair", "Next q", "pushes", "See how");
     await taps("What did I", "Level 2");
 
-    for (const k of [0, 5, 4, 5, 1, 2, 3]) {
-      await page.click(`[data-k="${k}"]`);
+    for (const [n, c] of content.mix.entries()) {
+      await sees(`Case ${n + 1} of 5`);
+      await look(`mix-${n}`);
+      await tap(TOOL_NAMES[c.game]);
+      await solve(v, c);
+      await look(`mix-${n}-after`);
       await tap(/Next case|See how/);
     }
-    await sees("7 of 7, with no labels");
+    await sees("You picked the right tool 5 of 5 times");
     await look("mix-end");
     await tap("Share something");
     await look("share");
@@ -161,7 +212,7 @@ try {
       sent.filter((s) => s.source === "start").map((s) => s.item),
       ["crowd", "shop", "dive", "gap", "ask", "mix"],
     );
-    for (const last of ["crowd-tea", "shop-3", "dive-bus", "gap-3", "ask-3", "mix-7"])
+    for (const last of ["crowd-tea", "shop-3", "dive-bus", "gap-3", "ask-3", "mix-5"])
       assert.equal(sent.filter((s) => s.item === last && s.correct).length, 1, last);
     await v.close();
   });
@@ -180,28 +231,72 @@ try {
     }
   });
 
-  await play("practice shows every kind of answer and remembers it", async () => {
-    const v = await visitor({ hash: "home", saved: { "tit.v2": allPlayed } });
-    await v.page.click("#keep");
-    for (let i = 0; i < 5; i++) {
-      const stem = await v.page.locator(".case").innerText();
-      const q = questions.find((x) => x.stem.replace(/\s+/g, " ").trim() === stem.replace(/\s+/g, " ").trim());
-      assert.ok(q, `on screen but not in the file: ${stem}`);
-      const pick = q.options.find((o) => o.correct === i > 1);
-      await v.look(`practice-${i}`);
-      await v.page.getByRole("button", { name: pick.text, exact: true }).click();
-      await v.sees(i > 1 ? "✓ Right." : "✗ Not quite.");
-      await v.look(`practice-${i}-after`);
-      await v.tap(/Next case|See how/);
+  await play("every practice round can be won, and the answer is explained", async () => {
+    for (const game of ["crowd", "shop", "dive", "gap", "ask"]) {
+      const v = await visitor({ hash: `practice-${game}`, saved: { "tit.v2": allPlayed } });
+      for (let i = 1; i <= 3; i++) {
+        await v.sees(`Round ${i} of 3`);
+        const c = await current(v, game);
+        await v.look(`${c.id}`);
+        await solve(v, c, (step) => v.look(`${c.id}-${step}`));
+        await v.sees(/✓/);
+        await v.look(`${c.id}-end`);
+        await v.tap(/Next round|See how/);
+      }
+      await v.sees("3 of 3 right first time");
+      await v.look(`${game}-practice-end`);
+      assert.equal(v.sent.filter((s) => s.source === "practice" && s.correct).length, 3);
+      assert.equal(await v.page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("tit.v2")).practice.seen).length), 3);
+      await v.tap("Play three more");
+      await v.sees("Round 1 of 3");
+      await v.close();
     }
-    await v.sees("You got 3 of 5 right");
-    await v.look("practice-end");
-    assert.equal(v.sent.length, 5);
-    const seen = await v.page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("tit.v2")).practice.seen).length);
-    assert.equal(seen, 5);
-    await v.tap("Five more");
-    await v.sees("Case 1 of 5");
-    await v.close();
+  });
+
+  await play("mistakes in practice are explained and never dead-end", async () => {
+    const run = async (game, id, fn) => {
+      const v = await visitor({ hash: `practice-${game}`, saved: { "tit.v2": allPlayed } });
+      for (let i = 0; i < 3; i++) {
+        const c = await current(v, game);
+        if (c.id === id) await fn(v, c);
+        else await solve(v, c);
+        await v.look(`${id}-wrong-${i}`);
+        await v.tap(/Next round|See how/);
+      }
+      await v.sees("2 of 3 right first time");
+      await v.close();
+    };
+    await run("crowd", "r-crowd-1", async (v) => {
+      await v.taps("left-handed", "seen enough", "claim looks fair");
+      await v.sees("The question to ask was");
+    });
+    await run("shop", "r-shop-1", async (v, c) => {
+      await v.page.click('[data-i="0"][data-k="1"]');
+      await v.sees("Then no room costs $19.");
+      await v.tap("worst I can do");
+      await v.sees("so you’d be caught");
+      await v.page.click('[data-i="0"][data-k="0"]');
+      await v.tap("worst I can do");
+      await v.sees("You’re being too kind");
+      await solve(v, c);
+    });
+    await run("dive", "r-dive-1", async (v) => {
+      await v.taps("neighbour", "chat group", "Share all");
+      await v.sees("The one who’d know was");
+    });
+    await run("gap", "r-gap-1", async (v) => {
+      await v.taps("because of the food", "Pull it out");
+      await v.sees("Down it came.");
+    });
+    await run("ask", "r-ask-1", async (v, c) => {
+      await v.tap("Ask the AI");
+      await v.sees("It’s just agreeing");
+      await v.tap("lunch boxes to offices");
+      await v.taps("is brilliant", "Be nice", "Ask the AI");
+      await v.sees("less to go on");
+      await v.tap("lunch boxes to offices");
+      await v.tap("Ask the AI");
+    });
   });
 
   await play("a sign reaches a friend, who can play it and send one back", async () => {
@@ -267,7 +362,7 @@ try {
   });
 
   await play("someone from the first version keeps their progress", async () => {
-    const old = { version: 1, attempts: [{ drillId: questions[0].id, correct: true, at: 5 }], moves: { m1: { completedAt: 5 } }, review: [], sessionDays: [] };
+    const old = { version: 1, attempts: [{ drillId: "m1-d02", correct: true, at: 5 }], moves: { m1: { completedAt: 5 } }, review: [], sessionDays: [] };
     const v = await visitor({ hash: "move-m1", saved: { "ctc.v1": old } });
     await v.sees("This course has been rebuilt");
     assert.deepEqual(await v.page.evaluate(() => JSON.parse(localStorage.getItem("ctc.v1"))), old, "the old progress is left alone");

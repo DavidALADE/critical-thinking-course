@@ -1,64 +1,73 @@
-// Fails if any practice question breaks a quality rule a machine can test.
+// Fails if a practice or level 2 case can't be played, or gives its answer away.
 // Run: node scripts/check-content.mjs [file]
 import { readFileSync } from "node:fs";
 
-const file = process.argv[2] || new URL("../content/practice.json", import.meta.url);
-const content = JSON.parse(readFileSync(file, "utf8"));
+const content = JSON.parse(readFileSync(process.argv[2] || new URL("../content/rounds.json", import.meta.url), "utf8"));
 const GAMES = ["crowd", "shop", "dive", "gap", "ask"];
-const MAX_STEM_WORDS = 60;
-const MIN_PER_GAME = 7;
 const errors = [];
-const err = (where, message) => errors.push(`${where}: ${message}`);
-const words = (s) => (s || "").trim().split(/\s+/).filter(Boolean).length;
 const ids = new Set();
-const all = [];
 
-for (const extra of Object.keys(content).filter((g) => !GAMES.includes(g))) err(extra, "is not a game");
-for (const game of GAMES) {
-  const list = content[game] || [];
-  if (list.length < MIN_PER_GAME) err(game, `has only ${list.length} questions (needs ${MIN_PER_GAME})`);
-  if (!list.some((q) => q.sound)) err(game, "needs at least one claim that holds up");
-  for (const q of list) {
-    const where = `${game} ${q.id}`;
-    all.push(q);
-    if (!/^[A-Za-z0-9_-]{1,40}$/.test(q.id || "")) err(where, "id won't be accepted by the score counter");
-    if (ids.has(q.id)) err(where, "duplicate id");
-    ids.add(q.id);
-    if (q.type !== "choice") err(where, "must be multiple choice");
-    if (![1, 2, 3].includes(q.difficulty)) err(where, "difficulty must be 1, 2 or 3");
-    if (typeof q.sound !== "boolean") err(where, "sound must be true or false");
-    if (!q.prompt) err(where, "missing prompt");
-    if (!q.takeaway) err(where, "missing takeaway");
-    if (!q.stem || words(q.stem) > MAX_STEM_WORDS) err(where, `stem is ${words(q.stem)} words (1 to ${MAX_STEM_WORDS})`);
-    if (/\b(skill|move) \d/i.test(JSON.stringify(q))) err(where, "mentions a numbered skill, which learners no longer see");
-    if (q.fictional !== true && !(q.sources || []).length) err(where, "real-world case needs a source");
-    for (const s of q.sources || []) if (!/^https:\/\//.test(s.url)) err(where, `source must be https: ${s.url}`);
-    const options = q.options || [];
-    if (options.length < 2 || options.length > 4) err(where, `needs 2 to 4 options, has ${options.length}`);
-    if (options.filter((o) => o.correct === true).length !== 1) err(where, "needs exactly one right answer");
-    if (new Set(options.map((o) => o.id)).size !== options.length) err(where, "duplicate option ids");
-    if (new Set(options.map((o) => (o.text || "").trim().toLowerCase())).size !== options.length) err(where, "two options have the same text");
-    for (const o of options) {
-      if (!/^[A-Za-z0-9]{1,4}$/.test(o.id || "")) err(where, `option id ${o.id} won't be accepted by the score counter`);
-      if (!o.text) err(where, `option ${o.id} has no text`);
-      if (words(o.feedback) < 4) err(where, `option ${o.id} needs feedback that explains`);
+const RULES = {
+  crowd(c, err) {
+    if (c.sides?.length !== 2 || c.values?.some((v) => v.length !== 6)) return err("needs two sides of six people");
+    if (c.asks?.length !== 3 || c.asks.filter((a) => a.key).length !== 1) return err("needs three questions, one of them the key");
+    const yes = (a) => a.who.map((w) => [...w].filter((x) => x === "1").length);
+    for (const a of c.asks) {
+      if (a.who.some((w) => !/^[01]{6}$/.test(w))) err(`"${a.q}" needs six answers a side`);
+      const gap = Math.abs(yes(a)[0] - yes(a)[1]);
+      if (a.key && !c.sound ? gap < 3 : gap > 0)
+        err(`"${a.q}" ${a.key && !c.sound ? "should clearly differ between the sides" : "should be the same on both sides"}`);
     }
-  }
-  console.log(
-    `${game}: ${list.length} questions, ${list.filter((q) => q.sound).length} hold up, levels ${[1, 2, 3].map((l) => list.filter((q) => q.difficulty === l).length).join("/")}`,
-  );
-}
+    if (!c.means) err("needs what the shirt numbers mean");
+    if (!c.sound) {
+      // The key question must fully explain the numbers, or the answer isn't true.
+      const key = c.asks.find((a) => a.key);
+      const by = { 0: new Set(), 1: new Set() };
+      c.values.forEach((side, s) => side.forEach((v, i) => by[key.who[s][i]].add(v)));
+      if (by[0].size !== 1 || by[1].size !== 1) err("the key question doesn't explain the numbers");
+    }
+  },
+  shop(c, err) {
+    if (!(c.dials?.length >= 2 && c.dials.length <= 3)) return err("needs two or three lines");
+    for (const d of c.dials) {
+      if (!(d.set.length >= 2 && d.set.length <= 3)) err(`"${d.name}" needs two or three settings`);
+      if (d.breaks?.[0]) err(`"${d.name}" starts with the sign false`);
+    }
+  },
+  dive(c, err) {
+    if (c.sources?.length !== 3 || c.sources.filter((s) => s.key).length !== 1) err("needs three sources, one of them the key");
+    if (!Array.isArray(c.wrong) || c.wrong.some((w) => !c.post[w])) err("wrong words must be in the post");
+    if (c.sound !== (c.wrong.length === 0)) err("holds up only if no words are wrong");
+  },
+  gap(c, err) {
+    if (c.blocks?.length !== 3 || c.blocks.some((b) => !b.t || !b.s || !b.after)) err("needs three blocks, each with a suppose and an after");
+    if (c.sound !== !c.blocks.some((b) => b.needed)) err("holds up only if no block is needed");
+    for (const b of c.blocks) if (!b.after.startsWith(b.needed ? "Down it came. " : "Still standing. ")) err(`"${b.t}" has the wrong kind of after`);
+  },
+  ask(c, err) {
+    if (!(c.lines?.length >= 3 && c.lines.length <= 4)) err("needs three or four lines");
+    if (c.lines.some((l) => !!l.push === !!l.need)) err("each line either pushes or is needed");
+    if (c.sound !== !c.lines.some((l) => l.push)) err("holds up only if no line pushes");
+    if (!c.thin || !c.good || (!c.sound && !c.pushed)) err("needs the AI's replies");
+  },
+};
 
-// People good at tests guess from where an answer sits or how long it is. Neither should pay off.
-const choice = all.filter((q) => (q.options || []).length > 2 && q.options.some((o) => o.correct));
-const share = (test) => choice.filter(test).length / choice.length;
-const right = (q) => q.options.find((o) => o.correct).text.length;
-const longest = share((q) => right(q) === Math.max(...q.options.map((o) => o.text.length)));
-const shortest = share((q) => right(q) === Math.min(...q.options.map((o) => o.text.length)));
-if (longest > 0.45) err("all", `the right answer is the longest in ${Math.round(longest * 100)}% (max 45%)`);
-if (shortest > 0.45) err("all", `the right answer is the shortest in ${Math.round(shortest * 100)}% (max 45%)`);
-for (const p of [0, 1, 2, 3]) if (share((q) => q.options[p]?.correct) > 0.5) err("all", `more than half the right answers sit in place ${p + 1}`);
-console.log(`all: ${all.length} questions, right answer longest in ${Math.round(longest * 100)}%, shortest in ${Math.round(shortest * 100)}%`);
+for (const game of [...GAMES, "mix"]) {
+  const list = content[game] || [];
+  for (const c of list) {
+    const err = (m) => errors.push(`${game} ${c.id}: ${m}`);
+    if (!/^[a-z0-9-]{1,40}$/.test(c.id || "") || ids.has(c.id)) err("needs its own short id");
+    ids.add(c.id);
+    if (typeof c.sound !== "boolean") err("sound must be true or false");
+    if (!c.why) err("needs a why");
+    if (game === "mix" ? !c.claim || !GAMES.includes(c.game) : ![1, 2, 3].includes(c.difficulty))
+      err(game === "mix" ? "needs a claim and a game" : "difficulty must be 1, 2 or 3");
+    RULES[c.game || game]?.(c, err);
+  }
+  const sound = list.filter((c) => c.sound).length;
+  if (list.length < 3 || !sound || sound === list.length) errors.push(`${game}: needs at least three cases, with some that hold up and some that don't`);
+  console.log(`${game}: ${list.length} cases, ${sound} hold up`);
+}
 
 if (errors.length) {
   console.error(`\n${errors.length} problem(s):\n- ${errors.join("\n- ")}`);

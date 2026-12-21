@@ -21,7 +21,7 @@ test("links that aren't signs are refused", () => {
   assert.equal(valid.length, 18 * 36);
 });
 
-test("a round is five different new questions, easiest first, with one that holds up", () => {
+test("a set is three different new rounds, easiest first, with one that holds up", () => {
   for (let i = 0; i < 200; i++) {
     const round = pickRound(pool, {});
     assert.equal(new Set(round.map((q) => q.id)).size, ROUND);
@@ -33,11 +33,11 @@ test("a round is five different new questions, easiest first, with one that hold
   }
 });
 
-test("missed questions come back after a night, at most two a round", () => {
+test("a missed round comes back after a night, one at a time", () => {
   const seen = Object.fromEntries(["q1", "q2", "q3"].map((id) => [id, { ok: false, at: 0 }]));
   const back = (now) => pickRound(pool, seen, now).filter((q) => seen[q.id]).length;
   assert.equal(back(60 * 1000), 0);
-  for (let i = 0; i < 50; i++) assert.equal(back(DAY), 2);
+  for (let i = 0; i < 50; i++) assert.equal(back(DAY), 1);
 });
 
 test("questions get harder with right answers, and never run out", () => {
@@ -46,20 +46,19 @@ test("questions get harder with right answers, and never run out", () => {
   assert.equal(level(seen, pool), 3);
   const all = Object.fromEntries(pool.map((q, i) => [q.id, { ok: true, at: i }]));
   assert.equal(pickRound(pool, all, DAY).length, ROUND);
-  assert.equal(pickRound(pool.slice(0, 3), {}).length, 3);
+  assert.equal(pickRound(pool.slice(0, 2), {}).length, 2);
 });
 
-test("the real questions always give one or two that hold up, and never near-twins", () => {
-  const content = JSON.parse(readFileSync(new URL("../content/practice.json", import.meta.url), "utf8"));
-  const twins = ["m2-d13", "m2-d15", "m2-d24"];
-  for (const list of [...Object.values(content), Object.values(content).flat()]) {
+test("the real rounds give one in three that holds up, for each game and all together", () => {
+  const { mix, ...games } = JSON.parse(readFileSync(new URL("../content/rounds.json", import.meta.url), "utf8"));
+  for (const list of [...Object.values(games), Object.values(games).flat()]) {
     const seen = {};
-    for (let round = 0; round < 60; round++) {
-      const picked = pickRound(list, seen, round * DAY);
-      const sound = picked.filter((q) => q.sound).length;
-      assert.ok(picked.length === ROUND && sound >= 1 && sound <= 2, `${sound} hold up`);
-      assert.ok(picked.filter((q) => twins.includes(q.id)).length <= 1);
-      picked.forEach((q, i) => (seen[q.id] = { ok: i % 3 > 0, at: round * DAY }));
+    for (let day = 0; day < 40; day++) {
+      const picked = pickRound(list, seen, day * DAY);
+      assert.equal(picked.length, ROUND);
+      assert.equal(picked.filter((q) => q.sound).length, 1);
+      picked.forEach((q, i) => (seen[q.id] = { ok: i > 0, at: day * DAY }));
     }
   }
+  assert.ok(mix.some((c) => c.sound) && mix.some((c) => !c.sound));
 });

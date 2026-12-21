@@ -9,7 +9,7 @@ const GAMES = [
   ["dive", "3. How would they know?", "dive-bus"],
   ["gap", "4. What has to be true?", "gap-3"],
   ["ask", "5. Did my question pick the answer?", "ask-3"],
-  ["mix", "Level 2: no labels", "mix-7"],
+  ["mix", "Level 2: no labels", "mix-5"],
 ];
 
 export async function onRequestGet({ request, env }) {

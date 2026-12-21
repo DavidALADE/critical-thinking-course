@@ -15,7 +15,7 @@ python3 -m http.server 8080   # then open http://localhost:8080
 ## Check it
 
 ```bash
-npm run check   # quality rules for the practice questions
+npm run check   # quality rules for the practice rounds
 npm test        # practice picker, share links, score counter
 npm run e2e     # plays every game on a phone-sized screen (needs Playwright)
 ```
@@ -28,7 +28,8 @@ npm run e2e     # plays every game on a phone-sized screen (needs Playwright)
 - `js/ui.js` pieces every game shares; `js/games/` one file per game
 - `js/practice-picker.js` and `js/trap-code.js` logic with no page access, tested in Node
 - `js/store.js` progress in the browser, and the anonymous score counter
-- `content/practice.json` practice questions, grouped by the game whose question they need
+- `content/rounds.json` cases for practice and level 2, grouped by the game whose tool they use
+- `js/games/tools.js` the five tools those cases are played with
 - `functions/` the score counter and the private results page (Cloudflare Pages Functions)
 - `scripts/make-images.mjs` redraws the link picture and icon
 
@@ -37,6 +38,7 @@ npm run e2e     # plays every game on a phone-sized screen (needs Playwright)
 - The player decides before anything is revealed, and there's no single button that solves it.
 - A wrong pick explains itself and leaves the question open.
 - Each game ends with new cases and no hints. The idea is named only after it has been used.
+- Practice uses the hands, not a list of answers: ask people, stretch a sign, dive, pull blocks, fix a message.
 - Some claims hold up, so doubting everything loses.
 - Results show what was right and wrong, with the answer.
 - Nothing needs knowledge of a particular country.

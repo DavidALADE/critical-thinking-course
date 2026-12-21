@@ -120,7 +120,7 @@ const talk = (t) => {
   if (b) b.textContent = t;
 };
 document.getElementById("crowd").addEventListener("click", (e) => {
-  const b = e.target.closest(".pp");
+  const b = e.target.closest("button.pp");
   if (!b) return;
   const p = P[b.dataset.p];
   if (!onTap) return;
