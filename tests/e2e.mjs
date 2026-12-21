@@ -93,7 +93,12 @@ try {
       await page.getByRole("button", { name: i < 11 ? "Next" : "Finish", exact: true }).click();
     }
     await page.getByRole("heading", { name: heading }).waitFor();
-    await page.getByText(/You got \d+ of 12/).waitFor();
+    await page.getByLabel(/You got \d+ of 12/).waitFor();
+    await page.getByRole("link", { name: "Review your 12 answers" }).click();
+    await page.getByRole("heading", { name: "Your 12 answers" }).waitFor();
+    assert.equal(await page.locator(".answer-card").count(), 12);
+    await page.getByRole("link", { name: "Back to your results" }).last().click();
+    await page.getByRole("heading", { name: heading }).waitFor();
   }
 
   const index = await (await fetch(`http://localhost:${PORT}/content/index.json`)).json();
@@ -114,7 +119,7 @@ try {
   await page.goto(`http://localhost:${PORT}/`);
   await page.getByRole("link", { name: "Take the final check" }).waitFor();
   await takeCheck("check-end", "What changed");
-  assert.equal(await page.locator("th", { hasText: "End" }).count(), 1);
+  assert.ok(await page.locator(".meter-pair", { hasText: "End" }).count() >= 4);
   await page.screenshot({ path: "/tmp/ctc-checks.png", fullPage: true });
 
   // Thinking with AI: eight cases, answered correctly, then the finish screen.

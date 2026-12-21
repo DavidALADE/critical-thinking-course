@@ -495,33 +495,74 @@ function scoreTable(kinds) {
       el("tr", {}, el("td", { text: "Total" }), scores.map((sc) => el("td", { class: "num", text: `${sc.right} of ${sc.of}` })))));
 }
 
-function checkAnswers(kind) {
-  const c = state.checks[kind];
-  return el("details", {}, el("summary", { text: "See the answers" }),
-    checks.forms[c.form].map((item) => {
-      const a = c.answers.find((x) => x.id === item.id);
-      const right = item.options.find((o) => o.correct);
-      const mine = a ? item.options.find((o) => o.id === a.chosen) : null;
-      return el("div", { class: "card" },
-        el("p", { class: "stem", text: item.stem }),
-        el("p", { class: "small", text: `${a && a.correct ? "You got this right" : "Not quite"}. Best answer: ${right.text}` }),
-        mine && !a.correct ? el("p", { class: "small muted", text: `You chose: ${mine.text} ${mine.feedback}` }) : null,
-        el("p", { class: "small", text: right.feedback }));
-    }));
+function meter(n, of, cls = "") {
+  return el("span", { class: `meter ${cls}`, role: "img", "aria-label": `${n} of ${of}` },
+    Array.from({ length: of }, (_, i) => el("span", { class: i < n ? "on" : "" })));
 }
 
 function checkResult(kind) {
   const both = state.checks.start && state.checks.end;
   const sc = E.checkScore(state.checks[kind].answers, checks.forms[state.checks[kind].form]);
-  show(el("h1", { text: kind === "start" ? "Your starting point" : "What changed" }),
-    el("p", { text: `You got ${sc.right} of ${sc.of}.` }),
-    kind === "start"
-      ? el("p", { class: "muted", text: "This is only a starting point, so don't worry about the score. When you've unlocked the skills, you'll take a matched check with new questions and see what changed." })
-      : null,
-    scoreTable(both ? ["start", "end"] : [kind]),
-    both ? el("p", { class: "muted small", text: "The two checks use different questions, written in matched pairs, so a change reflects what you learned rather than remembered answers. With three questions per skill, treat each row as a rough guide; the total says more." }) : null,
-    checkAnswers(kind),
-    el("div", { class: "actions" }, el("a", { class: "btn", href: kind === "start" ? `#move-${launchIds()[0]}` : "#home", text: kind === "start" ? "Start skill 1" : "Back to your skills" })));
+  const startSc = both ? E.checkScore(state.checks.start.answers, checks.forms[state.checks.start.form]) : null;
+  const ids = launchIds();
+  const banner = el("section", { class: "score-banner" },
+    el("h1", { class: "hero-eyebrow", text: kind === "start" ? "Your starting point" : "What changed" }),
+    el("p", { class: "score-big", "aria-label": `You got ${sc.right} of ${sc.of}` }, String(sc.right), el("span", { text: ` / ${sc.of}` })),
+    el("p", { class: "score-note", text: kind === "start"
+      ? "That's your baseline, not a grade. When you've unlocked the skills, you'll take a matched check with new questions and see how far you've come."
+      : `You started at ${startSc ? startSc.right : "?"} of ${sc.of}. These were new questions, matched in difficulty, so the change reflects what you learned.` }));
+  const rows = el("div", { class: "skill-rows" }, ids.map((id) => {
+    const m = index.moves.find((x) => x.id === id);
+    const [glyph, cls] = MOVE_ICONS[id] || ["•", "i1"];
+    const now = sc.byMove[id] || { right: 0, of: 0 };
+    const was = startSc && startSc.byMove[id];
+    return el("div", { class: "skill-row" },
+      el("span", { class: `move-icon ${cls}`, "aria-hidden": "true", text: glyph }),
+      el("div", { class: "skill-row-name" }, el("span", { class: "label", text: `Skill ${m.number}` }), el("strong", { text: m.title })),
+      el("div", { class: "skill-row-meters" },
+        was ? el("span", { class: "meter-pair" }, el("span", { class: "small muted", text: "Start" }), meter(was.right, was.of, "faint")) : null,
+        el("span", { class: "meter-pair" }, was ? el("span", { class: "small muted", text: "End" }) : null, meter(now.right, now.of))));
+  }));
+  const next = ids.find((id) => !(state.moves[id] && state.moves[id].completedAt));
+  const nextMove = next && index.moves.find((x) => x.id === next);
+  show(banner,
+    el("h2", { text: kind === "start" ? "Where you're starting" : "Skill by skill" }),
+    rows,
+    both ? el("p", { class: "muted small", text: "With three questions per skill, treat each row as a rough guide; the total says more." }) : null,
+    kind === "start" && nextMove ? el("div", { class: "up-next" },
+      el("p", { class: "label", text: "Up next" }),
+      el("strong", { text: `Skill ${nextMove.number}: ${nextMove.title}` }),
+      el("span", { class: "small muted", text: "About 15 minutes" })) : null,
+    el("a", { class: "btn hero-btn", href: kind === "start" && nextMove ? `#move-${nextMove.id}` : "#home", text: kind === "start" && nextMove ? `Start skill ${nextMove.number}` : "Back to your skills" }),
+    el("p", { class: "center" }, el("a", { href: `#answers-${kind}`, text: `Review your ${sc.of} answers` })));
+}
+
+function answersScreen(kind) {
+  const c = state.checks && state.checks[kind];
+  if (!c) return home();
+  const items = checks.forms[c.form];
+  const strip = el("div", { class: "answer-strip" }, items.map((item, i) => {
+    const a = c.answers.find((x) => x.id === item.id);
+    return el("a", { href: `#q-${i + 1}`, class: a && a.correct ? "ok" : "miss", text: String(i + 1), "aria-label": `Question ${i + 1}: ${a && a.correct ? "right" : "not this time"}` });
+  }));
+  const cards = items.map((item, i) => {
+    const a = c.answers.find((x) => x.id === item.id);
+    const ok = a && a.correct;
+    const right = item.options.find((o) => o.correct);
+    const mine = a ? item.options.find((o) => o.id === a.chosen) : null;
+    const m = index.moves.find((x) => x.id === item.move);
+    return el("div", { class: `answer-card ${ok ? "ok" : "miss"}`, id: `q-${i + 1}` },
+      el("div", { class: "answer-top" }, el("span", { text: `Question ${i + 1}` }), el("span", { class: "answer-verdict", text: ok ? "Right" : "Not this time" })),
+      el("p", { class: "stem", text: item.stem }),
+      item.prompt ? el("p", { class: "prompt", text: item.prompt }) : null,
+      !ok && mine ? el("p", { class: "small" }, el("span", { class: "muted", text: "You chose: " }), mine.text) : null,
+      el("p", { class: "answer-key" }, el("strong", { text: "Answer: " }), right.text),
+      el("p", { class: "small muted", text: right.feedback }),
+      !ok && m ? el("p", { class: "small", text: `You'll practise this in skill ${m.number}: ${m.title}.` }) : null);
+  });
+  show(el("p", {}, el("a", { href: `#check-${kind}`, text: "← Back to your results" })),
+    el("h1", { text: `Your ${items.length} answers` }), strip, cards,
+    el("a", { class: "btn hero-btn", href: `#check-${kind}`, text: "Back to your results" }));
 }
 
 function lesson(moveId) {
@@ -683,6 +724,7 @@ function route() {
   if ((page === "" || page === "home") && !state.welcomedAt && !Object.keys(state.moves).length) return welcome();
   if (page === "check-start") return state.checks && state.checks.start ? checkResult("start") : runCheck("start");
   if (page === "check-end") return state.checks && state.checks.end ? checkResult("end") : runCheck("end");
+  if (page === "answers-start" || page === "answers-end") return answersScreen(page.slice(8));
   if (page === "ai-cases") return aiCasesScreen();
   if (page === "review") return review();
   if (page === "progress") return progress();
