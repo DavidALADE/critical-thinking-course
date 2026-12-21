@@ -115,7 +115,7 @@
       },
       {
         "id": "C",
-        "text": "\"Our pupils made more progress in English and maths than pupils at 40 of the 45 schools in our county, according to last year's official figures.\"",
+        "text": "\"Our pupils made more progress in reading and maths than pupils at 40 of the 45 schools in our city, according to last year's official figures.\"",
         "correct": true,
         "feedback": "Right. It names what is measured, the comparison, the area and the source, so you could look it up and find out if it's false. Notice that making it checkable meant choosing what \"best\" means, here pupil progress. That choice is worth stating openly."
       },
@@ -548,7 +548,7 @@
       "difficulty": 3,
       "sound": true,
       "fictional": true,
-      "stem": "\"In our survey of 1,000 UK adults in March, 31% said they had used an AI chatbot for a work task in the past month.\"",
+      "stem": "\"In our national survey of 1,000 adults in March, 31% said they had used an AI chatbot for a work task in the past month.\"",
       "prompt": "Is anything about what this claim means still unclear?",
       "options": [
         {
@@ -772,30 +772,30 @@
       "difficulty": 2,
       "sound": false,
       "fictional": true,
-      "stem": "After a team meeting: \"No one at the meeting objected to the new rota.\"",
+      "stem": "After a team meeting: \"No one at the meeting objected to the new work schedule.\"",
       "prompt": "Which follows from this?",
       "options": [
         {
           "id": "A",
-          "text": "Everyone at the meeting supports the new rota.",
+          "text": "Everyone at the meeting supports the new work schedule.",
           "correct": false,
           "feedback": "Not objecting isn't the same as supporting. People stay quiet for many reasons."
         },
         {
           "id": "B",
-          "text": "Nobody at the meeting spoke up against the new rota.",
+          "text": "Nobody at the meeting spoke up against the new work schedule.",
           "correct": true,
           "feedback": "Right. That's all the statement tells you."
         },
         {
           "id": "C",
-          "text": "The new rota is a good one.",
+          "text": "The new work schedule is a good one.",
           "correct": false,
-          "feedback": "Silence in one meeting says nothing about whether the rota works."
+          "feedback": "Silence in one meeting says nothing about whether the schedule works."
         },
         {
           "id": "D",
-          "text": "People who missed the meeting are happy with the rota.",
+          "text": "People who missed the meeting are happy with the schedule.",
           "correct": false,
           "feedback": "The statement only covers people who were there."
         }
@@ -846,7 +846,7 @@
       "difficulty": 2,
       "sound": false,
       "fictional": true,
-      "stem": "A broadband advert says: \"Our broadband is lightning fast.\"",
+      "stem": "An advert for home internet says: \"Our internet is lightning fast.\"",
       "prompt": "Rewrite the claim so that it could be checked.",
       "model": "\"Average download speed of 150 Mbps between 8pm and 10pm, measured by an independent tester across 1,000 homes in June.\"",
       "checklist": [

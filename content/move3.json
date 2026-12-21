@@ -41,7 +41,7 @@
       },
       {
         "id": "B",
-        "text": "How much did the cameras cost the council to buy and put up?",
+        "text": "How much did the cameras cost the town to buy and put up?",
         "correct": false,
         "feedback": "Cost matters for whether they were worth it, not whether they caused the fall."
       },
@@ -107,7 +107,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Ask customers at the till whether they like listening to jazz while they eat.",
+        "text": "Ask customers at the counter whether they like listening to jazz while they eat.",
         "correct": false,
         "feedback": "Liking the music doesn't show it changes what people spend."
       },
@@ -215,12 +215,12 @@
       "difficulty": 2,
       "sound": false,
       "fictional": true,
-      "stem": "A football club sacked its manager after a run of awful results. Under the new manager, results improved. Fans say the new manager is clearly better.",
+      "stem": "A sports team fired its coach after a run of awful results. Under the new coach, results improved. Fans say the new coach is clearly better.",
       "prompt": "Which other explanation is most worth worrying about?",
       "options": [
         {
           "id": "A",
-          "text": "The new manager may be paid a great deal more than the old manager was.",
+          "text": "The new coach may be paid a great deal more than the old coach was.",
           "correct": false,
           "feedback": "Pay doesn't explain the improvement in results."
         },
@@ -228,19 +228,19 @@
           "id": "B",
           "text": "Awful runs tend to end on their own; results drift back towards normal.",
           "correct": true,
-          "feedback": "Right. Clubs sack managers at the lowest point, so some recovery was likely whoever took over. Comparing with the club's usual results would help."
+          "feedback": "Right. Teams fire coaches at the lowest point, so some recovery was likely whoever took over. Comparing with the team's usual results would help."
         },
         {
           "id": "C",
-          "text": "Fans may simply like the new manager more as a person than the old one.",
+          "text": "Fans may simply like the new coach more as a person than the old one.",
           "correct": false,
-          "feedback": "Liking a manager doesn't explain the results, though it may colour how fans read them."
+          "feedback": "Liking a coach doesn't explain the results, though it may colour how fans read them."
         },
         {
           "id": "D",
           "text": "None: results improved straight after the change.",
           "correct": false,
-          "feedback": "Timing alone doesn't settle it. Managers are sacked at the low point, so results were likely to recover whoever took over."
+          "feedback": "Timing alone doesn't settle it. Coaches are fired at the low point, so results were likely to recover whoever took over."
         }
       ],
       "takeaway": "Things picked at their worst point usually get better anyway. Ask what \"normal\" looks like."
@@ -277,7 +277,7 @@
           "id": "D",
           "text": "Sick days before and after starting the app, against similar staff who didn't.",
           "correct": true,
-          "feedback": "Right. This compares people with themselves before and after, and against similar people over the same time. It still can't fully rule out that keener staff choose the app; offering it to a random half of staff would be the cleanest test."
+          "feedback": "Right. This compares people with themselves before and after, and against similar people over the same time. It still can't fully rule out that healthier or more motivated staff choose the app; offering it to a random half of staff would be the cleanest test."
         }
       ],
       "takeaway": "A good test compares like with like: the same people before and after, against similar people who didn't change.",
@@ -327,30 +327,30 @@
       "difficulty": 2,
       "sound": false,
       "fictional": true,
-      "stem": "Since a new gym opened in the town, fewer people have been visiting the local doctors' surgery. The council says the gym has improved the town's health.",
+      "stem": "Since a new gym opened in the town, fewer people have been visiting the local health clinic. The mayor says the gym has improved the town's health.",
       "prompt": "Which fact would most suggest a different explanation?",
       "options": [
         {
           "id": "A",
           "text": "The gym charges a monthly fee that many people in the town can't easily afford.",
           "correct": false,
-          "feedback": "This might limit the gym's effect, but it doesn't explain the drop in surgery visits."
+          "feedback": "This might limit the gym's effect, but it doesn't explain the drop in clinic visits."
         },
         {
           "id": "B",
           "text": "Some of the gym's members live in neighbouring towns.",
           "correct": false,
-          "feedback": "This doesn't explain fewer visits to this town's surgery."
+          "feedback": "This doesn't explain fewer visits to this town's clinic."
         },
         {
           "id": "C",
           "text": "Doctors often recommend regular exercise to their patients.",
           "correct": false,
-          "feedback": "This fits the council's explanation; it doesn't offer another."
+          "feedback": "This fits the mayor's explanation; it doesn't offer another."
         },
         {
           "id": "D",
-          "text": "The surgery started offering phone and online appointments that same month.",
+          "text": "The clinic started offering phone and online appointments that same month.",
           "correct": true,
           "feedback": "Right. If many visits moved to phone and online, in-person visits would fall with no change in health."
         }
@@ -475,14 +475,14 @@
       "difficulty": 1,
       "sound": false,
       "fictional": true,
-      "stem": "\"Students who sit at the front of the class get better marks. So sitting at the front improves your marks.\"",
+      "stem": "\"Students who sit at the front of the class get better grades. So sitting at the front improves your grades.\"",
       "prompt": "Which is the strongest other explanation?",
       "options": [
         {
           "id": "A",
           "text": "Classrooms differ in size and in how many rows of desks they have.",
           "correct": false,
-          "feedback": "True, but it doesn't explain why front-sitters get better marks."
+          "feedback": "True, but it doesn't explain why front-sitters get better grades."
         },
         {
           "id": "B",
@@ -498,9 +498,9 @@
         },
         {
           "id": "D",
-          "text": "Keener students may choose to sit at the front.",
+          "text": "More motivated students may choose to sit at the front.",
           "correct": true,
-          "feedback": "Right. Keenness could lead to both sitting at the front and getting good marks."
+          "feedback": "Right. Motivation could lead to both sitting at the front and getting good grades."
         }
       ],
       "takeaway": "Ask who chooses the \"cause\". The kind of person who chooses it may be the real explanation."
@@ -709,7 +709,7 @@
         },
         {
           "id": "B",
-          "text": "She may have paid quite a lot of money for the remedy at the chemist.",
+          "text": "She may have paid quite a lot of money for the remedy at the pharmacy.",
           "correct": false,
           "feedback": "Price doesn't explain the improvement, though it may make her want it to have worked."
         },
@@ -847,9 +847,9 @@
       "difficulty": 2,
       "sound": false,
       "fictional": true,
-      "stem": "Since a new manager arrived at a clothes shop in October, sales are up 15% on the summer.",
+      "stem": "A new manager took over a gift shop in October. Sales from October to December were 15% higher than in the three months before.",
       "prompt": "Write two other explanations for the rise.",
-      "model": "\"October to December is the Christmas shopping season, so sales usually rise. And a rival shop nearby may have closed, sending customers our way.\"",
+      "model": "\"Many people buy gifts at the end of the year, so sales usually rise then. And a rival shop nearby may have closed, sending customers our way.\"",
       "checklist": [
         "Two explanations that could cause the rise without the manager",
         "At least one about timing, such as the season, an event or the wider economy",

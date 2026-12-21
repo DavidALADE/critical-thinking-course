@@ -39,6 +39,8 @@ function load() {
   return E.emptyState();
 }
 let state = load();
+// Progress saved before skills unlocked on mastery: unlock anything already earned.
+for (const ms of Object.values(state.moves)) E.unlockIfMastered(ms);
 function save() {
   localStorage.setItem(STORE_KEY, JSON.stringify(state));
 }
@@ -322,11 +324,11 @@ function headlineId() {
 
 // A sample case on the page itself, so people try one before reading anything.
 const SAMPLE = {
-  claim: ["“Students who use our revision app score ", "20% higher", ".”"],
+  claim: ["“Students who use our study app score ", "20% higher", ".”"],
   prompt: "What's the biggest catch?",
   options: [
     { text: "The app has thousands of downloads.", correct: false, feedback: "Popularity doesn't tell you whether the app caused the higher scores." },
-    { text: "Maybe keener students chose the app.", correct: true, feedback: "Students who download a revision app were probably keener to start with. The app might have done nothing. Asking \"what else could cause this?\" is one of the skills you'll practise." },
+    { text: "Maybe more motivated students chose the app.", correct: true, feedback: "Students who download a study app were probably more motivated to start with. The app might have done nothing. Asking \"what else could cause this?\" is one of the skills you'll practise." },
     { text: "20% sounds like a lot.", correct: false, feedback: "Big or small, the number can't tell you what caused it. The catch is who chose to use the app." },
   ],
 };
@@ -354,7 +356,7 @@ function welcome() {
       result.replaceChildren(
         el("div", { class: o.correct ? "sample-fb right" : "sample-fb wrong" },
           el("strong", { text: o.correct ? "Nice. " : "Not quite. " }), o.feedback,
-          o.correct ? null : el("span", {}, " ", el("strong", { text: "The catch: " }), "keener students may have chosen the app.")),
+          o.correct ? null : el("span", {}, " ", el("strong", { text: "The catch: " }), "more motivated students may have chosen the app.")),
         cta(started ? "Back to your skills" : "Keep going: start the course"));
     });
     return b;
@@ -364,7 +366,7 @@ function welcome() {
   const hero = el("section", { class: "hero" },
     el("p", { class: "hero-eyebrow", text: "Want to think more critically?" }),
     el("h1", {}, h.lead, el("span", { class: "hero-mark", text: h.mark })),
-    el("p", { class: "hero-sub", text: "Real cases from ads, headlines, group chats and AI, with feedback on every answer. 15 minutes a day." }),
+    el("p", { class: "hero-sub", text: "Realistic cases from ads, headlines, group chats and AI, with feedback on every answer. 15 minutes a day." }),
     el("div", { class: "sample" },
       el("div", { class: "sample-top" }, el("span", { class: "sample-label", text: "Try one now" }), el("span", { class: "small muted", text: "About 20 seconds" })),
       el("p", { class: "sample-claim" }, SAMPLE.claim[0], el("mark", { text: SAMPLE.claim[1] }), SAMPLE.claim[2]),
@@ -382,7 +384,7 @@ function welcome() {
       el("span", { class: "small muted", text: m.question }));
   }));
 
-  const steps = el("div", { class: "mini-steps" }, [["Try", "A real case, cold."], ["See why", "Every answer explained."], ["Repeat", "Until it's a habit."]].map(([t, d], i) =>
+  const steps = el("div", { class: "mini-steps" }, [["Try", "A realistic case, cold."], ["See why", "Every answer explained."], ["Repeat", "Until it's a habit."]].map(([t, d], i) =>
     el("div", { class: "mini-step" }, el("span", { class: "mini-num", text: String(i + 1) }), el("strong", { text: t }), el("span", { class: "small muted", text: d }))));
 
   const sticky = el("div", { class: "sticky-cta" }, cta(ctaText));
@@ -427,7 +429,7 @@ function howItWorks() {
     el("h2", { text: "How it works" }),
     el("p", { text: "You learn by doing, the way people prepare for hard exams: try a case, see why each answer is right or wrong, and try again." }),
     el("ol", { class: "steps" },
-      step(1, "Try one cold", "A real-life case before any teaching. It isn't scored; it shows you what the skill is for."),
+      step(1, "Try one cold", "A realistic case before any teaching. It isn't scored; it shows you what the skill is for."),
       step(2, "Watch one solved", "A worked example, step by step, then a half-solved one that you finish."),
       step(3, "Practise with feedback", "Short cases. After each answer you see why every option is right or wrong. You're done when you get 4 of your last 5 right."),
       step(4, "Use it for real", "A small mission for your day, and review cases that come back over the next week so it sticks.")),
@@ -472,7 +474,7 @@ function runCheck(kind) {
   const forms = E.checkForms(state); save();
   const form = forms[kind];
   const items = checks.forms[form];
-  const answers = [];
+  const answers = E.checkDraft(state, kind, form, items);
   const title = kind === "start" ? "Starting check" : "Final check";
 
   const step = (i) => {
@@ -498,6 +500,7 @@ function runCheck(kind) {
     });
     next.addEventListener("click", () => {
       answers.push({ id: item.id, chosen: chosen.id, correct: chosen.correct === true, confidence });
+      E.saveCheckDraft(state, kind, form, answers); save();
       step(i + 1);
     });
     show(el("p", { class: "stage", text: `${title} · ${i + 1} of ${items.length}` }),
@@ -508,7 +511,7 @@ function runCheck(kind) {
         el("div", { class: "confidence", role: "group", "aria-labelledby": "conf-label" }, el("span", { id: "conf-label", class: "prompt", text: "How sure are you?" }), el("div", { class: "row" }, chips)),
         el("div", { class: "actions" }, next)));
   };
-  step(0);
+  step(answers.length);
 }
 
 function scoreTable(kinds) {
@@ -532,11 +535,11 @@ function checkResult(kind) {
   const startSc = both ? E.checkScore(state.checks.start.answers, checks.forms[state.checks.start.form]) : null;
   const ids = launchIds();
   const banner = el("section", { class: "score-banner" },
-    el("h1", { class: "hero-eyebrow", text: kind === "start" ? "Your starting point" : "What changed" }),
+    el("h1", { class: "hero-eyebrow", text: kind === "start" ? "Your starting point" : both ? "Then and now" : "Your final check" }),
     el("p", { class: "score-big", "aria-label": `You got ${sc.right} of ${sc.of}` }, String(sc.right), el("span", { text: ` / ${sc.of}` })),
     el("p", { class: "score-note", text: kind === "start"
-      ? "That's your baseline, not a grade. When you've unlocked the skills, you'll take a matched check with new questions and see how far you've come."
-      : `You started at ${startSc ? startSc.right : "?"} of ${sc.of}. These were new questions, matched in difficulty, so the change reflects what you learned.` }));
+      ? "That's your baseline, not a grade. When you've unlocked the skills, you'll take a similar check with new questions, so you can compare."
+      : `${startSc ? `You started at ${startSc.right} of ${startSc.of}. ` : ""}A score on 12 questions can move a few points by luck, and some of these are similar to cases you practised. Treat it as a hint, not proof. The real test is what you do with the next claim you meet.` }));
   const rows = el("div", { class: "skill-rows" }, ids.map((id) => {
     const m = index.moves.find((x) => x.id === id);
     const [glyph, cls] = MOVE_ICONS[id] || ["•", "i1"];
@@ -569,7 +572,9 @@ function answersScreen(kind) {
   const items = checks.forms[c.form];
   const strip = el("div", { class: "answer-strip" }, items.map((item, i) => {
     const a = c.answers.find((x) => x.id === item.id);
-    return el("a", { href: `#q-${i + 1}`, class: a && a.correct ? "ok" : "miss", text: String(i + 1), "aria-label": `Question ${i + 1}: ${a && a.correct ? "right" : "not this time"}` });
+    // Scroll rather than follow the link: a new #address would open another screen.
+    const jump = (e) => { e.preventDefault(); document.getElementById(`q-${i + 1}`).scrollIntoView(); };
+    return el("a", { href: `#q-${i + 1}`, onclick: jump, class: a && a.correct ? "ok" : "miss", text: String(i + 1), "aria-label": `Question ${i + 1}: ${a && a.correct ? "right" : "not this time"}` });
   }));
   const cards = items.map((item, i) => {
     const a = c.answers.find((x) => x.id === item.id);
@@ -595,6 +600,7 @@ function lesson(moveId) {
   const move = moves[moveId];
   if (!move) return home();
   const ms = E.moveState(state, moveId);
+  if (E.readyToResume(state, moveId)) { E.startMorePractice(ms); save(); }
   const STEPS = ["cold", "worked", "half", "practice", "mission"];
   const at = Math.max(0, STEPS.indexOf(ms.stage === "done" ? "mission" : ms.stage));
   const [glyph, cls] = MOVE_ICONS[moveId] || ["•", "i1"];
@@ -645,7 +651,7 @@ function lesson(moveId) {
         return el("span", { class: r === true ? "r" : r === false ? "w" : "" });
       }));
     return show(header,
-      el("p", { class: "small muted", text: `Practice ${ms.practiceCount + 1} · aim for ${E.MASTERY_NEEDED} right of your last ${E.MASTERY_WINDOW}` }),
+      el("p", { class: "small muted", text: ms.extra ? `Extra practice ${ms.practiceCount + 1} of ${E.EXTRA_PRACTICE}` : `Practice ${ms.practiceCount + 1} · aim for ${E.MASTERY_NEEDED} right of your last ${E.MASTERY_WINDOW}` }),
       meter,
       renderDrill(drill, { phase: "practice", requireReason: E.needsReason(ms.practiceCount), onDone: (o) => {
         logAttempt({ move, drill, correct: o.correct, confidence: o.confidence, phase: "practice", reason: o.reason }, o);
@@ -654,17 +660,17 @@ function lesson(moveId) {
   }
 
   if (ms.stage === "mission" || ms.stage === "done") {
-    const mastered = E.isMastered(ms.recent, ms.levels);
+    const mastered = !!ms.completedAt;
+    const canPractise = !!E.pickPracticeDrill(move, state);
     const tick = el("input", { type: "checkbox", id: "mission", checked: ms.missionDone || null });
     const note = el("textarea", { id: "mission-note", "aria-label": "What happened" }, ms.missionNote || "");
     const saveMission = el("button", { class: "btn", type: "button", text: "Save" });
     saveMission.addEventListener("click", () => {
       ms.missionDone = tick.checked; ms.missionNote = note.value.trim();
-      if (mastered && !ms.completedAt) ms.completedAt = Date.now();
       ms.stage = "done"; save(); location.hash = "#home";
     });
     const more = el("button", { class: "btn secondary", type: "button", text: "Practise more" });
-    more.addEventListener("click", () => { ms.practiceCount = 0; ms.stage = "practice"; save(); lesson(moveId); });
+    more.addEventListener("click", () => { E.startMorePractice(ms); save(); lesson(moveId); });
     const launch = launchIds();
     const unlockedCount = launch.filter((id) => id === moveId ? mastered : state.moves[id] && state.moves[id].completedAt).length;
     const [glyph, cls] = MOVE_ICONS[moveId] || ["•", "i1"];
@@ -674,19 +680,19 @@ function lesson(moveId) {
       el("h1", { text: move.title }),
       el("p", { class: "unlock-q", text: move.question }),
       el("div", { class: "unlock-stats" },
-        el("span", { text: `${E.MASTERY_NEEDED} of your last ${E.MASTERY_WINDOW} right` }),
+        E.isMastered(ms.recent, ms.levels) ? el("span", { text: `${E.MASTERY_NEEDED} of your last ${E.MASTERY_WINDOW} right` }) : null,
         el("span", { text: `${unlockedCount} of ${launch.length} skills unlocked` })),
       el("div", { class: "unlock-dots", "aria-hidden": "true" }, launch.map((id, i) => el("span", { class: i < unlockedCount ? "on" : "" }))),
       el("p", { class: "unlock-note", text: "Review cases come back over the next week so it sticks." }));
     return show(header,
       mastered ? badge : el("h1", { text: "Good work. Come back tomorrow" }),
-      mastered ? null : el("p", { text: "You've done 15 practice cases today. Mastery comes faster after a night's sleep: come back tomorrow and pick up where you left off." }),
+      mastered ? null : el("p", { text: "That's plenty of practice for one day. Come back tomorrow and you'll go straight into more cases. Some may be ones you've seen, which is a good test of whether they've stuck." }),
       el("h2", { text: "Your real-life mission" }),
       el("p", { text: move.mission }),
       el("div", { class: "checklist" }, el("label", { for: "mission" }, tick, "I did it")),
       el("label", { for: "mission-note" }, "What happened? ", el("span", { class: "hint", text: "One line is enough." })),
       note,
-      el("div", { class: "actions" }, saveMission, more));
+      el("div", { class: "actions" }, saveMission, canPractise ? more : null));
   }
 }
 
@@ -713,7 +719,7 @@ function progress() {
   const importBtn = el("button", { class: "btn secondary", type: "button", text: "Load this progress" });
   const msg = el("p", { "aria-live": "polite" });
   importBtn.addEventListener("click", () => {
-    try { state = E.importCode(importBox.value); save(); msg.textContent = "Progress loaded."; }
+    try { state = E.importCode(importBox.value); Object.values(state.moves).forEach((ms) => E.unlockIfMastered(ms)); save(); msg.textContent = "Progress loaded."; }
     catch (e) { msg.textContent = "That code didn't work. Check you copied all of it."; }
   });
   const reset = el("button", { class: "btn secondary", type: "button", text: "Start again from scratch" });

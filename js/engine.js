@@ -6,7 +6,10 @@ export const MAX_PRACTICE = 15;
 export const REASON_EVERY = 3;
 export const REVIEW_DAYS = [1, 3, 7];
 export const RESEEN_AFTER_DAYS = 7;
+export const REST_HOURS = 8; // "come back tomorrow": long enough for an overnight break
+export const EXTRA_PRACTICE = 5; // length of a "Practise more" round once a skill is unlocked
 const DAY = 24 * 60 * 60 * 1000;
+const REST = REST_HOURS * 60 * 60 * 1000;
 
 export const CONFIDENCE_LEVELS = [
   { value: 0.25, label: "Guessing" },
@@ -41,7 +44,29 @@ export function isMastered(recent, levels = null) {
 }
 
 export function practiceFinished(ms) {
+  if (ms.extra) return ms.practiceCount >= EXTRA_PRACTICE;
   return isMastered(ms.recent, ms.levels) || ms.practiceCount >= MAX_PRACTICE;
+}
+
+// "Practise more": a fresh round. Once a skill is unlocked it is a short extra round,
+// because the mastery test has already been passed and would end it at once.
+export function startMorePractice(ms) {
+  ms.practiceCount = 0;
+  ms.extra = !!ms.completedAt;
+  ms.stage = "practice";
+}
+
+// A skill is unlocked the moment it is mastered, whatever the learner does next.
+export function unlockIfMastered(ms, now = Date.now()) {
+  if (!ms.completedAt && isMastered(ms.recent, ms.levels)) ms.completedAt = now;
+}
+
+// Someone who hasn't mastered a skill goes straight back to practice after a break.
+export function readyToResume(state, moveId, now = Date.now()) {
+  const ms = state.moves[moveId];
+  if (!ms || ms.completedAt || !["mission", "done"].includes(ms.stage)) return false;
+  const last = Math.max(...state.attempts.filter((a) => a.move === moveId && a.phase === "practice").map((a) => a.at));
+  return Number.isFinite(last) && now - last >= REST;
 }
 
 // The learner explains their reasoning first on every third practice drill.
@@ -64,7 +89,8 @@ function lastSeen(state, drillId) {
 }
 
 // Choose the next practice drill: unseen first; after a miss, the same sub-skill;
-// otherwise the closest difficulty. Falls back to drills not seen for a week.
+// otherwise the closest difficulty. Falls back to drills not seen for a week, then to any
+// not seen since the last session, so nobody runs out of cases for days.
 export function pickPracticeDrill(move, state, now = Date.now(), rng = Math.random) {
   const ms = moveState(state, move.id);
   const pool = move.drills.filter((d) => d.role !== "review");
@@ -73,7 +99,11 @@ export function pickPracticeDrill(move, state, now = Date.now(), rng = Math.rand
     const t = lastSeen(state, d.id);
     return t !== null && now - t >= RESEEN_AFTER_DAYS * DAY;
   });
-  let candidates = unseen.length ? unseen : stale;
+  const rested = pool.filter((d) => {
+    const t = lastSeen(state, d.id);
+    return t !== null && now - t >= REST;
+  });
+  let candidates = unseen.length ? unseen : stale.length ? stale : rested;
   if (!candidates.length) return null;
 
   if (ms.lastMissedSub) {
@@ -97,6 +127,7 @@ export function recordAttempt(state, { move, drill, correct, confidence, phase, 
     ms.practiceCount += 1;
     ms.lastMissedSub = correct ? null : drill.sub;
     ms.difficulty = nextDifficulty(ms.difficulty, ms.recent);
+    unlockIfMastered(ms, now);
     scheduleReview(state, drill, move, now);
   }
   if (phase === "review") {
@@ -204,6 +235,20 @@ export function checkForms(state, random = Math.random) {
 export function recordCheck(state, kind, form, answers, now = Date.now()) {
   checkForms(state);
   state.checks[kind] = { form, answers, at: now };
+  delete state.checks.draft;
+}
+
+// Answers so far in an unfinished check, kept so a refresh doesn't lose them.
+export function checkDraft(state, kind, form, items) {
+  const d = state.checks && state.checks.draft;
+  if (!d || d.kind !== kind || d.form !== form || !Array.isArray(d.answers)) return [];
+  const inOrder = d.answers.length <= items.length && d.answers.every((a, i) => a.id === items[i].id);
+  return inOrder ? d.answers : [];
+}
+
+export function saveCheckDraft(state, kind, form, answers) {
+  checkForms(state);
+  state.checks.draft = { kind, form, answers };
 }
 
 export function checkScore(answers, items) {

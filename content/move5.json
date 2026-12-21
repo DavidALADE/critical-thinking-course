@@ -137,7 +137,7 @@
       "difficulty": 1,
       "sound": false,
       "fictional": true,
-      "stem": "A neighbour posts in the street's group chat: \"My cousin works at the council and says bin collections are moving to every two weeks.\"",
+      "stem": "A neighbour posts in the street's group chat: \"My cousin works for the city and says rubbish will only be collected every two weeks.\"",
       "prompt": "Which question matters most?",
       "options": [
         {
@@ -156,7 +156,7 @@
           "id": "C",
           "text": "Whether the cousin's job would give them a way to know.",
           "correct": true,
-          "feedback": "Right. \"Works at the council\" could mean the waste team or the library. The question is whether they'd actually know about bin plans."
+          "feedback": "Right. \"Works for the city\" could mean the waste team or the library. The question is whether they'd actually know about plans for rubbish collection."
         },
         {
           "id": "D",
@@ -286,7 +286,7 @@
       "difficulty": 2,
       "sound": false,
       "fictional": true,
-      "stem": "A well-known TV chef says on a chat show that a vitamin supplement \"really boosts your immune system\".",
+      "stem": "A well-known TV chef says on a talk show that a vitamin supplement \"really boosts your immune system\".",
       "prompt": "What's the main reason to be cautious?",
       "options": [
         {
@@ -297,7 +297,7 @@
         },
         {
           "id": "B",
-          "text": "The chat show is popular and watched by millions of people each week.",
+          "text": "The talk show is popular and watched by millions of people each week.",
           "correct": false,
           "feedback": "The size of the audience doesn't tell you whether the claim is true."
         },
@@ -361,7 +361,7 @@
       "sound": true,
       "fictional": true,
       "stem": "A study paid for by the maker of a sleep supplement found it helped people fall asleep faster. Since then, three university teams with no industry funding repeated the study and found the same.",
-      "prompt": "How much should the dairy funding worry you now?",
+      "prompt": "How much should the original funding worry you now?",
       "options": [
         {
           "id": "A",
@@ -397,7 +397,7 @@
       "difficulty": 3,
       "sound": false,
       "fictional": true,
-      "stem": "A video of a flooded city street is going round, captioned \"London this morning\".",
+      "stem": "A video of a flooded city street is going round, captioned \"Downtown this morning\".",
       "prompt": "What's the best way to check it?",
       "options": [
         {
@@ -620,7 +620,7 @@
       "difficulty": 3,
       "sound": false,
       "fictional": true,
-      "stem": "You ask an AI to summarise a 60-page council report. It says the report recommends closing two libraries. You plan to tell your neighbours.",
+      "stem": "You ask an AI to summarise a 60-page city report. It says the report recommends closing two libraries. You plan to tell your neighbours.",
       "prompt": "What should you do first?",
       "options": [
         {
@@ -643,7 +643,7 @@
         },
         {
           "id": "D",
-          "text": "Check how long the report is and when the council published it online.",
+          "text": "Check how long the report is and when the city published it online.",
           "correct": false,
           "feedback": "Length and date don't confirm what it recommends."
         }
@@ -732,7 +732,7 @@
       "difficulty": 2,
       "sound": false,
       "fictional": true,
-      "stem": "A forum post says a new law bans parking on any pavement in England from next month.",
+      "stem": "A forum post says a new national law bans electric scooters from all public roads from next month.",
       "prompt": "What's the best way to check?",
       "options": [
         {
@@ -806,12 +806,12 @@
       "difficulty": 1,
       "sound": false,
       "fictional": true,
-      "stem": "An estate agent tells you the house you're viewing will \"definitely go up in value\".",
+      "stem": "A property agent tells you the house you're viewing will \"definitely go up in value\".",
       "prompt": "What's the main reason to be cautious?",
       "options": [
         {
           "id": "A",
-          "text": "Estate agents aren't allowed to give opinions on house prices.",
+          "text": "Property agents aren't allowed to give opinions on house prices.",
           "correct": false,
           "feedback": "They can give opinions. The issue is their stake and the certainty of the claim."
         },
@@ -898,24 +898,24 @@
       "difficulty": 2,
       "sound": true,
       "fictional": true,
-      "stem": "The council's official website says the high street will be closed on Saturday for resurfacing.",
+      "stem": "The city's official website says the main street will be closed on Saturday for resurfacing.",
       "prompt": "How far should you trust this?",
       "options": [
         {
           "id": "A",
-          "text": "Trust it: the council decides closures, so it's the source that knows.",
+          "text": "Trust it: the city decides closures, so it's the source that knows.",
           "correct": true,
-          "feedback": "Right. The council is the source that makes the decision. Plans can change, but this is as good as it gets."
+          "feedback": "Right. The city is the source that makes the decision. Plans can change, but this is as good as it gets."
         },
         {
           "id": "B",
           "text": "Check with a few friends who live nearby before you believe it.",
           "correct": false,
-          "feedback": "Your friends know less about council plans than the council does."
+          "feedback": "Your friends know less about the city's plans than the city does."
         },
         {
           "id": "C",
-          "text": "Doubt it: councils often change their plans at the last minute.",
+          "text": "Doubt it: cities often change their plans at the last minute.",
           "correct": false,
           "feedback": "Plans can change, but that's a reason to look again on Friday, not to doubt the source."
         },
@@ -923,7 +923,7 @@
           "id": "D",
           "text": "Only trust it if it also appears on local social media pages.",
           "correct": false,
-          "feedback": "Social media usually repeats the council's notice. It doesn't add a check."
+          "feedback": "Social media usually repeats the city's notice. It doesn't add a check."
         }
       ],
       "takeaway": "Some sources are the source: the people who make the decision. Trust them, and check for updates.",
