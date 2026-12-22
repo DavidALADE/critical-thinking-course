@@ -1244,7 +1244,37 @@ button {
   padding: 0 20px;
 }
 #home header {
-  padding-top: 16px;
+  padding-top: 10px;
+}
+.mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+/* Sharing the course: the same pink and sign as sharing a result, but small beside the play button. */
+.mast .send {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  border: 0;
+  border-radius: 22px;
+  background: #ff7a98;
+  color: #2a0b18;
+  font-weight: 800;
+}
+.mast .send:active {
+  background: #f0607f;
+}
+.mast .send::before {
+  zoom: 0.72;
+}
+#home .sent:not(:empty) {
+  margin-top: 12px;
+}
+#home .sent .say {
+  background: #fff;
 }
 #home h1 {
   font-size: clamp(40px, 11.4vw, 72px);
@@ -1795,7 +1825,7 @@ button {
 .scr.calm .go.send:active {
   box-shadow: 0 0 0 #b5304f;
 }
-.go.send::before {
+.send::before {
   content: "";
   flex: none;
   width: 25px;

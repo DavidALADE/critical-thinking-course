@@ -3,6 +3,7 @@ import { $ } from "./ui.js";
 import { SKILLS } from "./questions.js";
 import { played, state } from "./store.js";
 import { tally } from "./score.js";
+import { sendText } from "./send.js";
 
 // A game's question is only shown after playing, because finding the question is the game.
 const GAMES = [
@@ -108,8 +109,16 @@ const after = () => `<section><h2>After the games</h2><div class="after">${[
 export default function home() {
   const screen = $("home");
   const n = doneCount();
-  screen.innerHTML = `<header><p class="nm"><strong>Think It Through</strong></p>${hero()}</header>
+  screen.innerHTML = `<header><div class="mast"><p class="nm"><strong>Think It Through</strong></p><button type="button" class="send">Share</button></div><div class="sent"></div>${hero()}</header>
     <section><h2>${n ? "Your wall" : "Five posters, five games"}</h2><p class="sub">${n ? "Each poster you’ve checked shows the question that got behind it." : "Each game gives you one question to keep. Play them in order, or start with any one."}</p>${wall()}</section>${after()}`;
+  // The course itself, for someone who has never seen it. Its own ending keeps these visits apart from friends' challenges.
+  screen.querySelector(".send").onclick = () =>
+    sendText({
+      text: "Can you tell an honest claim from a trap? These five short games train you to question adverts, posts and AI answers. Free, no sign-up.",
+      url: `${location.origin}/shared`,
+      item: "course",
+      note: (html) => (screen.querySelector(".sent").innerHTML = html),
+    });
   const first = screen.querySelector(".first");
   if (first) first.onclick = () => first.setAttribute("aria-expanded", first.classList.toggle("open"));
   document.body.style.background = getComputedStyle(screen).backgroundColor; // shows when a phone scrolls past the edge

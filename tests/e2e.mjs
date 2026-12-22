@@ -659,6 +659,10 @@ try {
     ]) {
       const v = await visitor({ saved });
       await v.look(`home-${to.slice(1)}`);
+      await v.tap(/^Share$/);
+      await v.sees("Copied.");
+      assert.match(await v.page.evaluate(() => navigator.clipboard.readText()), /^Can you tell an honest claim from a trap\? .* http[^ ]*\/shared$/);
+      assert.deepEqual(v.sent.map((s) => [s.source, s.item]), [["share", "course"]]);
       await v.page.locator("#home .go").first().click();
       assert.equal(await v.screen(), to);
       await v.close();
@@ -715,6 +719,7 @@ try {
       ["x", "", "x", "home"],
       ["TikTok/", "", "tiktok", "home"],
       ["friend", "shop", "friend", "shop"],
+      ["shared", "", "shared", "home"],
       ["?from=ad-ai", "", "ad-ai", "home"],
       ["x?fbclid=abc", "", "x", "home"],
       ["", "", null, "home"],

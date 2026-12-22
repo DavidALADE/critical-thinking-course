@@ -4,6 +4,9 @@ import { foldVisits } from "../db/fold.js";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const pct = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "–");
 
+// Links the course makes itself. The rest are endings we chose when posting.
+const LINKS = { shared: "The homepage’s share button", friend: "A friend’s challenge, score or sign" };
+
 // Each game, with the item recorded when someone answers its last case.
 const GAMES = [
   ["crowd", "1. What else is different?", "crowd-tea"],
@@ -93,14 +96,15 @@ export async function onRequestGet({ request, env }) {
 <p class="muted">End a link with /linkedin (or any short name) before you post it, and it gets its own row here.</p>
 <table><tr><th>Link</th><th>Visits</th><th>Finished a game</th></tr>${
     about("from")
-      .map((v) => `<tr><td>${esc(v.name)}</td><td>${v.n}</td><td>${pct(finishers.find((f) => f.name === v.name)?.n || 0, v.n)}</td></tr>`)
+      .map((v) => `<tr><td>${esc(LINKS[v.name] ?? v.name)}</td><td>${v.n}</td><td>${pct(finishers.find((f) => f.name === v.name)?.n || 0, v.n)}</td></tr>`)
       .join("") || `<tr><td colspan="3" class="muted">None yet.</td></tr>`
   }</table>
 <h2>Games</h2>
 <p class="muted">"Right alone" is the share of no-hint cases answered correctly. Someone who replays a game is counted again.</p>
 <table><tr><th>Game</th><th>Started</th><th>Finished</th><th>Finish rate</th><th>Right alone</th></tr>${GAMES.map(gameRow).join("")}</table>
 <h2>Sharing</h2>
-<table><tr><th>Signs sent</th><th>Real claims shared</th><th>Scores shared</th><th>Challenges sent</th><th>Game results shared</th><th>Friends who played</th><th>Friends who got it right</th></tr><tr><td>${count("share", "trap")}</td><td>${count("share", "wild")}</td><td>${count("share", "score")}</td><td>${count("share", "cases")}</td><td>${count("share", "game")}</td><td>${friends.n}</td><td>${pct(friends.r, friends.n)}</td></tr></table>
+<p class="muted">Visits these bring are under "Which link they came from".</p>
+<table><tr><th>Course shared from the homepage</th><th>Signs sent</th><th>Real claims shared</th><th>Scores shared</th><th>Challenges sent</th><th>Game results shared</th><th>Friends who played</th><th>Friends who got it right</th></tr><tr><td>${count("share", "course")}</td><td>${count("share", "trap")}</td><td>${count("share", "wild")}</td><td>${count("share", "score")}</td><td>${count("share", "cases")}</td><td>${count("share", "game")}</td><td>${friends.n}</td><td>${pct(friends.r, friends.n)}</td></tr></table>
 <h2>Checks (first version of the course)</h2>
 <table><tr><th></th><th>Finished</th><th>Average score</th></tr>${row("Starting check", by.start)}${row("Final check", by.end)}</table>
 <h2>Before and after (people who did both)</h2>
