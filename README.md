@@ -28,7 +28,7 @@ npm run e2e     # plays every game on a phone-sized screen (needs Playwright)
 - `js/ui.js` pieces every game shares; `js/games/` one file per game
 - `js/practice-picker.js`, `js/trap-code.js` and `js/score.js` logic with no page access, tested in Node
 - `js/store.js` progress in the browser, and the anonymous score counter
-- `content/rounds.json` cases for practice and level 2, grouped by the game whose tool they use (level 2 is played five at a time, in order)
+- `content/rounds.json` cases for practice and level 2, grouped by the game whose question they need (level 2 is played five at a time, in order)
 - `js/games/tools.js` the five tools those cases are played with
 - `functions/` the score counter and the private results page (Cloudflare Pages Functions)
 - `scripts/make-images.mjs` redraws the link picture and icon

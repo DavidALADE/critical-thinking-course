@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import { mkdirSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { encode } from "../js/trap-code.js";
+import { SKILLS } from "../js/questions.js";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -19,8 +20,6 @@ const errors = [];
 const content = JSON.parse(readFileSync(new URL("../content/rounds.json", import.meta.url), "utf8"));
 const cases = Object.values(content).flat();
 const browser = await chromium.launch();
-
-const TOOL_NAMES = { crowd: "Ask the people", shop: "Stretch the words", dive: "Dive to the source", gap: "Pull out the blocks", ask: "Fix the message" };
 
 // Which case is on screen.
 async function current(v, game) {
@@ -192,16 +191,19 @@ try {
       for (let k = 0; k < n; k++) await page.click(`[data-l="${i}"]`);
     await taps("Ask the AI", "on my own", "pushes", "Next q", "fair", "Next q", "pushes", "See how");
     await taps("What did I", "Level 2");
+    await sees("You have five questions now");
+    await look("mix-intro");
+    await tap("Show me a claim");
 
     for (const [n, c] of content.mix.slice(0, 5).entries()) {
       await sees(`Case ${n + 1} of 5`);
       await look(`mix-${n}`);
-      await tap(TOOL_NAMES[c.game]);
+      await tap(SKILLS[c.game].question);
       await solve(v, c);
       await look(`mix-${n}-after`);
       await tap(/Next case|See how/);
     }
-    await sees("You picked the right tool 5 of 5 times");
+    await sees("You asked the right question 5 of 5 times");
     await look("mix-end");
     // Ten from the games and five from level 2, all right first time.
     const score = await page.evaluate(() => JSON.parse(localStorage.getItem("tit.v2")).score);
@@ -238,18 +240,64 @@ try {
     }
   });
 
+  await play("level 2 points anyone who skipped games to the next one, without giving its question away", async () => {
+    const { crowd, dive } = allPlayed.games;
+    const v = await visitor({ hash: "mix", saved: { "tit.v2": { ...allPlayed, games: { crowd, dive } } } });
+    await v.sees("You have 2 of the 5 questions");
+    await v.sees(SKILLS.dive.question);
+    await v.look("mix-early");
+    assert.equal(await v.page.locator("#mix", { hasText: SKILLS.shop.question }).count(), 0);
+    await v.tap("Play game 2");
+    await v.sees("Up to 70% off");
+    await v.page.goBack();
+    await v.tap("Start level 2 anyway");
+    await v.sees("Case 1 of 5");
+    await v.close();
+  });
+
+  await play("the questions page keeps what you've earned and explains it", async () => {
+    const { crowd } = allPlayed.games;
+    const v = await visitor({ hash: "home", saved: { "tit.v2": { ...allPlayed, games: { crowd } } } });
+    await v.page.click('#home a[href="#questions"]');
+    await v.sees("You have 1 of the 5 questions");
+    assert.equal(await v.page.locator("#questions", { hasText: SKILLS.gap.question }).count(), 0);
+    await v.page.click("#questions summary");
+    await v.sees("confounder");
+    await v.look("questions-open");
+    await v.page.click('#questions a[href="#practice-crowd"]');
+    await v.sees("Round 1 of 3");
+    await v.close();
+  });
+
+  await play("level 2 explains a missed question again and offers practice on it", async () => {
+    const v = await visitor({ hash: "mix", saved: { "tit.v2": { ...allPlayed, games: { ...allPlayed.games, mix: { solo: [], at: 1 } } } } });
+    for (const [n, c] of content.mix.slice(5, 10).entries()) {
+      await v.sees(`Case ${n + 1} of 5`);
+      if (!n) await v.tap(SKILLS.dive.question);
+      await v.tap(SKILLS[c.game].question);
+      await solve(v, c);
+      await v.tap(/Next case|See how/);
+    }
+    await v.sees("You asked the right question 4 of 5 times");
+    await v.sees("Work on next");
+    await v.look("mix-work");
+    await v.tap(`Practise “${SKILLS[content.mix[5].game].question}”`);
+    await v.sees("Round 1 of 3");
+    await v.close();
+  });
+
   await play("level 2 carries on with five new cases each time", async () => {
     const v = await visitor({ hash: "mix", saved: { "tit.v2": { ...allPlayed, games: { ...allPlayed.games, mix: { solo: [], at: 1 } } } } });
     for (const [n, c] of content.mix.slice(5).entries()) {
       await v.sees(`Case ${(n % 5) + 1} of 5`);
       await v.sees(c.claim);
       await v.look(c.id);
-      await v.tap(TOOL_NAMES[c.game]);
+      await v.tap(SKILLS[c.game].question);
       await solve(v, c, (step) => v.look(`${c.id}-${step}`));
       await v.look(`${c.id}-after`);
       await v.tap(/Next case|See how/);
       if (n % 5 < 4) continue;
-      await v.sees("You picked the right tool 5 of 5 times");
+      await v.sees("You asked the right question 5 of 5 times");
       if (n < content.mix.length - 6) await v.tap("Play five more");
     }
     assert.equal(await v.page.locator("button:visible", { hasText: "Play five more" }).count(), 0);
@@ -510,7 +558,22 @@ try {
       [320, 568],
       [1280, 760],
     ])
-      for (const hash of ["home", "crowd", "shop", "dive", "gap", "ask", "mix", "practice", "trap", "share", "wild", "about", "t=" + encode([1, 2, 1])]) {
+      for (const hash of [
+        "home",
+        "crowd",
+        "shop",
+        "dive",
+        "gap",
+        "ask",
+        "mix",
+        "practice",
+        "questions",
+        "trap",
+        "share",
+        "wild",
+        "about",
+        "t=" + encode([1, 2, 1]),
+      ]) {
         const v = await visitor({ hash, width, height, saved: { "tit.v2": allPlayed } });
         await v.page.waitForTimeout(150);
         await v.look(hash.replace(/=.*/, "-link"));

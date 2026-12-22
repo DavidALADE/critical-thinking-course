@@ -1,5 +1,6 @@
 // The five hands-on tools: one short round of what each game teaches. A tool draws one case on its
-// game's screen and calls end(ok, message) once. `ok` means the first full attempt was right.
+// game's screen, under the question it answers, and calls end(ok, message) once. `ok` means the first full attempt was right.
+import { SKILLS } from "../questions.js";
 import { cancelLater, esc, fig, frame, later, LEO, next, PRIYA, say, see, stage } from "../ui.js";
 
 const RIGHT = "✓ Right.";
@@ -7,7 +8,9 @@ const RIGHT = "✓ Right.";
 function open(game, where) {
   cancelLater();
   stage(game);
-  return frame(game, where);
+  const parts = frame(game, where);
+  parts[0].insertAdjacentHTML("beforebegin", `<p class="asking">${SKILLS[game].question}<small>${SKILLS[game].name}</small></p>`);
+  return parts;
 }
 
 function buttons(box, title, list) {

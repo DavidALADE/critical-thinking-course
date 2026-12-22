@@ -1,5 +1,6 @@
 // Shows one screen at a time, chosen by the part of the address after "#".
 import { $, cancelLater, go, stage } from "./ui.js";
+import { GAMES, SKILLS } from "./questions.js";
 import { clearProgress } from "./store.js";
 import crowd from "./games/crowd.js";
 import shop from "./games/shop.js";
@@ -7,7 +8,8 @@ import dive from "./games/dive.js";
 import gap from "./games/gap.js";
 import askAi from "./games/ask-ai.js";
 import mix from "./games/mix.js";
-import practice, { GAMES } from "./games/practice.js";
+import practice from "./games/practice.js";
+import questions from "./games/questions.js";
 import trap, { fromFriend } from "./games/trap.js";
 import home from "./home.js";
 import share from "./games/share.js";
@@ -16,13 +18,14 @@ import score from "./games/score.js";
 
 // Each screen: its title and what builds it.
 const SCREENS = {
-  crowd: ["What else is different?", crowd],
-  shop: ["What’s the least this could mean?", shop],
-  dive: ["How would they know?", dive],
-  gap: ["What has to be true?", gap],
-  ask: ["Did my question pick the answer?", askAi],
-  mix: ["No labels", mix],
+  crowd: [SKILLS.crowd.question, crowd],
+  shop: [SKILLS.shop.question, shop],
+  dive: [SKILLS.dive.question, dive],
+  gap: [SKILLS.gap.question, gap],
+  ask: [SKILLS.ask.question, askAi],
+  mix: ["Level 2", mix],
   practice: ["Practice", practice],
+  questions: ["Your questions", questions],
   trap: ["Trap or straight?", trap],
   share: ["Share with a friend", share],
   wild: ["Caught in the wild", wild],

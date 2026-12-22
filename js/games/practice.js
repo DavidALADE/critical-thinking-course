@@ -1,12 +1,12 @@
-// Practice: three quick rounds with the tool a game teaches, or mixed across the games played.
+// Practice: three quick rounds with the question a game teaches, or mixed across the games played.
 import { esc, frame, fromTop, go, next, stage, textButton } from "../ui.js";
+import { GAMES, reminder } from "../questions.js";
 import { played, report, save, scoreFirstTry, state } from "../store.js";
 import { loadRounds } from "../content.js";
 import { pickRound } from "../practice-picker.js";
 import { TOOLS } from "./tools.js";
 import { scoreStrip } from "./score.js";
 
-export const GAMES = ["crowd", "shop", "dive", "gap", "ask"];
 const claimOf = (c) => c.claim || (c.post ? `“${c.post.join(" ")}”` : c.plan || `${c.who}’s message`);
 
 export default async function practice(game) {
@@ -26,7 +26,9 @@ function play(round, i, said, set) {
     report({ source: "practice", item: c.id, chosen: ok ? "A" : "B", correct: ok });
     const all = [...said, ok];
     const last = i === round.length - 1;
-    next(foot, message, last ? "See how I did" : "Next round", () => (last ? done(round, all, set) : play(round, i + 1, all, set)));
+    next(foot, message + (ok ? "" : reminder(c.game, c.sound)), last ? "See how I did" : "Next round", () =>
+      last ? done(round, all, set) : play(round, i + 1, all, set),
+    );
   });
 }
 
@@ -47,6 +49,7 @@ function done(round, said, { game, pool }) {
   next(foot, more ? "" : "<p>You’ve played every round here. You can go again to make it stick.</p>", more ? "Play three more" : "Play them again", () =>
     practice(game),
   );
+  foot.append(textButton("Look back at your questions", () => go("questions")));
   foot.append(textButton("Back to the homepage", () => go("home")));
   fromTop();
 }
