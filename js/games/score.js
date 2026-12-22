@@ -1,9 +1,9 @@
 // The score page, and the short version shown after a practice set.
-import { cancelLater, frame, fromTop, go, next, stage, textButton } from "../ui.js";
+import { cancelLater, frame, fromTop, go, next, stage } from "../ui.js";
 import { played, state } from "../store.js";
 import { shareText, tally, TOTAL } from "../score.js";
 import { duration } from "../timer.js";
-import { sendText } from "../send.js";
+import { gameUrl, shareButton } from "../send.js";
 import { SURE } from "./tools.js";
 
 const KINDS = [
@@ -76,10 +76,7 @@ export default function score() {
         : ""
     }
     <details><summary>How the score works</summary><p>Only your first try at each case counts, so replaying one won’t change your score. A trap is caught when you find what’s wrong with it. An honest one is trusted when you leave it as it is.</p><p>A few cases have only two answers, so luck plays a part. The more you play, the more the numbers mean. You’ve met ${list.length} of ${TOTAL} cases.</p><p>Your time is how long you spend deciding in practice and level 2. It stops when you leave the page, and it never changes your score.</p><p>How sure you were doesn’t change your score either. If you knock down a tower by pulling a block it needed, you’ve already found out, so you aren’t asked.</p></details>`;
-  const footer = (note = "") => {
-    next(foot, note, "Play more", playOn);
-    foot.append(textButton("Challenge a friend with my score", () => sendText({ text: shareText(t), url: location.origin + location.pathname, item: "score", footer })));
-  };
-  footer();
+  body.querySelector(".kind.honest").after(shareButton({ hint: "Send them your score. See if they do better.", text: shareText(t), url: gameUrl(), item: "score" }));
+  next(foot, "", "Play more", playOn);
   fromTop();
 }

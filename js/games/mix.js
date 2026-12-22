@@ -4,6 +4,7 @@ import { GAMES, SKILLS, reminder } from "../questions.js";
 import { finish, played, report, scoreFirstTry, started, state } from "../store.js";
 import { loadRounds } from "../content.js";
 import { duration, startClock, stopClock } from "../timer.js";
+import { gameUrl, shareButton } from "../send.js";
 import { TOOLS } from "./tools.js";
 import { scoreStrip } from "./score.js";
 
@@ -112,8 +113,9 @@ function profile({ list, total }, said) {
   );
   stage("mix");
   const [body, , foot] = frame("mix", "How you did");
+  const time = duration(said.reduce((t, s) => t + s.secs, 0));
   const mark = (ok, word) => `<b class="${ok ? "yes" : "no"}">${ok ? "✓" : "✗"} ${word}</b>`;
-  body.innerHTML = `<h1 class="got">You asked the right question ${said.filter((s) => s.asked).length} of ${list.length} times</h1><p class="took">You took ${duration(said.reduce((t, s) => t + s.secs, 0))}.</p><div class="prof">${list
+  body.innerHTML = `<h1 class="got">You asked the right question ${said.filter((s) => s.asked).length} of ${list.length} times</h1><p class="took">You took ${time}.</p><div class="prof">${list
     .map(
       (c, i) =>
         `<div><i style="background:${ASK[GAMES.indexOf(c.game)][1]}"></i><span>${SKILLS[c.game].question}<small>${SKILLS[c.game].name}</small></span><span class="marks">${mark(said[i].asked, "Asked")}${mark(said[i].ok, "Solved")}</span></div>`,
@@ -121,10 +123,17 @@ function profile({ list, total }, said) {
     .join(
       "",
     )}</div>${scoreStrip()}<p class="hint gap">“Asked” means you chose this question first time. “Solved” means you got the case right first time. It’s only five cases, so treat it as a hint and not a verdict.</p>`;
-  if (state.mixSets * SET < total) {
-    next(foot, "", "Play five more", mix);
-    foot.append(textButton("Share something with a friend", () => go("share")));
-  } else next(foot, "", "Share something with a friend", () => go("share"));
+  body.querySelector(".took").after(
+    shareButton({
+      hint: "Send them your result. See if they do better.",
+      text: `I got ${said.filter((s) => s.ok).length} of ${list.length} rounds right in level 2 of this critical thinking game, in ${time}. How will you do?`,
+      url: gameUrl(),
+      item: "game",
+    }),
+  );
+  if (state.mixSets * SET < total) next(foot, "", "Play five more", mix);
+  else next(foot, "", "Play quick rounds", () => go("practice"));
+  foot.append(textButton("Share something else with a friend", () => go("share")));
   fromTop();
   // One thing to work on: the first question they missed, or the first case that went wrong.
   const miss = [said.findIndex((s) => !s.asked), said.findIndex((s) => !s.ok)].find((i) => i >= 0);

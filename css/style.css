@@ -1776,6 +1776,40 @@ button {
   transform: translateY(7px);
   box-shadow: 0 0 0 #c77d00;
 }
+/* Sharing a result: the pink of the first poster, so it never looks like the yellow "carry on" button. */
+.sendbox {
+  margin: 14px 0 20px;
+  text-align: center;
+}
+.foot .sendbox {
+  margin: 16px 0 6px;
+}
+.scr.calm .go.send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  background: #ff7a98;
+  box-shadow: 0 7px 0 #b5304f;
+}
+.scr.calm .go.send:active {
+  box-shadow: 0 0 0 #b5304f;
+}
+.go.send::before {
+  content: "";
+  flex: none;
+  width: 25px;
+  height: 27px;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 27" fill="none" stroke="%232a0b18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 17V2.5M7 7.5l5.5-5.5L18 7.5M7 11.5H3V25h19V11.5h-4"/></svg>');
+}
+.sent {
+  margin-top: 6px;
+  text-wrap: balance;
+  font-size: 16px;
+}
+.sent p {
+  margin: 0;
+}
 .scr.calm .idea {
   background: #eaeee5;
 }

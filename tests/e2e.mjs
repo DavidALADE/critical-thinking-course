@@ -169,6 +169,10 @@ try {
     await people(0, 1, 2, 3, 4);
     await taps("Ask the rest", /^Yes$/);
     await look("crowd-end");
+    await tap("Challenge a friend");
+    await sees("Copied.");
+    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^I just played this critical thinking game\. .* How will you do\? http.*\?from=friend#crowd$/);
+    assert.ok(sent.some((s) => s.source === "share" && s.item === "game"));
     await tap("What did I");
     await sees("confounder");
     await look("crowd-learned");
@@ -179,6 +183,10 @@ try {
     for (const i of [0, 1]) await page.click(`[data-i="${i}"][data-v="1"]`);
     await taps("Up to", "on my own", "Almost nothing", "Next sign", /^\$8$/, "Next sign", "maybe a lot more", "See how");
     await sees("You got 3 of 3 right");
+    await look("shop-end");
+    await tap("Challenge a friend");
+    await sees("Copied.");
+    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^I got 3 of 3 rounds right in this critical thinking game\. How will you do\? http.*\?from=friend#shop$/);
     await taps("What did I", "Next: help a friend");
 
     await tap("Let me check");
@@ -229,7 +237,7 @@ try {
     // Ten from the games and five from level 2, all right first time.
     const score = await page.evaluate(() => JSON.parse(localStorage.getItem("tit.v2")).score);
     assert.deepEqual([score.length, score.filter((c) => c.ok).length, new Set(score.map((c) => c.id)).size], [15, 15, 15]);
-    await tap("Share something");
+    await tap("Share something else");
     await look("share");
 
     await page.goto(URL_ + "#home");
@@ -450,7 +458,7 @@ try {
     await v.sees("Which way do you lean?");
     await v.tap("Challenge a friend");
     await v.sees("Copied.");
-    assert.match(await v.page.evaluate(() => navigator.clipboard.readText()), /^In this critical thinking game, I caught 1 of 2 traps and I trusted the honest claim\. Can you beat that\? http/);
+    assert.match(await v.page.evaluate(() => navigator.clipboard.readText()), /^In this critical thinking game, I caught 1 of 2 traps and I trusted the honest claim\. Can you beat that\? http.*\?from=friend$/);
     assert.ok(v.sent.some((s) => s.source === "share" && s.item === "score"));
     await v.close();
   });
@@ -499,7 +507,7 @@ try {
     assert.ok(secs[0] >= 1 && secs[0] < 4, `the first case took ${secs[0]}`);
     await v.sees(/^You took \d+ seconds\.$/);
     await v.look("practice-time");
-    await v.tap("Challenge a friend with these 3");
+    await v.tap("Challenge a friend");
     await v.sees("Copied.");
     const message = await v.page.evaluate(() => navigator.clipboard.readText());
     assert.match(message, /^I got 3 of 3 rounds right in this critical thinking game, in \d+ seconds\. Same 3 rounds/);

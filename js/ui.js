@@ -2,6 +2,7 @@
 import { state, finish, played, report, scoreFirstTry } from "./store.js";
 import { reached } from "./visit.js";
 import { GAMES, SKILLS } from "./questions.js";
+import { gameUrl, shareButton } from "./send.js";
 
 export const $ = (id) => document.getElementById(id);
 export const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -109,8 +110,8 @@ export const frame = (id, where) => {
   scrollTo(0, 0);
   return [$(id).querySelector(".body"), $(id).querySelector(".mid"), $(id).querySelector(".foot>div")];
 };
-// The end of a game hands over its question.
-export function endCard(box, how, to, label) {
+// The end of a game hands over its question. `did` opens the message to a friend.
+export function endCard(box, how, to, label, did = "I just played this critical thinking game. It takes about three minutes.") {
   const id = document.querySelector(".scr.on").id;
   next(
     box,
@@ -119,6 +120,7 @@ export function endCard(box, how, to, label) {
     () => learned(to, label),
     "end",
   );
+  box.append(shareButton({ hint: "Send them this game. See if they do better.", text: `${did} How will you do?`, url: gameUrl("#" + id), item: "game" }));
   box.append(textButton("Back to the homepage", () => go("home")));
 }
 
@@ -163,7 +165,7 @@ export function results(id, list, said, how, to, label, again) {
       return `<li class="${ok ? "" : "x"}"><i aria-label="${ok ? "Right" : "Wrong"}">${ok ? "✓" : "✗"}</i><b>${r[5] || r[0]}</b><span>${ok ? `You said: ${r[2][said[i]]}` : `You said: ${r[2][said[i]]}<br><b>Answer: ${r[2][r[3]]}</b>`}</span></li>`;
     })
     .join("")}</ul><div style="height:16px"></div>`;
-  endCard(f, how, to, label);
+  endCard(f, how, to, label, `I got ${n} of ${list.length} rounds right in this critical thinking game.`);
   if (n < 2) {
     const g = f.querySelector(".go"),
       t = f.querySelector(".txt");
