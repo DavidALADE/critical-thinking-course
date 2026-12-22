@@ -71,7 +71,7 @@ function hero() {
   if (!n) {
     const [front, title, text] = OPENERS[opener];
     return `<h1>Critical thinking is a skill. Practise it here.</h1>
-      <p class="lead">Adverts, posts and AI answers all want you to believe them. Five short games teach you what to ask first.</p>
+      <p class="lead">Adverts, posts and AI answers all want you to believe them. Five short games teach you what to ask before you do.</p>
       <button type="button" class="poster first" aria-expanded="false"><span class="under"><b class="big">${title}</b>${text} Now try the five below.</span><span class="paper"><span class="big">${front}</span><small>Tap to look behind it</small></span></button>${startButton()}
       <p class="facts">For beginners. Free, no sign‑up, about three minutes a game.</p>`;
   }
