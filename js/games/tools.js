@@ -1,7 +1,12 @@
 // The five hands-on tools: one short round of what each game teaches. A tool draws one case on its
-// game's screen, under the question it answers, and calls end(ok, message) once. `ok` means the first full attempt was right.
+// game's screen, under the question it answers, and calls end(ok, message, foot, sure) once. `ok` means the first full attempt was right,
+// and `sure` is how sure they said they were of it.
 import { SKILLS } from "../questions.js";
 import { cancelLater, esc, fig, frame, later, LEO, next, PRIYA, say, see, stage } from "../ui.js";
+
+// From least to most sure. The score page needs them in this order.
+export const SURE = ["I’m guessing", "Fairly sure", "Certain"];
+export const CERTAIN = 2;
 
 const RIGHT = "✓ Right.";
 
@@ -25,6 +30,9 @@ function buttons(box, title, list) {
   }
   see(box);
 }
+
+// Asked after they commit and before anything is revealed. Changing something on screen takes the question away.
+const howSure = (foot, then) => buttons(foot, "How sure are you?", SURE.map((label, i) => [label, () => then(i)]));
 
 /* ---------- ask the crowd: two questions, then decide ---------- */
 const HAIR = ["#4b1c14", "#7c4527", "#b87446", "#e9b98f"];
@@ -70,63 +78,83 @@ function askCrowd(c, where, end) {
   };
   const decide = () =>
     buttons(foot, "So what’s behind the difference?", [
-      [c.sound ? "It looks like a fair claim" : "The claim looks fair", () => settle(true)],
-      ["Something else about them", () => settle(false)],
+      [c.sound ? "It looks like a fair claim" : "The claim looks fair", () => howSure(foot, (sure) => settle(true, sure))],
+      ["Something else about them", () => howSure(foot, (sure) => settle(false, sure))],
     ]);
-  const settle = (fair) => {
+  const settle = (fair, sure) => {
     const key = c.asks.find((a) => a.key);
     const ok = fair === c.sound;
     draw(key);
-    end(ok, `<p><strong>${ok ? RIGHT : "✗ Not this time."}</strong> ${asked.includes(key) ? "" : `The question to ask was “${key.q}” `}${c.why}</p>`, foot);
+    end(ok, `<p><strong>${ok ? RIGHT : "✗ Not this time."}</strong> ${asked.includes(key) ? "" : `The question to ask was “${key.q}” `}${c.why}</p>`, foot, sure);
   };
   draw();
   choose();
 }
 
-/* ---------- stretch the sign: get away with as much as the words allow ---------- */
-function stretchSign(c, where, end) {
-  const [body, , foot] = open("shop", where);
-  const at = c.dials.map(() => 0);
-  // The worst setting that still keeps the sign true.
-  const worst = c.dials.map((d) =>
-    d.set
-      .map((_, i) => i)
-      .filter((i) => !(d.breaks && d.breaks[i]))
-      .at(-1),
-  );
-  let tries = 0;
-  const broken = () => c.dials.findIndex((d, i) => d.breaks && d.breaks[at[i]]);
-  const draw = () => {
-    const b = broken();
-    body.innerHTML = `<div class="sign ${b < 0 ? "" : "off"}"><h1 class="big">${esc(c.claim)}</h1></div>
-      <p class="lamp" role="status">${b < 0 ? "Sign is true." : `Sign is false. ${c.dials[b].breaks[at[b]]}`}</p>
-      <p class="job tight">You run this place and you’re sneaky. <strong>Make every line as bad for the customer as you can, but keep the sign true.</strong></p>
-      <div class="good">${c.dials.map((d, i) => `<div class="dial"><b>${d.name}</b><div role="group" aria-label="${d.name}">${d.set.map((s, k) => `<button type="button" data-i="${i}" data-k="${k}" aria-pressed="${at[i] === k}">${s}</button>`).join("")}</div></div>`).join("")}</div>`;
-  };
-  const footer = (note = "") => next(foot, note, "That’s the worst I can do", check);
-  const check = () => {
-    tries++;
-    const b = broken();
-    if (b >= 0) return footer(say("The sign is false now, so you’d be caught. Change that line back."));
-    const soft = at.findIndex((v, i) => v < worst[i]);
-    if (soft >= 0) return footer(say(`You’re being too kind. Look at “${c.dials[soft].name}”.`));
-    body.onclick = null;
-    body.querySelectorAll(".dial button").forEach((x) => (x.disabled = true));
-    body.querySelectorAll(".lamp, .job").forEach((x) => (x.hidden = true));
-    const ok = tries === 1;
-    end(ok, `<p><strong>${ok ? "✓ Got it first time." : "Got there."}</strong> ${c.why}</p>`, foot);
+/* ---------- choices on several lines, used by the sign and the message ---------- */
+// Every line starts with nothing picked, so doing nothing is never the answer.
+const unpicked = (list) => list.map(() => -1);
+const lines = (list, at, { locked, note = () => "" } = {}) =>
+  `<div class="good">${list
+    .map(
+      ({ name, set }, i) =>
+        `<div class="dial"><b>${name}</b><div role="group" aria-label="${name.replace(/<[^>]+>/g, "")}">${set.map((s, k) => `<button type="button" data-i="${i}" data-k="${k}" aria-pressed="${at[i] === k}" ${locked ? "disabled" : ""}>${s}</button>`).join("")}</div>${note(i)}</div>`,
+    )
+    .join("")}</div>`;
+
+// Redraws after each pick, and shows the button once every line has one.
+function pickLines(body, foot, at, draw, footer) {
+  const update = () => {
+    draw();
+    const left = at.filter((k) => k < 0).length;
+    if (!left) return footer();
+    foot.innerHTML = `<p class="say" role="status" style="margin:0!important">${left === at.length ? "Pick one on every line." : `${left} more line${left === 1 ? "" : "s"} to go.`}</p>`;
+    see(foot);
   };
   body.onclick = (e) => {
     const b = e.target.closest("[data-k]");
     if (!b) return;
     const { i, k } = b.dataset;
     at[i] = +k;
-    draw();
-    footer();
+    update();
     body.querySelector(`[data-i="${i}"][data-k="${k}"]`).focus({ preventScroll: true });
   };
-  draw();
-  footer();
+  update();
+}
+
+/* ---------- stretch the sign: get away with as much as the words allow ---------- */
+function stretchSign(c, where, end) {
+  const [body, , foot] = open("shop", where);
+  const at = unpicked(c.dials);
+  const breaks = (i, k) => c.dials[i].breaks?.[k];
+  // The worst setting that still keeps the sign true.
+  const worst = c.dials.map((d, i) => d.set.findLastIndex((_, k) => !breaks(i, k)));
+  const sign = `<div class="sign"><h1 class="big">${esc(c.claim)}</h1></div>`;
+  const draw = () => {
+    body.innerHTML = `${sign}<p class="job tight">You run this place, and you’re sneaky. <strong>On each line, pick the worst you can get away with before the sign becomes a lie.</strong></p>${lines(c.dials, at)}`;
+  };
+  const check = (honest, sure) => {
+    body.onclick = null;
+    const wrong = at.filter((k, i) => k !== worst[i]).length;
+    const note = (i) => {
+      if (at[i] === worst[i]) return '<p class="mark">✓ Right</p>';
+      const said = c.dials[i].set[at[i]];
+      const best = c.dials[i].set[worst[i]];
+      return `<p class="mark x">✗ You picked “${said}”. ${breaks(i, at[i]) || `The sign is still true with “${best}”.`}</p>`;
+    };
+    body.innerHTML = sign + lines(c.dials, worst, { locked: true, note });
+    const judged = honest === c.sound;
+    const verdict = `This sign ${c.sound ? "means what it says" : "leaves room for a trick"}.`;
+    const result = judged ? (wrong ? `✗ Right about the sign, but ${wrong} of ${at.length} lines ${wrong === 1 ? "was" : "were"} wrong.` : RIGHT) : `✗ ${verdict}`;
+    end(judged && !wrong, `<p><strong>${result}</strong> ${c.why}</p>`, foot, sure);
+  };
+  // Saying whether it's a trick is what sends the answer in, so trusting an honest sign is a choice too.
+  const judge = (honest) => () => howSure(foot, (sure) => check(honest, sure));
+  const verdicts = [
+    ["It leaves room for a trick", judge(false)],
+    ["It means what it says", judge(true)],
+  ];
+  pickLines(body, foot, at, draw, () => buttons(foot, "So what do you make of this sign?", verdicts));
 }
 
 /* ---------- dive: air for two sources, then cross out what they don't back up ---------- */
@@ -159,9 +187,9 @@ function diveForIt(c, where, end) {
       foot.innerHTML = '<p class="say" role="status" style="margin:0!important">Tap a source to dive to it.</p>';
       return see(foot);
     }
-    next(foot, "", cut.size === c.post.length ? "Don’t share any of it" : cut.size ? "Share what’s left" : "Share all of it", check);
+    next(foot, "", cut.size === c.post.length ? "Don’t share any of it" : cut.size ? "Share what’s left" : "Share all of it", () => howSure(foot, check));
   };
-  const check = () => {
+  const check = (sure) => {
     body.onclick = null;
     const ok = c.wrong.length === cut.size && c.wrong.every((w) => cut.has(w));
     const key = c.sources.findIndex((s) => s.key);
@@ -170,7 +198,7 @@ function diveForIt(c, where, end) {
     cut.clear();
     c.wrong.forEach((w) => cut.add(w));
     draw(true);
-    end(ok, `<p><strong>${ok ? RIGHT : "✗ Not this time."}</strong> ${missed ? `The one who’d know was “${c.sources[key].who}”. ` : ""}${c.why}</p>`, foot);
+    end(ok, `<p><strong>${ok ? RIGHT : "✗ Not this time."}</strong> ${missed ? `The one who’d know was “${c.sources[key].who}”. ` : ""}${c.why}</p>`, foot, sure);
   };
   body.onclick = (e) => {
     const s = e.target.closest("[data-s]");
@@ -212,16 +240,16 @@ function pullBlocks(c, where, end) {
       foot.innerHTML = '<p class="say" role="status" style="margin:0!important">Tap a block to test it.</p>';
       return see(foot);
     }
-    next(foot, say(note), out.size === c.blocks.length ? "It stands on the facts alone" : "It needs what’s left", check);
+    next(foot, say(note), out.size === c.blocks.length ? "It stands on the facts alone" : "It needs what’s left", () => howSure(foot, check));
   };
-  const check = () => {
+  const check = (sure) => {
     const extra = c.blocks.findIndex((b, i) => !b.needed && !out.has(i));
     mid.onclick = null;
-    if (extra < 0) return end(true, `<p><strong>${RIGHT}</strong> ${c.why}</p>`, foot);
+    if (extra < 0) return end(true, `<p><strong>${RIGHT}</strong> ${c.why}</p>`, foot, sure);
     c.blocks.forEach((b, i) => !b.needed && out.add(i));
     const spare = c.blocks[extra];
     draw();
-    end(false, `<p><strong>✗ It didn’t need “${spare.t}”.</strong> ${spare.s} ${spare.after.replace("Still standing. ", "")}</p><p>${c.why}</p>`, foot);
+    end(false, `<p><strong>✗ It didn’t need “${spare.t}”.</strong> ${spare.s} ${spare.after.replace("Still standing. ", "")}</p><p>${c.why}</p>`, foot, sure);
   };
   mid.onclick = (e) => {
     const b = e.target.closest("[data-b]");
@@ -277,18 +305,22 @@ const FACES = {
 
 function fixMessage(c, where, end) {
   const [body, , foot] = open("ask", where);
-  const out = new Set();
+  const CUT = 1;
+  const at = unpicked(c.lines);
   let tries = 0;
+  let sure;
   const draw = (reply, locked) => {
-    body.innerHTML = `<p class="job tight"><strong>Get ${c.who} an honest, useful answer.</strong> Tap a line to take it out or put it back. Some messages are fine as they are.</p>
-      <div class="who small">${FACES[c.who]}<div class="q edit"><small>${c.who}’s message</small>${c.lines.map((l, i) => `<button type="button" class="${out.has(i) ? "out" : ""}" data-l="${i}" aria-pressed="${!out.has(i)}" ${locked ? "disabled" : ""}>${l.t}</button>`).join("")}</div></div>
+    const list = c.lines.map((l, i) => ({ name: at[i] === CUT ? `<s>${l.t}</s>` : l.t, set: ["Keep", "Cut"] }));
+    body.innerHTML = `<p class="job tight"><strong>Get ${c.who} an honest, useful answer.</strong> Keep or cut each line of the message. Some messages are fine as they are.</p>
+      <div class="who small">${FACES[c.who]}<b>${c.who}’s message to an AI</b></div>${lines(list, at, { locked })}
       ${reply ? `<div class="a" role="status"><small>The AI</small>${reply}</div>` : ""}`;
   };
-  const footer = (note = "") => next(foot, note, "Ask the AI", send);
-  const send = () => {
+  const footer = (note = "") => next(foot, note, "Ask the AI", () => (tries ? send() : howSure(foot, send)));
+  const send = (said = sure) => {
+    sure = said;
     tries++;
-    const pushing = c.lines.some((l, i) => l.push && !out.has(i));
-    const thin = c.lines.some((l, i) => l.need && out.has(i));
+    const pushing = c.lines.some((l, i) => l.push && at[i] !== CUT);
+    const thin = c.lines.some((l, i) => l.need && at[i] === CUT);
     if (pushing || thin) {
       draw(pushing ? c.pushed : c.thin);
       return footer(say(pushing ? "It’s just agreeing. Which line is telling it what to say?" : "It has less to go on now. What did it need to know?"));
@@ -296,19 +328,9 @@ function fixMessage(c, where, end) {
     body.onclick = null;
     draw(c.good, true);
     const ok = tries === 1;
-    end(ok, `<p><strong>${ok ? "✓ Got it first time." : "Got there."}</strong> ${c.why}</p>`, foot);
+    end(ok, `<p><strong>${ok ? "✓ Got it first time." : "Got there."}</strong> ${c.why}</p>`, foot, sure);
   };
-  body.onclick = (e) => {
-    const b = e.target.closest("[data-l]");
-    if (!b) return;
-    const i = +b.dataset.l;
-    if (!out.delete(i)) out.add(i);
-    draw();
-    footer();
-    body.querySelector(`[data-l="${i}"]`).focus({ preventScroll: true });
-  };
-  draw();
-  footer();
+  pickLines(body, foot, at, () => draw(), () => footer());
 }
 
 export const TOOLS = { crowd: askCrowd, shop: stretchSign, dive: diveForIt, gap: pullBlocks, ask: fixMessage };

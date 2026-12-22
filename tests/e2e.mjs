@@ -23,7 +23,7 @@ const browser = await chromium.launch();
 
 // Which case is on screen.
 async function current(v, game) {
-  await v.sees(/(Round|Case) \d of/);
+  await v.sees(/(Round|Case) \d+ of/);
   const text = (await v.page.locator(`#${game} .top, #${game} .mid`).allInnerTexts()).join(" ").replace(/\s+/g, " ");
   const c = content[game].find((x) => text.includes(x.claim || x.base || (x.post && x.post.join(" ")) || x.lines[0].t));
   assert.ok(c, `unknown case on screen: ${text.slice(0, 200)}`);
@@ -31,7 +31,7 @@ async function current(v, game) {
 }
 
 // Plays one case the right way, using only the data a case holds.
-async function solve(v, c, look = async () => {}) {
+async function solve(v, c, look = async () => {}, sure = "Certain") {
   if (c.values) {
     await v.tap(c.asks.find((a) => a.key).q);
     await look("asked");
@@ -43,10 +43,10 @@ async function solve(v, c, look = async () => {}) {
         .map((_, k) => k)
         .filter((k) => !d.breaks?.[k])
         .at(-1);
-      await v.page.click(`[data-i="${i}"][data-k="${worst}"]`);
+      await v.page.click(`.scr.on [data-i="${i}"][data-k="${worst}"]`);
     }
     await look("set");
-    await v.tap("worst I can do");
+    await v.tap(c.sound ? "It means what it says" : "It leaves room");
   } else if (c.sources) {
     await v.tap(c.sources.find((s) => s.key).who);
     for (const w of c.wrong) await v.page.click(`[data-w="${w}"]`);
@@ -62,9 +62,14 @@ async function solve(v, c, look = async () => {}) {
     }
     await v.tap(/It needs what|It stands on/);
   } else {
-    for (const [i, l] of c.lines.entries()) if (l.push) await v.page.click(`[data-l="${i}"]`);
+    for (const [i, l] of c.lines.entries()) await v.page.click(`.scr.on [data-i="${i}"][data-k="${l.push ? 1 : 0}"]`);
+    await look("cut");
     await v.tap("Ask the AI");
   }
+  if (!sure) return;
+  await v.sees("How sure are you?");
+  await look("sure");
+  await v.tap(sure);
 }
 
 // A fresh visitor. `saved` puts progress in the browser before the page opens.
@@ -111,6 +116,7 @@ async function visitor({ query = "", hash = "", saved = {}, width = 390, height 
     }
   };
   const sees = (text) => page.getByText(text).filter({ visible: true }).first().waitFor();
+  if (hash.startsWith("practice-")) await tap("3 rounds");
   const screen = () => page.evaluate(() => location.hash);
   // What a phone does when someone switches app or locks the screen.
   const hide = () =>
@@ -220,6 +226,9 @@ try {
     }
     await sees("You asked the right question 5 of 5 times");
     await look("mix-end");
+    // Ten from the games and five from level 2, all right first time.
+    const score = await page.evaluate(() => JSON.parse(localStorage.getItem("tit.v2")).score);
+    assert.deepEqual([score.length, score.filter((c) => c.ok).length, new Set(score.map((c) => c.id)).size], [15, 15, 15]);
     await tap("Share something");
     await look("share");
 
@@ -277,6 +286,7 @@ try {
     await v.sees("confounder");
     await v.look("questions-open");
     await v.page.click('#questions a[href="#practice-crowd"]');
+    await v.tap("3 rounds");
     await v.sees("Round 1 of 3");
     await v.close();
   });
@@ -294,6 +304,7 @@ try {
     await v.sees("Work on next");
     await v.look("mix-work");
     await v.tap(`Practise “${SKILLS[content.mix[5].game].question}”`);
+    await v.tap("3 rounds");
     await v.sees("Round 1 of 3");
     await v.close();
   });
@@ -359,24 +370,35 @@ try {
         await v.tap(/Next round|See how/);
       }
       await v.sees("2 of 3 right first time");
+      await v.sees(/You said: certain/);
+      await v.look(`${id}-said`);
       await v.close();
     };
     await run("crowd", "r-crowd-1", async (v) => {
-      await v.taps("left-handed", "seen enough", "claim looks fair");
+      await v.taps("left-handed", "seen enough", "claim looks fair", "Certain");
       await v.sees("The question to ask was");
     });
-    await run("shop", "r-shop-1", async (v, c) => {
-      await v.page.click('[data-i="0"][data-k="1"]');
+    // Every line right, but calling an honest sign a trick still counts as doubting it.
+    await run("shop", "r-shop-2", async (v, c) => {
+      for (const i of c.dials.keys()) await v.page.click(`.scr.on [data-i="${i}"][data-k="0"]`);
+      await v.taps("It leaves room", "Certain");
+      await v.sees("This sign means what it says.");
+    });
+    await run("shop", "r-shop-1", async (v) => {
+      const pick = (i, k) => v.page.click(`.scr.on [data-i="${i}"][data-k="${k}"]`);
+      await v.sees("Pick one on every line.");
+      assert.equal(await v.page.locator("#shop .go").count(), 0, "doing nothing isn't an answer");
+      await pick(0, 1);
+      await pick(1, 2);
+      await v.sees("1 more line to go.");
+      await pick(2, 0);
+      await v.taps("It leaves room", "Certain");
       await v.sees("Then no room costs $19.");
-      await v.tap("worst I can do");
-      await v.sees("so you’d be caught");
-      await v.page.click('[data-i="0"][data-k="0"]');
-      await v.tap("worst I can do");
-      await v.sees("You’re being too kind");
-      await solve(v, c);
+      await v.sees("The sign is still true with “1”.");
+      await v.sees("2 of 3 lines were wrong.");
     });
     await run("dive", "r-dive-1", async (v) => {
-      await v.taps("neighbour", "chat group", "Share all");
+      await v.taps("neighbour", "chat group", "Share all", "guessing");
       await v.sees("The one who’d know was");
     });
     await run("gap", "r-gap-1", async (v) => {
@@ -384,14 +406,148 @@ try {
       await v.sees("Down it came.");
     });
     await run("ask", "r-ask-1", async (v, c) => {
-      await v.tap("Ask the AI");
+      const pick = (i, k) => v.page.click(`.scr.on [data-i="${i}"][data-k="${k}"]`);
+      assert.equal(await v.page.locator("#ask .go").count(), 0, "doing nothing isn't an answer");
+      for (const i of c.lines.keys()) await pick(i, 0);
+      await v.taps("Ask the AI", "guessing");
       await v.sees("It’s just agreeing");
-      await v.tap("lunch boxes to offices");
-      await v.taps("is brilliant", "Be nice", "Ask the AI");
+      for (const [i, l] of c.lines.entries()) await pick(i, l.push || i === 1 ? 1 : 0);
+      await v.tap("Ask the AI");
       await v.sees("less to go on");
-      await v.tap("lunch boxes to offices");
+      await pick(1, 0);
       await v.tap("Ask the AI");
     });
+  });
+
+  await play("only the first try at a case changes the score", async () => {
+    const fresh = content.gap.slice(0, 3);
+    const trap = fresh.find((c) => !c.sound);
+    const seen = Object.fromEntries(content.gap.slice(3).map((c) => [c.id, { ok: true, at: 1 }]));
+    const v = await visitor({ hash: "practice-gap", saved: { "tit.v2": { ...allPlayed, practice: { seen, rounds: 3 } } } });
+    const score = () => v.page.evaluate(() => JSON.parse(localStorage.getItem("tit.v2")).score);
+    for (let i = 0; i < 3; i++) {
+      const c = await current(v, "gap");
+      if (c === trap) {
+        await v.page.click(`[data-b="${c.blocks.findIndex((b) => b.needed)}"]`);
+        await v.tap("Pull it out");
+        await v.sees("Down it came.");
+      } else await solve(v, c);
+      await v.tap(/Next round|See how/);
+    }
+    const first = await score();
+    assert.deepEqual(first.map((c) => [c.id, c.trap, c.ok]).sort(), fresh.map((c) => [c.id, !c.sound, c !== trap]).sort());
+    await v.page.waitForTimeout(400);
+    assert.equal(await v.page.evaluate(() => scrollY), 0, "the results are read from the top");
+    await v.look("practice-strip");
+    // A second go, including cases met before the score existed, changes nothing.
+    await v.tap("Play them again");
+    for (let i = 0; i < 3; i++) {
+      await solve(v, await current(v, "gap"));
+      await v.tap(/Next round|See how/);
+    }
+    assert.deepEqual(await score(), first);
+    await v.tap("Your score so far");
+    await v.sees("Which way do you lean?");
+    await v.tap("Challenge a friend");
+    await v.sees("Copied.");
+    assert.match(await v.page.evaluate(() => navigator.clipboard.readText()), /^In this critical thinking game, I caught 1 of 2 traps and I trusted the honest claim\. Can you beat that\? http/);
+    assert.ok(v.sent.some((s) => s.source === "share" && s.item === "score"));
+    await v.close();
+  });
+
+  await play("people choose how many rounds to play", async () => {
+    const v = await visitor({ hash: "practice", saved: { "tit.v2": allPlayed } });
+    await v.look("practice-size");
+    for (const n of [10, 5]) {
+      await v.tap(`${n} rounds`);
+      for (let i = 1; i <= n; i++) {
+        await v.sees(`Round ${i} of ${n}`);
+        const on = await v.page.evaluate(() => document.querySelector(".scr.on").id);
+        await solve(v, await current(v, on));
+        await v.tap(/Next round|See how/);
+      }
+      await v.sees(`${n} of ${n} right first time`);
+      await v.sees(n === 10 ? "Play ten more" : "Play five more");
+      await v.look(`practice-end-of-${n}`);
+      await v.tap("Play a different number");
+    }
+    await v.close();
+  });
+
+  await play("a friend plays the same three cases, and both results are shown", async () => {
+    const v = await visitor({ hash: "practice-crowd", saved: { "tit.v2": allPlayed } });
+    const ids = [];
+    for (let i = 0; i < 3; i++) {
+      const c = await current(v, "crowd");
+      ids.push(c.id);
+      if (!i) {
+        // Time away from the page isn't counted.
+        await v.page.evaluate(() => {
+          Object.defineProperty(document, "hidden", { value: true, configurable: true });
+          document.dispatchEvent(new Event("visibilitychange"));
+        });
+        await v.page.waitForTimeout(4000);
+        await v.page.evaluate(() => {
+          delete document.hidden;
+          document.dispatchEvent(new Event("visibilitychange"));
+        });
+      }
+      await solve(v, c);
+      await v.tap(/Next round|See how/);
+    }
+    const secs = await v.page.evaluate(() => JSON.parse(localStorage.getItem("tit.v2")).score.map((c) => c.secs));
+    assert.ok(secs[0] >= 1 && secs[0] < 4, `the first case took ${secs[0]}`);
+    await v.sees(/^You took \d+ seconds\.$/);
+    await v.look("practice-time");
+    await v.tap("Challenge a friend with these 3");
+    await v.sees("Copied.");
+    const message = await v.page.evaluate(() => navigator.clipboard.readText());
+    assert.match(message, /^I got 3 of 3 rounds right in this critical thinking game, in \d+ seconds\. Same 3 rounds/);
+    assert.ok(v.sent.some((s) => s.source === "share" && s.item === "cases"));
+    await v.close();
+
+    const f = await visitor({ hash: message.split("#")[1] });
+    await f.sees(/Your friend got 3 of 3 rounds right in/);
+    await f.look("challenge");
+    await f.tap("Start");
+    for (const id of ids) {
+      const c = await current(f, "crowd");
+      assert.equal(c.id, id);
+      await solve(f, c);
+      await f.tap(/Next round|See how/);
+    }
+    await f.sees(/You took .* Your friend got 3 of 3 in/);
+    await f.look("challenge-end");
+    await f.tap("Play the first game");
+    assert.equal(await f.screen(), "#crowd");
+    await f.close();
+    const junk = await visitor({ hash: "c=crowd-99~1~5" });
+    await junk.sees("Critical thinking is a skill");
+    await junk.close();
+  });
+
+  await play("the score page says what the numbers mean", async () => {
+    const list = [...content.crowd, ...content.shop, ...content.dive].map((c, i) => ({ id: c.id, trap: !c.sound, ok: c.sound ? i % 2 === 0 : i > 6 }));
+    for (const [i, c] of list.entries()) Object.assign(c, { secs: c.ok ? 40 : 15, sure: c.ok ? 1 + (i % 2) : c.trap ? 2 : 0 });
+    for (const width of [320, 390, 1280]) {
+      const v = await visitor({ hash: "score", width, saved: { "tit.v2": { ...allPlayed, score: list } } });
+      await v.sees("Then and now");
+      await v.sees("sure and wrong");
+      await v.sees("quicker on the ones you get wrong");
+      await v.page.waitForTimeout(400);
+      assert.equal(await v.page.evaluate(() => scrollY), 0, "the score is read from the top");
+      await v.look("score-top");
+      await v.page.click("summary");
+      await v.look("score");
+      await v.page.goto(URL_ + "#home");
+      await v.sees("Your score:");
+      await v.look("home-score");
+      await v.close();
+    }
+    const old = await visitor({ hash: "score", saved: { "tit.v2": allPlayed } });
+    await old.sees("Your score starts with your next new case");
+    await old.look("score-empty");
+    await old.close();
   });
 
   await play("a sign reaches a friend, who can play it and send one back", async () => {

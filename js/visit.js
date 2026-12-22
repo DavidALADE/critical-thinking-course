@@ -2,8 +2,8 @@
 // lives only in this page's memory and is gone when the page closes, so two visits can't be linked. The server
 // turns the row into daily totals and deletes it (functions/api/record.js). Nothing typed is ever included.
 const id = Array.from(crypto.getRandomValues(new Uint8Array(8)), (n) => n.toString(16).padStart(2, "0")).join("");
-// A tag we put in a link we post, such as ?from=linkedin, or a sign a friend sent.
-const from = /^[a-z0-9-]{1,20}$/.exec(new URLSearchParams(location.search).get("from"))?.[0] ?? (location.hash.startsWith("#t=") ? "friend" : null);
+// A tag we put in a link we post, such as ?from=linkedin, or a sign or challenge a friend sent.
+const from = /^[a-z0-9-]{1,20}$/.exec(new URLSearchParams(location.search).get("from"))?.[0] ?? (/^#[tc]=/.test(location.hash) ? "friend" : null);
 const visit = { first: null, screen: null, step: null, games: [], answers: 0 };
 const now = () => performance.now() / 1000;
 let seconds = 0;

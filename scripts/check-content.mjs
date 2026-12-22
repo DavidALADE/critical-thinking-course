@@ -31,8 +31,10 @@ const RULES = {
     if (!(c.dials?.length >= 2 && c.dials.length <= 3)) return err("needs two or three lines");
     for (const d of c.dials) {
       if (!(d.set.length >= 2 && d.set.length <= 3)) err(`"${d.name}" needs two or three settings`);
-      if (d.breaks?.[0]) err(`"${d.name}" starts with the sign false`);
+      if (d.breaks?.[0]) err(`"${d.name}" has a best deal that makes the sign false`);
     }
+    // Otherwise the worst on every line would always win.
+    if (!c.dials.some((d) => d.breaks?.[d.set.length - 1])) err("needs a line where the worst deal makes the sign false");
   },
   dive(c, err) {
     if (c.sources?.length !== 3 || c.sources.filter((s) => s.key).length !== 1) err("needs three sources, one of them the key");

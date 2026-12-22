@@ -1,5 +1,5 @@
 import { $, ask, frame, next, see, endCard, later, cancelLater } from "../ui.js";
-import { report, started, finish } from "../store.js";
+import { finish, played, report, scoreFirstTry, started } from "../store.js";
 
 /* ---------- 1. what else is different? ---------- */
 const HEAD = ["#4b1c14", "#7c4527", "#b87446", "#e9b98f"];
@@ -290,6 +290,7 @@ function alone() {
           return;
         }
         onTap = null;
+        if (!played("crowd")) scoreFirstTry("crowd-tea", true, !missed);
         finish("crowd", [!missed]);
         report({ source: "game", item: "crowd-tea", chosen: missed ? "A" : "B", correct: !missed });
         $("crowd").querySelector(".job").hidden = true;

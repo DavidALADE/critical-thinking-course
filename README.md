@@ -28,8 +28,9 @@ GitHub runs all three on every pull request (`.github/workflows/test.yml`). Merg
 
 - `js/main.js` shows one screen at a time, chosen by the address after `#`
 - `js/ui.js` pieces every game shares; `js/games/` one file per game
-- `js/practice-picker.js` and `js/trap-code.js` logic with no page access, tested in Node
+- `js/practice-picker.js`, `js/trap-code.js` and `js/score.js` logic with no page access, tested in Node
 - `js/store.js` progress in the browser, and the anonymous score counter
+- `js/timer.js` how long someone spends deciding; `js/challenge.js` the link that gives a friend the same cases
 - `content/rounds.json` cases for practice and level 2, grouped by the game whose question they need (level 2 is played five at a time, in order)
 - `js/games/tools.js` the five tools those cases are played with
 - `functions/` the score counter and the private results page (Cloudflare Pages Functions)
@@ -43,6 +44,10 @@ GitHub runs all three on every pull request (`.github/workflows/test.yml`). Merg
 - Practice uses the hands, not a list of answers: ask people, stretch a sign, dive, pull blocks, fix a message.
 - Some claims hold up, so doubting everything loses.
 - Results show what was right and wrong, with the answer.
+- The score is two numbers, traps caught and honest ones trusted, never one. Only the first try at a case
+  counts. The last case in the "How would they know?" game isn't scored, because it marks how far you checked.
+- Time is shown after a set, never during it, and it never changes the score. It stops while the page is hidden.
+- "How sure are you?" comes after someone commits and before the answer. It never changes the score.
 - Nothing needs knowledge of a particular country.
 
 ## Privacy
@@ -56,6 +61,7 @@ follows the UK regulator's rules for [statistics without a consent
 banner](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/).
 The tables are in `db/schema.sql`. The course never sends typed text: a "Caught in the wild"
 card is drawn on the device, and a sign sent to a friend is three choices packed into the link.
+A challenge link holds which cases were played, how many were right, and the time taken.
 
 ## The first version
 

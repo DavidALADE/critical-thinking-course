@@ -1,5 +1,5 @@
 // Shared pieces every game is built from: the question box, the screen frame, no-hint rounds and end pages.
-import { state, finish, report } from "./store.js";
+import { state, finish, played, report, scoreFirstTry } from "./store.js";
 import { reached } from "./visit.js";
 import { GAMES, SKILLS } from "./questions.js";
 
@@ -19,6 +19,7 @@ const BEHIND = {
   wild: "#fff",
   home: "#3a0a1e",
   about: "#eaeee5",
+  score: "#fff",
   questions: "#fff",
 };
 
@@ -87,6 +88,9 @@ export function see(box) {
     if (f) f.scrollIntoView({ block: "end", behavior: CALM.matches ? "auto" : "smooth" });
   });
 }
+// For pages that are read from the top: undoes the scroll to the buttons that next() asks for.
+export const fromTop = () => requestAnimationFrame(() => scrollTo({ top: 0, behavior: "instant" }));
+
 export function next(box, html, label, f, cls = "") {
   box.innerHTML = `<div class="${cls}">${html}</div>`;
   const b = document.createElement("button");
@@ -118,6 +122,9 @@ export function endCard(box, how, to, label) {
   box.append(textButton("Back to the homepage", () => go("home")));
 }
 
+// Which of a game's no-hint cases has nothing wrong with it.
+const HONEST = { shop: 1, gap: 1, ask: 1 };
+
 // Three new cases with no hints, then a list of what you got right and wrong.
 export function rounds(id, list, i, said, draw, fin, word) {
   const [b, m, f] = frame(id, `${word} ${i + 1} of ${list.length}`),
@@ -130,6 +137,7 @@ export function rounds(id, list, i, said, draw, fin, word) {
     (a) => {
       const ok = a.o === q[3];
       report({ source: "game", item: `${id}-${i + 1}`, chosen: "ABCDEF"[a.o], correct: ok });
+      if (!played(id)) scoreFirstTry(`${id}-${i + 1}`, i === HONEST[id], ok);
       const all = [...said, a.o],
         last = i === list.length - 1;
       next(
@@ -197,7 +205,7 @@ function learned(to, label) {
     w = MISSED[id].filter((t, i) => !s[i]);
   b.innerHTML = `<p class="kick">The skill you just practised</p><h1>${skill.name}</h1><div class="lrn"><div><small>Your question</small><b class="big">${skill.question}</b></div><div><small>Why it works</small>${skill.why}</div><div><small>For example</small>${skill.example}</div><div><small>Ask it when you hear</small>${skill.hear}</div>${n ? `<div class="hit"><small>✓ You showed it</small>${SHOWED[id] || `${n} of ${s.length} right with no hints.`}</div>` : ""}<div class="todo"><small>Work on next</small>${w.length ? w.join(" ") : "Using it when nobody tells you which question to ask. That’s level 2."}</div></div>`;
   next(f, "", label, () => go(to));
-  f.append(textButton("Practise this: three quick rounds", () => go("practice-" + id)));
+  f.append(textButton("Practise this: quick rounds", () => go("practice-" + id)));
 }
 export const stand = (f, t) => `<div class="maya">${f}<p>${t}</p></div>`;
 export const talkTo = (f, t) => `<div class="who">${f}<p>${t}</p></div>`;
