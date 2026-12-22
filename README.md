@@ -54,7 +54,7 @@ GitHub runs all three on every pull request (`.github/workflows/test.yml`). Merg
 
 Progress stays in the learner's browser. The score counter stores the date, which question,
 which option and whether it was right. Each visit also gets one row saying how far it got, how long
-it lasted and which link it came from (`?from=linkedin`), under a random number that is never stored
+it lasted and which link it came from (`/linkedin`, or `?from=linkedin`), under a random number that is never stored
 on the device. After a day or two the rows become daily totals and are deleted (`db/fold.js`), so
 nothing about a single visit is kept. "Don't count me" on the About page stops all of it. That
 follows the UK regulator's rules for [statistics without a consent

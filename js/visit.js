@@ -2,8 +2,15 @@
 // lives only in this page's memory and is gone when the page closes, so two visits can't be linked. The server
 // turns the row into daily totals and deletes it (functions/api/record.js). Nothing typed is ever included.
 const id = Array.from(crypto.getRandomValues(new Uint8Array(8)), (n) => n.toString(16).padStart(2, "0")).join("");
-// A tag we put in a link we post, such as ?from=linkedin, or a sign or challenge a friend sent.
-const from = /^[a-z0-9-]{1,20}$/.exec(new URLSearchParams(location.search).get("from"))?.[0] ?? (/^#[tc]=/.test(location.hash) ? "friend" : null);
+// A short ending we put on a link we post, such as /x (or ?from=x, the older way), or a sign or challenge a friend sent.
+// The site serves this page for any ending, so a new one needs no setup.
+const ending = (text) => /^[a-z0-9-]{1,20}$/.exec((text ?? "").toLowerCase())?.[0];
+const from =
+  ending(new URLSearchParams(location.search).get("from")) ??
+  ending(location.pathname.replace(/^\/|\/$/g, "")) ??
+  (/^#[tc]=/.test(location.hash) ? "friend" : null);
+// Then the plain address, so a link copied from the address bar isn't counted as one of ours.
+if (location.pathname !== "/" || location.search) history.replaceState(null, "", "/" + location.hash);
 const visit = { first: null, screen: null, step: null, games: [], answers: 0 };
 const now = () => performance.now() / 1000;
 let seconds = 0;

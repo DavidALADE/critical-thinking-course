@@ -90,7 +90,7 @@ export async function onRequestGet({ request, env }) {
 <h2>How long they stay</h2>
 <table><tr><th>Time with the page open in front of them</th><th>Visits</th><th>Share</th></tr>${ladder("time", TIME)}</table>
 <h2>Which link they came from</h2>
-<p class="muted">Add ?from=linkedin (or any short name) to a link before you post it, and it gets its own row here.</p>
+<p class="muted">End a link with /linkedin (or any short name) before you post it, and it gets its own row here.</p>
 <table><tr><th>Link</th><th>Visits</th><th>Finished a game</th></tr>${
     about("from")
       .map((v) => `<tr><td>${esc(v.name)}</td><td>${v.n}</td><td>${pct(finishers.find((f) => f.name === v.name)?.n || 0, v.n)}</td></tr>`)
