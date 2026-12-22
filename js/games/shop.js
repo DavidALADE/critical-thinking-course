@@ -120,7 +120,6 @@ function signs() {
         "shop",
         S,
         said,
-        "What’s the least this could mean, and still be true?",
         "“Up to 70% off” can mean 1% off the coat you want. Ask this before you get excited by an advert or a promise.",
         "dive",
         "Next: help a friend check a post",

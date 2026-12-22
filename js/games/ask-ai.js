@@ -142,10 +142,9 @@ function asks() {
         "ask",
         K,
         said,
-        "Did my question pick the answer?",
         'AIs can lean towards what you seem to believe. <a href="https://www.aisi.gov.uk/blog/ask-dont-tell-reducing-sycophancy-in-large-language-models-2" style="color:inherit">One 2026 study</a> found they agreed more when people stated a belief than when they asked a question. So ask a plain question, and ask for both sides.',
         "mix",
-        "Level 2: no labels",
+        "Level 2: choose the question",
         asks,
       );
     },

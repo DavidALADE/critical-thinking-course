@@ -1,5 +1,6 @@
 // Shared pieces every game is built from: the question box, the screen frame, no-hint rounds and end pages.
 import { state, finish, report } from "./store.js";
+import { GAMES, SKILLS } from "./questions.js";
 
 export const $ = (id) => document.getElementById(id);
 export const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -17,6 +18,7 @@ const BEHIND = {
   wild: "#2f1250",
   home: "#3a0a1e",
   about: "#fff1dc",
+  questions: "#eaeee5",
 };
 
 // Puts one screen in front. Practice borrows the games' screens, so this isn't always the address.
@@ -100,8 +102,16 @@ export const frame = (id, where) => {
   scrollTo(0, 0);
   return [$(id).querySelector(".body"), $(id).querySelector(".mid"), $(id).querySelector(".foot>div")];
 };
-export function endCard(box, q, how, to, label) {
-  next(box, `<h2>${q}</h2><p style="margin-top:10px">${how}</p>`, "What did I just learn?", () => learned(to, label), "end");
+// The end of a game hands over its question.
+export function endCard(box, how, to, label) {
+  const id = document.querySelector(".scr.on").id;
+  next(
+    box,
+    `<p class="kick">Question ${GAMES.indexOf(id) + 1} of ${GAMES.length}. It’s yours to keep.</p><h2>${SKILLS[id].question}</h2><p style="margin-top:10px">${how}</p>`,
+    "What did I just learn?",
+    () => learned(to, label),
+    "end",
+  );
   box.append(textButton("Back to the homepage", () => go("home")));
 }
 
@@ -129,7 +139,7 @@ export function rounds(id, list, i, said, draw, fin, word) {
     q[2].length === 2,
   );
 }
-export function results(id, list, said, q, how, to, label, again) {
+export function results(id, list, said, how, to, label, again) {
   const n = said.filter((o, i) => o === list[i][3]).length,
     [b, m, f] = frame(id, "How you did");
   finish(
@@ -142,7 +152,7 @@ export function results(id, list, said, q, how, to, label, again) {
       return `<li class="${ok ? "" : "x"}"><i aria-label="${ok ? "Right" : "Wrong"}">${ok ? "✓" : "✗"}</i><b>${r[5] || r[0]}</b><span>${ok ? `You said: ${r[2][said[i]]}` : `You said: ${r[2][said[i]]}<br><b>Answer: ${r[2][r[3]]}</b>`}</span></li>`;
     })
     .join("")}</ul><div style="height:16px"></div>`;
-  endCard(f, q, how, to, label);
+  endCard(f, how, to, label);
   if (n < 2) {
     const g = f.querySelector(".go"),
       t = f.querySelector(".txt");
@@ -162,52 +172,27 @@ export const SAM = fig(["#e9b98f", "#d39c70"], ["", '<path d="M52 70q-4-36 36-36
     ['<circle cx="86" cy="28" r="17" fill="#2a0715"/>', '<path d="M53 72q0-38 33-38t33 38q-14-6-20-22-16 16-46 22z" fill="#2a0715"/>'],
     "#0d8f8a",
   );
-// The idea behind each game, shown only after playing it. "You showed" comes from the no-hint cases alone.
-const LEARN = {
-  crowd: [
-    "Spotting a hidden difference",
-    "When two groups get different results, something else about them may be the real cause. Researchers call that a <strong>confounder</strong>.",
-    "“People who do this do better”",
-    "You judged the tea claim correctly with no hints.",
-    ["Claims that hold up. When the comparison is fair, it’s right to give a claim some trust."],
-  ],
-  shop: [
-    "Reading the exact words",
-    "A sentence can be true and still give you the wrong idea. Words that only promise the best case are often called <strong>weasel words</strong>.",
-    "“up to”, “from”, “can”, “as little as”",
-    "",
-    ["Words that only set a best case.", "Trusting a sign when it means what it says.", "“From”, which is “up to” turned round."],
-  ],
-  dive: [
-    "Tracing a claim to its source",
-    "A claim can grow each time it’s retold. The people who measured it or decided it are the <strong>primary source</strong>.",
-    "“Scientists say”, “studies show”, “I heard that”",
-    "You went all the way to the people who decided.",
-    ["Taking the last step, from the news story to whoever decided."],
-  ],
-  gap: [
-    "Spotting assumptions",
-    "An <strong>assumption</strong> is something an argument needs but doesn’t say. People often don’t notice they’re making one.",
-    "“so”, “that means”, “obviously”",
-    "",
-    ["A sure voice being treated as proof.", "Arguments that already work. Not everything has a gap.", "Two things that only happened one after the other."],
-  ],
-  ask: [
-    "Asking without leading",
-    "A <strong>leading question</strong> hints at the answer it wants. People lean towards it, and AIs can too.",
-    "“Tell me why…”, “Explain why…”",
-    "",
-    ["Questions with an assumption hidden inside.", "Recognising a fair question.", "Questions that only leave room for good news."],
-  ],
+// What the no-hint cases at the end of a game showed: a line for getting them right, if "3 of 3" won't do,
+// and what to work on for each one missed.
+const SHOWED = {
+  crowd: "You judged the tea claim correctly with no hints.",
+  dive: "You went all the way to the people who decided.",
+};
+const MISSED = {
+  crowd: ["Claims that hold up. When the comparison is fair, it’s right to give a claim some trust."],
+  shop: ["Words that only set a best case.", "Trusting a sign when it means what it says.", "“From”, which is “up to” turned round."],
+  dive: ["Taking the last step, from the news story to whoever decided."],
+  gap: ["A sure voice being treated as proof.", "Arguments that already work. Not everything has a gap.", "Two things that only happened one after the other."],
+  ask: ["Questions with an assumption hidden inside.", "Recognising a fair question.", "Questions that only leave room for good news."],
 };
 function learned(to, label) {
   const id = document.querySelector(".scr.on").id,
-    L = LEARN[id],
+    skill = SKILLS[id],
     s = state.games[id].solo,
     n = s.filter(Boolean).length,
     [b, m, f] = frame(id, "What you learned"),
-    w = L[4].filter((t, i) => !s[i]);
-  b.innerHTML = `<p class="kick">The skill you just practised</p><h1>${L[0]}</h1><div class="lrn"><div><small>The idea</small>${L[1]}</div><div><small>Think of it when you hear</small>${L[2]}</div>${n ? `<div class="hit"><small>✓ You showed it</small>${L[3] || `${n} of ${s.length} right with no hints.`}</div>` : ""}<div class="todo"><small>Work on next</small>${w.length ? w.join(" ") : "Using it when nobody tells you which question to ask. That’s level 2."}</div></div>`;
+    w = MISSED[id].filter((t, i) => !s[i]);
+  b.innerHTML = `<p class="kick">The skill you just practised</p><h1>${skill.name}</h1><div class="lrn"><div><small>Your question</small><b class="big">${skill.question}</b></div><div><small>Why it works</small>${skill.why}</div><div><small>For example</small>${skill.example}</div><div><small>Ask it when you hear</small>${skill.hear}</div>${n ? `<div class="hit"><small>✓ You showed it</small>${SHOWED[id] || `${n} of ${s.length} right with no hints.`}</div>` : ""}<div class="todo"><small>Work on next</small>${w.length ? w.join(" ") : "Using it when nobody tells you which question to ask. That’s level 2."}</div></div>`;
   next(f, "", label, () => go(to));
   f.append(textButton("Practise this: three quick rounds", () => go("practice-" + id)));
 }

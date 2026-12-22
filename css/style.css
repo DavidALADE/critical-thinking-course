@@ -793,6 +793,100 @@ button {
 #gap .mid.c {
   justify-content: center;
 }
+/* the question a practice or level 2 case is about */
+.asking {
+  padding-bottom: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.asking small,
+.prof small {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+/* the idea again, after a case goes wrong */
+.idea {
+  background: #fff;
+  color: #2a0b18;
+  border-radius: 12px;
+  padding: 11px 14px;
+  line-height: 1.35;
+}
+.work b {
+  display: block;
+  margin-bottom: 6px;
+}
+.lrn .big {
+  font-size: 30px;
+}
+/* the five questions, to come back to */
+#questions {
+  background: #eaeee5;
+  color: #2a0b18;
+}
+#questions .foot {
+  background: #fff;
+}
+#questions .go {
+  background: #ffc61a;
+  color: #2a0b18;
+}
+.keep {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.keep details,
+.keep .todo {
+  background: #fff;
+  border-radius: 14px;
+  padding: 0 16px;
+  line-height: 1.4;
+}
+.keep summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 13px 34px 13px 0;
+  position: relative;
+}
+.keep summary::-webkit-details-marker {
+  display: none;
+}
+.keep summary::after {
+  content: "+";
+  position: absolute;
+  right: 2px;
+  top: 14px;
+  font-size: 28px;
+  line-height: 1;
+}
+.keep details[open] summary::after {
+  content: "–";
+}
+.keep summary b {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.keep p {
+  margin-bottom: 10px;
+}
+.keep a {
+  color: inherit;
+  display: block;
+  padding: 10px 0 16px;
+}
+.keep .todo {
+  background: none;
+  border: 2px dashed #7d6b72;
+  padding: 14px 16px;
+}
+.end .kick {
+  margin: 0 0 8px;
+}
 /* what you learned */
 .lrn {
   display: grid;
@@ -1653,6 +1747,9 @@ button {
 .calm #crowd .go:active {
   transform: translateY(7px);
   box-shadow: 0 0 0 #c77d00;
+}
+.calm #crowd .idea {
+  background: #eaeee5;
 }
 .calm #crowd .lrn .hit {
   background: #a5c97b;
