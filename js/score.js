@@ -18,10 +18,21 @@ function pace(list) {
   return { each: middle(timed), hurried: right.length >= ENOUGH && wrong.length >= ENOUGH && middle(wrong) < middle(right) * HURRIED };
 }
 
+const TRUSTED = 0.8; // being right this often when certain is good enough to rely on
+
 const count = (list) => ({ n: list.length, right: list.filter((c) => c.ok).length });
 
-// `list` holds the first try at each case, oldest first: { id, trap, ok, secs }.
-// `secs` is missing for the cases that end a game.
+// How often they were right at each level of sureness, from guessing to certain.
+function sureness(list) {
+  const said = list.filter((c) => c.sure !== undefined);
+  if (!said.length) return null;
+  const levels = [0, 1, 2].map((s) => count(said.filter((c) => c.sure === s)));
+  const certain = levels[2];
+  return { levels, verdict: certain.n < ENOUGH ? "early" : certain.right / certain.n >= TRUSTED ? "good" : "over" };
+}
+
+// `list` holds the first try at each case, oldest first: { id, trap, ok, secs, sure }.
+// `secs` and `sure` are missing for the cases that end a game.
 export function tally(list) {
   const traps = count(list.filter((c) => c.trap));
   const honest = count(list.filter((c) => !c.trap));
@@ -30,7 +41,7 @@ export function tally(list) {
   const lean = !enough ? "early" : gap >= LEAN ? "doubting" : gap <= -LEAN ? "believing" : "even";
   // The first and latest ten must not share a case, or the comparison would mean nothing.
   const change = list.length >= LATEST * 2 ? { first: count(list.slice(0, LATEST)).right, latest: count(list.slice(-LATEST)).right } : null;
-  return { traps, honest, lean, change, pace: pace(list) };
+  return { traps, honest, lean, change, pace: pace(list), sureness: sureness(list) };
 }
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;

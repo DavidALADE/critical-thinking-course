@@ -16,5 +16,5 @@ export function decodeSet(code) {
   return { ids: ids.map((id) => "r-" + id), right: +right, secs: +secs };
 }
 
-export const setText = ({ n, right, secs, fresh }) =>
-  `I got ${right} of ${n} right in ${duration(secs)}${fresh ? "" : ", but I’d seen some of them before"}. Same cases, your turn. How will you do?`;
+export const setText = ({ n, right, secs, fresh, surprises = 0 }) =>
+  `I got ${right} of ${n} right in ${duration(secs)}${fresh ? "" : ", but I’d seen some of them before"}.${surprises ? ` I was certain about ${surprises === 1 ? "one" : surprises} that I got wrong!` : ""} Same cases, your turn. How will you do?`;

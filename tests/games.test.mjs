@@ -130,3 +130,13 @@ test("time is only remarked on when misses are clearly quicker, with enough case
   assert.equal(tally([...right, ...timed(false, 40, 45, 45, 50, 60)]).pace.hurried, false);
   assert.equal(tally(right).pace.each, 50);
 });
+
+test("being certain and wrong is pointed out, once there are enough cases", () => {
+  const sure = (level, right, wrong) => tries(true, right, wrong).map((c) => ({ ...c, sure: level }));
+  assert.equal(tally(tries(true, 3, 3)).sureness, null);
+  assert.equal(tally(sure(2, 0, 4)).sureness.verdict, "early");
+  assert.equal(tally(sure(2, 3, 2)).sureness.verdict, "over");
+  const good = tally([...sure(2, 4, 1), ...sure(0, 1, 6)]).sureness;
+  assert.deepEqual([good.verdict, good.levels.map((l) => [l.right, l.n])], ["good", [[1, 7], [0, 0], [4, 5]]]);
+  assert.match(setText({ n: 3, right: 2, secs: 9, fresh: true, surprises: 1 }), /9 seconds\. I was certain about one that I got wrong! Same cases/);
+});

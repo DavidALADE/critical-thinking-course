@@ -45,6 +45,7 @@ npm run e2e     # plays every game on a phone-sized screen (needs Playwright)
 - The score is two numbers, traps caught and honest ones trusted, never one. Only the first try at a case
   counts. The last case in the "How would they know?" game isn't scored, because it marks how far you checked.
 - Time is shown after a set, never during it, and it never changes the score. It stops while the page is hidden.
+- "How sure are you?" comes after someone commits and before the answer. It never changes the score.
 - Nothing needs knowledge of a particular country.
 
 ## Privacy

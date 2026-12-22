@@ -4,6 +4,7 @@ import { played, state } from "../store.js";
 import { shareText, tally, TOTAL } from "../score.js";
 import { duration } from "../timer.js";
 import { sendText } from "../send.js";
+import { SURE } from "./tools.js";
 
 const KINDS = [
   { key: "traps", trap: true, name: "Traps caught", missed: "missed", none: "No traps met yet." },
@@ -14,6 +15,12 @@ const LEANS = {
   doubting: ["You lean towards doubting", "You’re better at catching traps than trusting what’s honest. Before you call something a trap, find the exact words that are wrong."],
   believing: ["You lean towards believing", "You’re better at trusting what’s honest than catching traps. Before you say yes, ask what the claim leaves out."],
   even: ["You don’t lean either way", "You do about as well with traps as with honest claims, so you’re judging each one and not just doubting or believing."],
+};
+
+const SURENESS = {
+  early: ["Right when you’re sure?", "A few more cases will show whether you can rely on feeling certain."],
+  good: ["You can rely on feeling certain", "When you say you’re certain, you’re usually right."],
+  over: ["You’re sometimes sure and wrong", "That’s when people get fooled. Before you say you’re certain, ask what would show you’re wrong."],
 };
 
 const big = (t) => `<b class="big">${t.right}<small> of ${t.n}</small></b>`;
@@ -51,6 +58,14 @@ export default function score() {
     }).join("")}
     <section class="lean"><h2>${title}</h2><p>${text}</p></section>
     ${
+      t.sureness
+        ? `<section class="lean"><h2>${SURENESS[t.sureness.verdict][0]}</h2><p>${SURENESS[t.sureness.verdict][1]}</p><ul class="sure">${t.sureness.levels
+            .map((l, i) => `<li><span>${SURE[i]}</span><b>${l.n ? `${l.right} of ${l.n} right` : "Not yet"}</b></li>`)
+            .reverse()
+            .join("")}</ul></section>`
+        : ""
+    }
+    ${
       t.change
         ? `<section class="lean"><h2>Then and now</h2><p class="then"><span>First ten cases <b>${t.change.first} right</b></span><span>Latest ten <b>${t.change.latest} right</b></span></p><p>Practice gets harder as you get more right, so holding steady is progress too.</p></section>`
         : ""
@@ -60,7 +75,7 @@ export default function score() {
         ? `<section class="lean"><h2>About ${duration(t.pace.each)} a case</h2><p>${t.pace.hurried ? "You’re usually quicker on the ones you get wrong. Slowing down may help." : "There’s no prize for being fast. Take as long as you need."}</p></section>`
         : ""
     }
-    <details><summary>How the score works</summary><p>Only your first try at each case counts, so replaying one won’t change your score. A trap is caught when you find what’s wrong with it. An honest one is trusted when you leave it as it is.</p><p>A few cases have only two answers, so luck plays a part. The more you play, the more the numbers mean. You’ve met ${list.length} of ${TOTAL} cases.</p><p>Your time is how long you spend deciding in practice and level 2. It stops when you leave the page, and it never changes your score.</p></details>`;
+    <details><summary>How the score works</summary><p>Only your first try at each case counts, so replaying one won’t change your score. A trap is caught when you find what’s wrong with it. An honest one is trusted when you leave it as it is.</p><p>A few cases have only two answers, so luck plays a part. The more you play, the more the numbers mean. You’ve met ${list.length} of ${TOTAL} cases.</p><p>Your time is how long you spend deciding in practice and level 2. It stops when you leave the page, and it never changes your score.</p><p>How sure you were doesn’t change your score either. If you knock down a tower by pulling a block it needed, you’ve already found out, so you aren’t asked.</p></details>`;
   const footer = (note = "") => {
     next(foot, note, "Play more", playOn);
     foot.append(textButton("Challenge a friend with my score", () => sendText({ text: shareText(t), url: location.origin + location.pathname, item: "score", footer })));

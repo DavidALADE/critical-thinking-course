@@ -31,7 +31,7 @@ async function current(v, game) {
 }
 
 // Plays one case the right way, using only the data a case holds.
-async function solve(v, c, look = async () => {}) {
+async function solve(v, c, look = async () => {}, sure = "Certain") {
   if (c.values) {
     await v.tap(c.asks.find((a) => a.key).q);
     await look("asked");
@@ -65,6 +65,10 @@ async function solve(v, c, look = async () => {}) {
     for (const [i, l] of c.lines.entries()) if (l.push) await v.page.click(`[data-l="${i}"]`);
     await v.tap("Ask the AI");
   }
+  if (!sure) return;
+  await v.sees("How sure are you?");
+  await look("sure");
+  await v.tap(sure);
 }
 
 // A fresh visitor. `saved` puts progress in the browser before the page opens.
@@ -350,24 +354,26 @@ try {
         await v.tap(/Next round|See how/);
       }
       await v.sees("2 of 3 right first time");
+      await v.sees(/You said: certain/);
+      await v.look(`${id}-said`);
       await v.close();
     };
     await run("crowd", "r-crowd-1", async (v) => {
-      await v.taps("left-handed", "seen enough", "claim looks fair");
+      await v.taps("left-handed", "seen enough", "claim looks fair", "Certain");
       await v.sees("The question to ask was");
     });
     await run("shop", "r-shop-1", async (v, c) => {
       await v.page.click('[data-i="0"][data-k="1"]');
       await v.sees("Then no room costs $19.");
-      await v.tap("worst I can do");
+      await v.taps("worst I can do", "Fairly sure");
       await v.sees("so you’d be caught");
       await v.page.click('[data-i="0"][data-k="0"]');
       await v.tap("worst I can do");
       await v.sees("You’re being too kind");
-      await solve(v, c);
+      await solve(v, c, undefined, null); // only the first try asks how sure
     });
     await run("dive", "r-dive-1", async (v) => {
-      await v.taps("neighbour", "chat group", "Share all");
+      await v.taps("neighbour", "chat group", "Share all", "guessing");
       await v.sees("The one who’d know was");
     });
     await run("gap", "r-gap-1", async (v) => {
@@ -375,7 +381,7 @@ try {
       await v.sees("Down it came.");
     });
     await run("ask", "r-ask-1", async (v, c) => {
-      await v.tap("Ask the AI");
+      await v.taps("Ask the AI", "guessing");
       await v.sees("It’s just agreeing");
       await v.tap("lunch boxes to offices");
       await v.taps("is brilliant", "Be nice", "Ask the AI");
@@ -494,10 +500,11 @@ try {
 
   await play("the score page says what the numbers mean", async () => {
     const list = [...content.crowd, ...content.shop, ...content.dive].map((c, i) => ({ id: c.id, trap: !c.sound, ok: c.sound ? i % 2 === 0 : i > 6 }));
-    for (const c of list) c.secs = c.ok ? 40 : 15;
+    for (const [i, c] of list.entries()) Object.assign(c, { secs: c.ok ? 40 : 15, sure: c.ok ? 1 + (i % 2) : c.trap ? 2 : 0 });
     for (const width of [320, 390, 1280]) {
       const v = await visitor({ hash: "score", width, saved: { "tit.v2": { ...allPlayed, score: list } } });
       await v.sees("Then and now");
+      await v.sees("sure and wrong");
       await v.sees("quicker on the ones you get wrong");
       await v.page.waitForTimeout(400);
       assert.equal(await v.page.evaluate(() => scrollY), 0, "the score is read from the top");

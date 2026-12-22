@@ -7,7 +7,7 @@ import { pickRound, SIZES } from "../practice-picker.js";
 import { decodeSet, encodeSet, setText } from "../challenge.js";
 import { sendText } from "../send.js";
 import { duration, startClock, stopClock } from "../timer.js";
-import { TOOLS } from "./tools.js";
+import { CERTAIN, SURE, TOOLS } from "./tools.js";
 import { scoreStrip } from "./score.js";
 
 const WORDS = { 3: "three", 5: "five", 10: "ten" };
@@ -52,14 +52,14 @@ export async function fromChallenge(code) {
 function play(round, i, said, set) {
   const c = round[i];
   startClock();
-  TOOLS[c.game](c, `Round ${i + 1} of ${round.length}`, (ok, message, foot) => {
+  TOOLS[c.game](c, `Round ${i + 1} of ${round.length}`, (ok, message, foot, sure) => {
     const secs = stopClock();
     const fresh = !state.practice.seen[c.id];
-    if (fresh) scoreFirstTry(c.id, c.sound, ok, secs);
+    if (fresh) scoreFirstTry(c.id, c.sound, ok, { secs, sure });
     state.practice.seen[c.id] = { ok, at: Date.now() };
     save();
     report({ source: "practice", item: c.id, chosen: ok ? "A" : "B", correct: ok });
-    const all = [...said, { ok, secs, fresh }];
+    const all = [...said, { ok, secs, fresh, sure }];
     const last = i === round.length - 1;
     next(foot, message + (ok ? "" : reminder(c.game, c.sound)), last ? "See how I did" : "Next round", () =>
       last ? done(round, all, set) : play(round, i + 1, all, set),
@@ -73,11 +73,11 @@ function done(round, said, { game, pool, friend, size }) {
   const screen = game || "practice";
   stage(screen);
   const [body, , foot] = frame(screen, "How you did");
-  const result = { n: round.length, right: said.filter((s) => s.ok).length, secs: said.reduce((t, s) => t + s.secs, 0), fresh: said.every((s) => s.fresh) };
+  const result = { n: round.length, right: said.filter((s) => s.ok).length, secs: said.reduce((t, s) => t + s.secs, 0), fresh: said.every((s) => s.fresh), surprises: said.filter((s) => !s.ok && s.sure === CERTAIN).length };
   body.innerHTML = `<h1 class="got">${result.right} of ${result.n} right first time</h1><p class="took">You took ${duration(result.secs)}.${friend ? ` Your friend got ${friend.right} of ${result.n} in ${duration(friend.secs)}.` : ""}</p><ul class="res">${round
     .map(
       (c, i) =>
-        `<li class="${said[i].ok ? "" : "x"}"><i aria-label="${said[i].ok ? "Right" : "Missed"}">${said[i].ok ? "✓" : "✗"}</i><b>${esc(claimOf(c))}</b><span>${c.sound ? "This one held up. " : ""}${c.why}</span></li>`,
+        `<li class="${said[i].ok ? "" : "x"}"><i aria-label="${said[i].ok ? "Right" : "Missed"}">${said[i].ok ? "✓" : "✗"}</i><b>${esc(claimOf(c))}</b><span>${c.sound ? "This one held up. " : ""}${c.why}${said[i].sure === undefined ? "" : `<small>You said: ${SURE[said[i].sure].toLowerCase().replace("i’m", "I’m")}</small>`}</span></li>`,
     )
     .join("")}</ul>${scoreStrip()}`;
   const more = pool.some((c) => !state.practice.seen[c.id]);

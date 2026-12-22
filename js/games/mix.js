@@ -92,10 +92,10 @@ function choose(set, i, said) {
 function use(set, i, said, asked) {
   const { list, from, total } = set;
   const c = list[i];
-  TOOLS[c.game](c, `Case ${i + 1} of ${list.length}`, (ok, message, foot) => {
+  TOOLS[c.game](c, `Case ${i + 1} of ${list.length}`, (ok, message, foot, sure) => {
     const secs = stopClock();
     report({ source: "mixed", item: `mix-${from + i + 1}`, chosen: ok ? "A" : "B", correct: ok });
-    if (setsPlayed() * SET < total) scoreFirstTry(c.id, c.sound, ok, secs); // after that, the sets come round again
+    if (setsPlayed() * SET < total) scoreFirstTry(c.id, c.sound, ok, { secs, sure }); // after that, the sets come round again
     const all = [...said, { asked, ok, secs }];
     const last = i === list.length - 1;
     next(foot, message + (ok ? "" : reminder(c.game, c.sound)), last ? "See how I did" : "Next case", () =>
