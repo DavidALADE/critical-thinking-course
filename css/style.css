@@ -1366,6 +1366,20 @@ button {
   font-size: 15px;
   z-index: 5;
 }
+@media (max-width: 420px) {
+  .versions span {
+    display: none;
+  }
+}
+.versions button {
+  min-height: 40px;
+  margin-left: 8px;
+  padding: 0 12px;
+  border: 1px solid #fff;
+  border-radius: 20px;
+  background: none;
+  font-weight: 600;
+}
 .versions span {
   margin-right: 6px;
 }

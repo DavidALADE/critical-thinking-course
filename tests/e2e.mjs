@@ -137,8 +137,6 @@ try {
     const v = await visitor();
     await v.look("home-new");
     await v.page.click(".first");
-    await v.sees("Good. You looked.");
-    await v.look("home-peeled");
     await v.page.click(".versions a");
     for (const q of ["What were they asked", "Which people", "Did they pay"]) await v.tap(q);
     await v.look("home-asked");
@@ -404,6 +402,25 @@ try {
     await v.sees("This course has been rebuilt");
     assert.deepEqual(await v.page.evaluate(() => JSON.parse(localStorage.getItem("ctc.v1"))), old, "the old progress is left alone");
     await v.close();
+  });
+
+  await play("the first poster changes on every load, and all five have something behind them", async () => {
+    for (const width of [320, 390, 1280]) {
+      const v = await visitor({ width });
+      const fronts = [];
+      for (let i = 1; i <= 5; i++) {
+        fronts.push(await v.page.locator(".first .paper .big").innerText());
+        await v.look(`opener-${i}`);
+        await v.page.click(".first");
+        await v.sees("ritical thinking");
+        await v.sees("Now try the five below.");
+        await v.look(`opener-${i}-open`);
+        await v.page.reload();
+      }
+      assert.equal(new Set(fronts).size, 5);
+      assert.equal(await v.page.locator(".first .paper .big").innerText(), fronts[0]);
+      await v.close();
+    }
   });
 
   await play("each homepage leads a new and a returning visitor to the right game", async () => {

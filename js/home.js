@@ -135,9 +135,37 @@ function meetThem(home) {
 }
 
 /* ---------- opening 3: the wall, where every claim is a poster you look behind ---------- */
+// One of these opens the page for a new visitor: the claim on the front, then what's behind it.
+// They cover doubt, pressure, a true claim that says nothing, borrowed authority, and one that holds up.
+const OPENERS = [
+  ["Don’t believe this poster", "Good. You looked.", "That’s critical thinking: looking behind a claim before you believe it."],
+  ["Everyone else tapped this", "We made that up.", "We never counted. We wanted to hurry you. Critical thinking is noticing the push, then checking."],
+  [
+    "100% paper-free poster",
+    "So is every web page.",
+    "It’s true, and it tells you nothing. Critical thinking is seeing past words that only sound good.",
+  ],
+  ["Experts love this poster", "There were no experts.", "We just wrote that. Critical thinking is checking who’s really behind a claim."],
+  [
+    "This poster has a fold",
+    "Yes, it does.",
+    "You checked, and it’s true. Critical thinking isn’t doubting everything. It’s finding out what you can trust.",
+  ],
+];
+// Starts anywhere, then takes turns, so nobody gets the same one twice in a row.
+let opener = Math.floor(Math.random() * OPENERS.length);
+try {
+  const last = Number.parseInt(localStorage.getItem("tit.opener"), 10);
+  if (last >= 0) opener = (last + 1) % OPENERS.length;
+  localStorage.setItem("tit.opener", opener);
+} catch {
+  // Storage is blocked, so it stays a random pick.
+}
+
 function theWall(home) {
+  const [front, title, text] = OPENERS[opener];
   const n = doneCount();
-  const poster = `<button type="button" class="poster first" aria-expanded="false"><span class="under"><b class="big">Good. You looked.</b>That’s critical thinking: looking behind a claim before you believe it. Now try it on the five below.</span><span class="paper"><span class="big">Don’t believe this poster</span><small>Tap to look behind it</small></span></button>`;
+  const poster = `<button type="button" class="poster first" aria-expanded="false"><span class="under"><b class="big">${title}</b>${text} Now try the five below.</span><span class="paper"><span class="big">${front}</span><small>Tap to look behind it</small></span></button>`;
   home.innerHTML = `${hero("", n ? "" : poster)}
     <section><h2>${n ? "Your wall" : "Five posters, five games"}</h2><p class="sub">${n ? "Each poster you’ve checked shows the question that got behind it." : "Play them in order, or start with any one."}</p>
     <ol class="wall">${GAMES.map((g, i) => `<li><a class="poster p${i + 1} ${played(g.id) ? "open" : ""}" href="#${g.id}"><span class="under"><span>✓ ${i + 1}. ${g.title}</span><b class="big">${g.asks}</b></span><span class="paper"><span>${i + 1}. ${g.title}</span><span class="big">${g.claim}</span></span></a></li>`).join("")}</ol></section>${after()}`;
@@ -161,6 +189,12 @@ export default function home(pick) {
       "afterbegin",
       `<nav class="versions" aria-label="Homepage versions, preview only"><span>Homepage</span>${Object.keys(VERSIONS)
         .map((v) => `<a href="#home-${v}" ${v === version ? 'aria-current="page"' : ""}>${v}</a>`)
-        .join("")}</nav>`,
+        .join("")}${version === "3" && !doneCount() ? `<button type="button">Next poster (${opener + 1} of ${OPENERS.length})</button>` : ""}</nav>`,
     );
+  const flip = screen.querySelector(".versions button");
+  if (flip)
+    flip.onclick = () => {
+      opener = (opener + 1) % OPENERS.length;
+      home();
+    };
 }
