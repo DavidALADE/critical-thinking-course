@@ -66,3 +66,14 @@ document.addEventListener("click", (e) => {
 });
 addEventListener("hashchange", route);
 route();
+
+// Mock-up only, for the preview address: switch game 1 between its colours now and the calmer ones. Delete before going live.
+const calm = (on) => {
+  document.documentElement.classList.toggle("calm", on);
+  bar.innerHTML = `<span>Game 1</span>${["Now", "Calmer"].map((t, i) => `<button type="button" aria-pressed="${on === !!i}">${t}</button>`).join("")}`;
+  bar.querySelectorAll("button").forEach((b, i) => (b.onclick = () => calm(!!i)));
+};
+const bar = document.createElement("div");
+bar.className = "compare";
+document.body.prepend(bar);
+calm(true);
