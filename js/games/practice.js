@@ -45,7 +45,7 @@ export async function fromChallenge(code) {
   stage("practice");
   const [body, , foot] = frame("practice", "Think It Through");
   const met = round.filter((c) => state.practice.seen[c.id]).length;
-  body.innerHTML = `<h1 class="got">Your friend got ${friend.right} of ${round.length} right in ${duration(friend.secs)}</h1><p class="job">You’ll get the same ${round.length} claims, signs or messages. <strong>Some are traps and some are honest.</strong> Take as long as you need: being right matters more than being quick.</p>${met ? `<p class="job">You’ve played ${met} of these before, so it isn’t quite an even match.</p>` : ""}<div class="gap"></div>`;
+  body.innerHTML = `<h1 class="got">Your friend got ${friend.right} of ${round.length} rounds right in ${duration(friend.secs)}</h1><p class="job">This is a critical thinking game. Each round gives you something people come across every day, such as an advert, a post or an answer from an AI. <strong>Some are traps and some are honest, and you work out which.</strong></p><p class="job">You’ll play the same ${round.length} rounds. Take as long as you need: being right matters more than being quick.</p>${met ? `<p class="job">You’ve played ${met} of these before, so it isn’t quite an even match.</p>` : ""}<div class="gap"></div>`;
   next(foot, "", "Start", () => play(round, 0, [], { pool, friend }));
 }
 

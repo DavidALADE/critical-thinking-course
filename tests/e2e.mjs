@@ -43,10 +43,10 @@ async function solve(v, c, look = async () => {}, sure = "Certain") {
         .map((_, k) => k)
         .filter((k) => !d.breaks?.[k])
         .at(-1);
-      await v.page.click(`[data-i="${i}"][data-k="${worst}"]`);
+      await v.page.click(`.scr.on [data-i="${i}"][data-k="${worst}"]`);
     }
     await look("set");
-    await v.tap("worst I can do");
+    await v.tap(c.sound ? "It means what it says" : "It leaves room");
   } else if (c.sources) {
     await v.tap(c.sources.find((s) => s.key).who);
     for (const w of c.wrong) await v.page.click(`[data-w="${w}"]`);
@@ -62,7 +62,8 @@ async function solve(v, c, look = async () => {}, sure = "Certain") {
     }
     await v.tap(/It needs what|It stands on/);
   } else {
-    for (const [i, l] of c.lines.entries()) if (l.push) await v.page.click(`[data-l="${i}"]`);
+    for (const [i, l] of c.lines.entries()) await v.page.click(`.scr.on [data-i="${i}"][data-k="${l.push ? 1 : 0}"]`);
+    await look("cut");
     await v.tap("Ask the AI");
   }
   if (!sure) return;
@@ -362,15 +363,24 @@ try {
       await v.taps("left-handed", "seen enough", "claim looks fair", "Certain");
       await v.sees("The question to ask was");
     });
-    await run("shop", "r-shop-1", async (v, c) => {
-      await v.page.click('[data-i="0"][data-k="1"]');
+    // Every line right, but calling an honest sign a trick still counts as doubting it.
+    await run("shop", "r-shop-2", async (v, c) => {
+      for (const i of c.dials.keys()) await v.page.click(`.scr.on [data-i="${i}"][data-k="0"]`);
+      await v.taps("It leaves room", "Certain");
+      await v.sees("This sign means what it says.");
+    });
+    await run("shop", "r-shop-1", async (v) => {
+      const pick = (i, k) => v.page.click(`.scr.on [data-i="${i}"][data-k="${k}"]`);
+      await v.sees("Pick one on every line.");
+      assert.equal(await v.page.locator("#shop .go").count(), 0, "doing nothing isn't an answer");
+      await pick(0, 1);
+      await pick(1, 2);
+      await v.sees("1 more line to go.");
+      await pick(2, 0);
+      await v.taps("It leaves room", "Certain");
       await v.sees("Then no room costs $19.");
-      await v.taps("worst I can do", "Fairly sure");
-      await v.sees("so you’d be caught");
-      await v.page.click('[data-i="0"][data-k="0"]');
-      await v.tap("worst I can do");
-      await v.sees("You’re being too kind");
-      await solve(v, c, undefined, null); // only the first try asks how sure
+      await v.sees("The sign is still true with “1”.");
+      await v.sees("2 of 3 lines were wrong.");
     });
     await run("dive", "r-dive-1", async (v) => {
       await v.taps("neighbour", "chat group", "Share all", "guessing");
@@ -381,12 +391,15 @@ try {
       await v.sees("Down it came.");
     });
     await run("ask", "r-ask-1", async (v, c) => {
+      const pick = (i, k) => v.page.click(`.scr.on [data-i="${i}"][data-k="${k}"]`);
+      assert.equal(await v.page.locator("#ask .go").count(), 0, "doing nothing isn't an answer");
+      for (const i of c.lines.keys()) await pick(i, 0);
       await v.taps("Ask the AI", "guessing");
       await v.sees("It’s just agreeing");
-      await v.tap("lunch boxes to offices");
-      await v.taps("is brilliant", "Be nice", "Ask the AI");
+      for (const [i, l] of c.lines.entries()) await pick(i, l.push || i === 1 ? 1 : 0);
+      await v.tap("Ask the AI");
       await v.sees("less to go on");
-      await v.tap("lunch boxes to offices");
+      await pick(1, 0);
       await v.tap("Ask the AI");
     });
   });
@@ -422,7 +435,7 @@ try {
     await v.sees("Which way do you lean?");
     await v.tap("Challenge a friend");
     await v.sees("Copied.");
-    assert.match(await v.page.evaluate(() => navigator.clipboard.readText()), /^I caught 1 of 2 traps and I trusted the honest claim\. Can you beat that\? http/);
+    assert.match(await v.page.evaluate(() => navigator.clipboard.readText()), /^In this critical thinking game, I caught 1 of 2 traps and I trusted the honest claim\. Can you beat that\? http/);
     assert.ok(v.sent.some((s) => s.source === "share" && s.item === "score"));
     await v.close();
   });
@@ -474,12 +487,12 @@ try {
     await v.tap("Challenge a friend with these 3");
     await v.sees("Copied.");
     const message = await v.page.evaluate(() => navigator.clipboard.readText());
-    assert.match(message, /^I got 3 of 3 right in \d+ seconds\. Same cases/);
+    assert.match(message, /^I got 3 of 3 rounds right in this critical thinking game, in \d+ seconds\. Same 3 rounds/);
     assert.ok(v.sent.some((s) => s.source === "share" && s.item === "cases"));
     await v.close();
 
     const f = await visitor({ hash: message.split("#")[1] });
-    await f.sees(/Your friend got 3 of 3 right in/);
+    await f.sees(/Your friend got 3 of 3 rounds right in/);
     await f.look("challenge");
     await f.tap("Start");
     for (const id of ids) {

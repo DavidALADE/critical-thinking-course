@@ -17,4 +17,4 @@ export function decodeSet(code) {
 }
 
 export const setText = ({ n, right, secs, fresh, surprises = 0 }) =>
-  `I got ${right} of ${n} right in ${duration(secs)}${fresh ? "" : ", but I’d seen some of them before"}.${surprises ? ` I was certain about ${surprises === 1 ? "one" : surprises} that I got wrong!` : ""} Same cases, your turn. How will you do?`;
+  `I got ${right} of ${n} rounds right in this critical thinking game, in ${duration(secs)}${fresh ? "" : ", but I’d seen some of them before"}.${surprises ? ` I was certain about ${surprises === 1 ? "one" : surprises} that I got wrong!` : ""} Same ${n} rounds, your turn. How will you do?`;

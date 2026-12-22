@@ -94,11 +94,11 @@ test("a few cases aren't enough to say which way someone leans, or whether they'
 
 test("the message to a friend owns up to mistakes", () => {
   const text = (...lists) => shareText(tally(lists.flat()));
-  assert.equal(text(tries(true, 7, 1), tries(false, 3, 2)), "I caught 7 of 8 traps, but I doubted 2 honest claims. Can you beat that?");
-  assert.equal(text(tries(true, 1, 0), tries(false, 3, 0)), "I caught 1 of 1 trap and I trusted all 3 honest claims. Can you beat that?");
-  assert.equal(text(tries(false, 1, 0)), "I trusted the honest claim. Can you beat that?");
-  assert.equal(text(tries(false, 0, 1)), "I doubted 1 honest claim. Can you beat that?");
-  assert.equal(text(tries(true, 0, 1)), "I caught 0 of 1 trap. Can you beat that?");
+  assert.equal(text(tries(true, 7, 1), tries(false, 3, 2)), "In this critical thinking game, I caught 7 of 8 traps, but I doubted 2 honest claims. Can you beat that?");
+  assert.equal(text(tries(true, 1, 0), tries(false, 3, 0)), "In this critical thinking game, I caught 1 of 1 trap and I trusted all 3 honest claims. Can you beat that?");
+  assert.equal(text(tries(false, 1, 0)), "In this critical thinking game, I trusted the honest claim. Can you beat that?");
+  assert.equal(text(tries(false, 0, 1)), "In this critical thinking game, I doubted 1 honest claim. Can you beat that?");
+  assert.equal(text(tries(true, 0, 1)), "In this critical thinking game, I caught 0 of 1 trap. Can you beat that?");
 });
 
 test("the number of scored cases is right", () => {
@@ -116,8 +116,8 @@ test("a challenge survives the trip through a link, and broken links are refused
 });
 
 test("a challenge message says when the sender had seen the cases before", () => {
-  assert.equal(setText({ n: 3, right: 2, secs: 130, fresh: true }), "I got 2 of 3 right in 2 min 10 s. Same cases, your turn. How will you do?");
-  assert.match(setText({ n: 3, right: 3, secs: 59, fresh: false }), /^I got 3 of 3 right in 59 seconds, but I’d seen some of them before\./);
+  assert.equal(setText({ n: 3, right: 2, secs: 130, fresh: true }), "I got 2 of 3 rounds right in this critical thinking game, in 2 min 10 s. Same 3 rounds, your turn. How will you do?");
+  assert.match(setText({ n: 3, right: 3, secs: 59, fresh: false }), /^I got 3 of 3 rounds right in this critical thinking game, in 59 seconds, but I’d seen some of them before\./);
   assert.deepEqual([1, 60, 61].map(duration), ["1 second", "1 min", "1 min 1 s"]);
 });
 
@@ -138,5 +138,5 @@ test("being certain and wrong is pointed out, once there are enough cases", () =
   assert.equal(tally(sure(2, 3, 2)).sureness.verdict, "over");
   const good = tally([...sure(2, 4, 1), ...sure(0, 1, 6)]).sureness;
   assert.deepEqual([good.verdict, good.levels.map((l) => [l.right, l.n])], ["good", [[1, 7], [0, 0], [4, 5]]]);
-  assert.match(setText({ n: 3, right: 2, secs: 9, fresh: true, surprises: 1 }), /9 seconds\. I was certain about one that I got wrong! Same cases/);
+  assert.match(setText({ n: 3, right: 2, secs: 9, fresh: true, surprises: 1 }), /9 seconds\. I was certain about one that I got wrong! Same 3 rounds/);
 });

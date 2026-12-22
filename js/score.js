@@ -52,5 +52,5 @@ export function shareText({ traps, honest }) {
   const caught = traps.n ? `I caught ${traps.right} of ${plural(traps.n, "trap")}` : "";
   const trusted = !honest.n ? "" : doubted ? `I doubted ${plural(doubted, "honest claim")}` : `I trusted ${honest.n === 1 ? "the honest claim" : `all ${honest.n} honest claims`}`;
   const join = doubted ? ", but " : " and ";
-  return `${[caught, trusted].filter(Boolean).join(join)}. Can you beat that?`;
+  return `In this critical thinking game, ${[caught, trusted].filter(Boolean).join(join)}. Can you beat that?`;
 }
