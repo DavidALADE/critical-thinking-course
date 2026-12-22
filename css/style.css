@@ -1618,44 +1618,16 @@ button {
     grid-column: 1/-1;
   }
 }
-/* Mock-up: game 1 in the homepage's colours. The screen is quiet, the claim is Maya's poster, and the only loud things
-   are the people you tap and the button that moves you on. */
-.compare {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  padding: 3px;
-  background: #111;
-  color: #fff;
-  font-weight: 600;
-  font-size: 15px;
-}
-.compare span {
-  margin-right: 6px;
-}
-.compare button {
-  min-height: 40px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 20px;
-  background: none;
-}
-.compare button[aria-pressed="true"] {
-  background: #fff;
-  color: #111;
-}
-.calm body:has(#crowd.on) {
-  background: #fff !important;
-}
-.calm #crowd {
+/* Calmer games, in the homepage's colours. The screen is quiet, the claim is the game's own poster, and the only loud
+   things are what you tap and the button that moves you on. */
+#crowd.calm {
   background: #eaeee5;
   color: #2a0b18;
 }
-.calm #crowd :focus-visible {
+#crowd.calm :focus-visible {
   outline-color: #2a0b18;
 }
-.calm #crowd .body > h1:not(.kick + h1):not(.got) {
+#crowd.calm .body > h1:not(.kick + h1):not(.got) {
   margin-top: 4px;
   padding: 16px 18px 18px;
   border-radius: 14px;
@@ -1665,70 +1637,70 @@ button {
   filter: drop-shadow(0 6px 10px rgba(42, 11, 24, 0.1));
   transform: rotate(-0.6deg);
 }
-.calm #crowd .job {
+#crowd.calm .job {
   margin-top: 14px;
 }
-.calm #crowd .maya p {
+#crowd.calm .maya p {
   background: #fff;
 }
 /* the two groups stand on paper steps */
-.calm #crowd .side .ppl::before {
+#crowd.calm .side .ppl::before {
   background: #fff;
 }
-.calm #crowd .side .blk {
+#crowd.calm .side .blk {
   background: #dccffa;
   color: #2a0b18;
   border-radius: 0 0 12px 12px;
 }
-.calm #crowd .mid:has(#field) {
+#crowd.calm .mid:has(#field) {
   padding-bottom: 14px;
 }
-.calm #crowd .pp svg ellipse {
+#crowd.calm .pp svg ellipse {
   fill: rgba(42, 11, 24, 0.14);
 }
-.calm #crowd .pp svg [fill="#3f93e4"] {
+#crowd.calm .pp svg [fill="#3f93e4"] {
   fill: #2340b8;
 }
-.calm #crowd .pp svg [fill="#ffc400"] {
+#crowd.calm .pp svg [fill="#ffc400"] {
   fill: #ffc61a;
 }
-.calm #crowd .pp svg [fill="#fff7ea"] {
+#crowd.calm .pp svg [fill="#fff7ea"] {
   fill: #e3e7dc;
 }
-.calm #crowd .pp svg [fill="#c48f78"] {
+#crowd.calm .pp svg [fill="#c48f78"] {
   fill: #2a0b18;
 }
-.calm #crowd .mix span:first-child i {
+#crowd.calm .mix span:first-child i {
   background: #ffc61a !important;
 }
-.calm #crowd .mix span:last-child i {
+#crowd.calm .mix span:last-child i {
   background: #2340b8 !important;
 }
 /* the question sits on a white sheet */
-.calm #crowd .foot {
+#crowd.calm .foot {
   background: #fff;
   color: #2a0b18;
   border-radius: 22px 22px 0 0;
   box-shadow: 0 -4px 18px rgba(42, 11, 24, 0.08);
   padding-top: 20px;
 }
-.calm #crowd .op {
+#crowd.calm .op {
   border-color: #2a0b18;
   color: #2a0b18;
 }
-.calm #crowd .op:active {
+#crowd.calm .op:active {
   background: #eaeee5;
 }
-.calm #crowd .op.no {
+#crowd.calm .op.no {
   opacity: 1;
   color: #5c4a52;
   border-color: #b9aeb3;
 }
-.calm #crowd .say,
-.calm #crowd #bub {
+#crowd.calm .say,
+#crowd.calm #bub {
   background: #eaeee5;
 }
-.calm #crowd .go {
+#crowd.calm .go {
   min-height: 62px;
   margin-bottom: 9px;
   border-radius: 31px;
@@ -1744,18 +1716,18 @@ button {
     transform 0.09s,
     box-shadow 0.09s;
 }
-.calm #crowd .go:active {
+#crowd.calm .go:active {
   transform: translateY(7px);
   box-shadow: 0 0 0 #c77d00;
 }
-.calm #crowd .idea {
+#crowd.calm .idea {
   background: #eaeee5;
 }
-.calm #crowd .lrn .hit {
+#crowd.calm .lrn .hit {
   background: #a5c97b;
   color: #2a0b18;
 }
-.calm #crowd .lrn .todo {
+#crowd.calm .lrn .todo {
   background: #c9b5f5;
   color: #2a0b18;
 }

@@ -1,7 +1,7 @@
 // Shows one screen at a time, chosen by the part of the address after "#".
 import { $, cancelLater, go, stage } from "./ui.js";
 import { GAMES, SKILLS } from "./questions.js";
-import { clearProgress, save, state } from "./store.js";
+import { clearProgress } from "./store.js";
 import crowd from "./games/crowd.js";
 import shop from "./games/shop.js";
 import dive from "./games/dive.js";
@@ -69,24 +69,3 @@ document.addEventListener("click", (e) => {
 });
 addEventListener("hashchange", route);
 route();
-
-// Mock-up only, for the preview address: switch game 1 between its colours now and the calmer ones. Delete before going live.
-const calm = (on) => {
-  document.documentElement.classList.toggle("calm", on);
-  bar.innerHTML = `<span>Game 1</span>${["Now", "Calmer"].map((t, i) => `<button type="button" aria-pressed="${on === !!i}">${t}</button>`).join("")}`;
-  bar.querySelectorAll("button").forEach((b, i) => (b.onclick = () => calm(!!i)));
-  // So level 2 and the questions page can be tried without playing all five games first.
-  const skip = document.createElement("button");
-  skip.type = "button";
-  skip.textContent = "Unlock all";
-  skip.onclick = () => {
-    for (const g of GAMES) state.games[g] ??= { solo: [true, true, true], at: Date.now() };
-    save();
-    route();
-  };
-  bar.append(skip);
-};
-const bar = document.createElement("div");
-bar.className = "compare";
-document.body.prepend(bar);
-calm(true);

@@ -6,7 +6,7 @@ export const $ = (id) => document.getElementById(id);
 export const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 // The colour behind each screen, seen when a phone scrolls past the end.
 const BEHIND = {
-  crowd: "#3a0a1e",
+  crowd: "#fff",
   shop: "#07434a",
   dive: "#04162c",
   gap: "#3a0a1e",
