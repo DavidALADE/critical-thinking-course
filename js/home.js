@@ -59,7 +59,7 @@ function next() {
   const i = GAMES.findIndex((g) => !played(g.id));
   if (i === 0) return ["crowd", "Play the first game"];
   if (i > 0) return [GAMES[i].id, `Play game ${i + 1}`];
-  return played("mix") ? ["practice", "Play three quick rounds"] : ["mix", "Try level 2"];
+  return played("mix") ? ["practice", "Play quick rounds"] : ["mix", "Try level 2"];
 }
 const startButton = () => `<a class="go" href="#${next()[0]}"><span>${next()[1]}</span></a>`;
 

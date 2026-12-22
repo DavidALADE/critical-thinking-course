@@ -1699,6 +1699,12 @@ button {
 #score details p + p {
   margin-top: 8px;
 }
+.took {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.32;
+}
 .strip {
   display: grid;
   grid-template-columns: 1fr 1fr;

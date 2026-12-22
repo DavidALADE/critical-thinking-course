@@ -8,7 +8,7 @@ import dive from "./games/dive.js";
 import gap from "./games/gap.js";
 import askAi from "./games/ask-ai.js";
 import mix from "./games/mix.js";
-import practice from "./games/practice.js";
+import practice, { fromChallenge } from "./games/practice.js";
 import questions from "./games/questions.js";
 import trap, { fromFriend } from "./games/trap.js";
 import home from "./home.js";
@@ -52,14 +52,16 @@ function route() {
   cancelLater();
   const hash = location.hash.slice(1);
   const friend = hash.startsWith("t=") ? hash.slice(2) : null;
+  const challenge = hash.startsWith("c=") ? hash.slice(2) : null;
   const [name, game] = hash.split("-");
   const known = Object.hasOwn(SCREENS, name);
   // Anything else, including the plain address, is the homepage.
-  const id = friend !== null ? "trap" : known ? name : "home";
+  const id = friend !== null ? "trap" : challenge !== null ? "practice" : known ? name : "home";
   const [title, build] = SCREENS[id];
   stage(id);
   document.title = `${title} · ${NAME}`;
   if (friend !== null) fromFriend(friend);
+  else if (challenge !== null) fromChallenge(challenge);
   else if (id === "practice") build(GAMES.includes(game) ? game : undefined);
   else build();
   scrollTo(0, 0);

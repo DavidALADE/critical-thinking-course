@@ -3,6 +3,7 @@ import { esc, frame, fromTop, go, next, say, see, stage, textButton } from "../u
 import { GAMES, SKILLS, reminder } from "../questions.js";
 import { finish, played, report, scoreFirstTry, started, state } from "../store.js";
 import { loadRounds } from "../content.js";
+import { duration, startClock, stopClock } from "../timer.js";
 import { TOOLS } from "./tools.js";
 import { scoreStrip } from "./score.js";
 
@@ -62,6 +63,7 @@ function choose(set, i, said) {
   const want = GAMES.indexOf(c.game);
   const [, mid, foot] = frame("mix", `Case ${i + 1} of ${list.length}`);
   let first = null;
+  startClock(); // choosing the question is part of the thinking
   mid.innerHTML = `<h1 class="case ${c.claim.length > 95 ? "smaller" : ""}">${esc(c.claim)}</h1>`;
   foot.innerHTML = `${say("", true)}<h2>Which question would you ask first?</h2><div class="six">${ASK.slice(0, GAMES.length)
     .map((a, k) => `<button type="button" data-k="${k}" style="background:${a[1]}">${a[0]}</button>`)
@@ -91,9 +93,10 @@ function use(set, i, said, asked) {
   const { list, from, total } = set;
   const c = list[i];
   TOOLS[c.game](c, `Case ${i + 1} of ${list.length}`, (ok, message, foot) => {
+    const secs = stopClock();
     report({ source: "mixed", item: `mix-${from + i + 1}`, chosen: ok ? "A" : "B", correct: ok });
-    if (setsPlayed() * SET < total) scoreFirstTry(c.id, c.sound, ok); // after that, the sets come round again
-    const all = [...said, { asked, ok }];
+    if (setsPlayed() * SET < total) scoreFirstTry(c.id, c.sound, ok, secs); // after that, the sets come round again
+    const all = [...said, { asked, ok, secs }];
     const last = i === list.length - 1;
     next(foot, message + (ok ? "" : reminder(c.game, c.sound)), last ? "See how I did" : "Next case", () =>
       last ? profile(set, all) : choose(set, i + 1, all),
@@ -110,7 +113,7 @@ function profile({ list, total }, said) {
   stage("mix");
   const [body, , foot] = frame("mix", "How you did");
   const mark = (ok, word) => `<b class="${ok ? "yes" : "no"}">${ok ? "✓" : "✗"} ${word}</b>`;
-  body.innerHTML = `<h1 class="got">You asked the right question ${said.filter((s) => s.asked).length} of ${list.length} times</h1><div class="prof">${list
+  body.innerHTML = `<h1 class="got">You asked the right question ${said.filter((s) => s.asked).length} of ${list.length} times</h1><p class="took">You took ${duration(said.reduce((t, s) => t + s.secs, 0))}.</p><div class="prof">${list
     .map(
       (c, i) =>
         `<div><i style="background:${ASK[GAMES.indexOf(c.game)][1]}"></i><span>${SKILLS[c.game].question}<small>${SKILLS[c.game].name}</small></span><span class="marks">${mark(said[i].asked, "Asked")}${mark(said[i].ok, "Solved")}</span></div>`,
@@ -125,7 +128,7 @@ function profile({ list, total }, said) {
   fromTop();
   // One thing to work on: the first question they missed, or the first case that went wrong.
   const miss = [said.findIndex((s) => !s.asked), said.findIndex((s) => !s.ok)].find((i) => i >= 0);
-  if (miss === undefined) return foot.append(textButton("Keep practising: three quick rounds", () => go("practice")));
+  if (miss === undefined) return foot.append(textButton("Keep practising: quick rounds", () => go("practice")));
   const { game, sound } = list[miss];
   body.querySelector(".prof").insertAdjacentHTML("afterend", `<div class="work"><b>Work on next</b>${reminder(game, sound)}</div>`);
   foot.append(textButton(`Practise “${SKILLS[game].question}”`, () => go("practice-" + game)));

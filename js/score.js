@@ -6,9 +6,22 @@ const LATEST = 10;
 const ENOUGH = 5; // of each kind, before saying which way someone leans
 const LEAN = 0.25;
 
+const HURRIED = 0.75; // misses this much quicker than right answers are worth mentioning
+
+// The middle time, so one long pause doesn't change it much.
+const middle = (list) => list.map((c) => c.secs).sort((a, b) => a - b)[Math.floor(list.length / 2)];
+
+function pace(list) {
+  const timed = list.filter((c) => c.secs);
+  if (timed.length < ENOUGH) return null;
+  const [right, wrong] = [timed.filter((c) => c.ok), timed.filter((c) => !c.ok)];
+  return { each: middle(timed), hurried: right.length >= ENOUGH && wrong.length >= ENOUGH && middle(wrong) < middle(right) * HURRIED };
+}
+
 const count = (list) => ({ n: list.length, right: list.filter((c) => c.ok).length });
 
-// `list` holds the first try at each case, oldest first: { id, trap, ok }.
+// `list` holds the first try at each case, oldest first: { id, trap, ok, secs }.
+// `secs` is missing for the cases that end a game.
 export function tally(list) {
   const traps = count(list.filter((c) => c.trap));
   const honest = count(list.filter((c) => !c.trap));
@@ -17,7 +30,7 @@ export function tally(list) {
   const lean = !enough ? "early" : gap >= LEAN ? "doubting" : gap <= -LEAN ? "believing" : "even";
   // The first and latest ten must not share a case, or the comparison would mean nothing.
   const change = list.length >= LATEST * 2 ? { first: count(list.slice(0, LATEST)).right, latest: count(list.slice(-LATEST)).right } : null;
-  return { traps, honest, lean, change };
+  return { traps, honest, lean, change, pace: pace(list) };
 }
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;

@@ -60,7 +60,7 @@ export async function onRequestGet({ request, env }) {
 <p class="muted">"Right alone" is the share of no-hint cases answered correctly. Someone who replays a game is counted again.</p>
 <table><tr><th>Game</th><th>Started</th><th>Finished</th><th>Finish rate</th><th>Right alone</th></tr>${GAMES.map(gameRow).join("")}</table>
 <h2>Sharing</h2>
-<table><tr><th>Signs sent</th><th>Real claims shared</th><th>Scores shared</th><th>Friends who played</th><th>Friends who got it right</th></tr><tr><td>${count("share", "trap")}</td><td>${count("share", "wild")}</td><td>${count("share", "score")}</td><td>${friends.n}</td><td>${pct(friends.r, friends.n)}</td></tr></table>
+<table><tr><th>Signs sent</th><th>Real claims shared</th><th>Scores shared</th><th>Challenges sent</th><th>Friends who played</th><th>Friends who got it right</th></tr><tr><td>${count("share", "trap")}</td><td>${count("share", "wild")}</td><td>${count("share", "score")}</td><td>${count("share", "cases")}</td><td>${friends.n}</td><td>${pct(friends.r, friends.n)}</td></tr></table>
 <h2>Checks (first version of the course)</h2>
 <table><tr><th></th><th>Finished</th><th>Average score</th></tr>${row("Starting check", by.start)}${row("Final check", by.end)}</table>
 <h2>Before and after (people who did both)</h2>

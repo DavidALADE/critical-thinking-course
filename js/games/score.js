@@ -1,7 +1,9 @@
 // The score page, and the short version shown after a practice set.
 import { cancelLater, frame, fromTop, go, next, stage, textButton } from "../ui.js";
-import { played, report, state } from "../store.js";
+import { played, state } from "../store.js";
 import { shareText, tally, TOTAL } from "../score.js";
+import { duration } from "../timer.js";
+import { sendText } from "../send.js";
 
 const KINDS = [
   { key: "traps", trap: true, name: "Traps caught", missed: "missed", none: "No traps met yet." },
@@ -38,7 +40,7 @@ export default function score() {
   const playOn = () => go(played("crowd") ? "practice" : "crowd");
   if (!list.length) {
     body.innerHTML = `<h1>Your score starts with your next new case</h1><p class="job">You’ll get two numbers: the traps you catch, and the honest claims you trust.</p>`;
-    return next(foot, "", played("crowd") ? "Play three quick rounds" : "Play the first game", playOn);
+    return next(foot, "", played("crowd") ? "Play quick rounds" : "Play the first game", playOn);
   }
   const t = tally(list);
   const [title, text] = LEANS[t.lean];
@@ -53,35 +55,16 @@ export default function score() {
         ? `<section class="lean"><h2>Then and now</h2><p class="then"><span>First ten cases <b>${t.change.first} right</b></span><span>Latest ten <b>${t.change.latest} right</b></span></p><p>Practice gets harder as you get more right, so holding steady is progress too.</p></section>`
         : ""
     }
-    <details><summary>How the score works</summary><p>Only your first try at each case counts, so replaying one won’t change your score. A trap is caught when you find what’s wrong with it. An honest one is trusted when you leave it as it is.</p><p>A few cases have only two answers, so luck plays a part. The more you play, the more the numbers mean. You’ve met ${list.length} of ${TOTAL} cases.</p></details>`;
+    ${
+      t.pace
+        ? `<section class="lean"><h2>About ${duration(t.pace.each)} a case</h2><p>${t.pace.hurried ? "You’re usually quicker on the ones you get wrong. Slowing down may help." : "There’s no prize for being fast. Take as long as you need."}</p></section>`
+        : ""
+    }
+    <details><summary>How the score works</summary><p>Only your first try at each case counts, so replaying one won’t change your score. A trap is caught when you find what’s wrong with it. An honest one is trusted when you leave it as it is.</p><p>A few cases have only two answers, so luck plays a part. The more you play, the more the numbers mean. You’ve met ${list.length} of ${TOTAL} cases.</p><p>Your time is how long you spend deciding in practice and level 2. It stops when you leave the page, and it never changes your score.</p></details>`;
   const footer = (note = "") => {
-    next(foot, note, "Play three more", playOn);
-    foot.append(textButton("Challenge a friend with my score", () => send(t, footer)));
+    next(foot, note, "Play more", playOn);
+    foot.append(textButton("Challenge a friend with my score", () => sendText({ text: shareText(t), url: location.origin + location.pathname, item: "score", footer })));
   };
   footer();
   fromTop();
-}
-
-async function send(t, footer) {
-  const url = location.origin + location.pathname;
-  const text = shareText(t);
-  const sent = () => report({ source: "share", item: "score" });
-  if (navigator.share) {
-    try {
-      await navigator.share({ text, url });
-      return sent();
-    } catch (e) {
-      if (e.name === "AbortError") return; // they closed the share sheet
-    }
-  }
-  try {
-    await navigator.clipboard.writeText(`${text} ${url}`);
-    sent();
-    footer('<p class="say" role="status">Copied. Paste it into a message to your friend.</p>');
-  } catch {
-    footer('<label class="copy">Copy this and send it to your friend<input readonly></label>');
-    const input = document.querySelector("#score .copy input");
-    input.value = `${text} ${url}`;
-    input.onfocus = () => input.select();
-  }
 }

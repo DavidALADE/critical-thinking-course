@@ -104,5 +104,5 @@ test("accepts the games' answers and shows starts, finishes and shares", async (
   });
   const html = await res.text();
   assert.match(html, /What else is different\?<\/td><td>8<\/td><td>6<\/td><td>75%<\/td><td>50%/);
-  assert.match(html, /<td>0<\/td><td>2<\/td><td>0<\/td><td>4<\/td><td>25%<\/td>/);
+  assert.match(html, /<td>0<\/td><td>2<\/td><td>0<\/td><td>0<\/td><td>4<\/td><td>25%<\/td>/);
 });

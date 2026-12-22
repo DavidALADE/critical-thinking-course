@@ -53,9 +53,9 @@ export function finish(id, solo) {
 
 // Counts the first try at a case towards the score. `sound` means there was nothing wrong with it.
 // Call it before the case is marked as played: one met before the score existed is no longer a first try.
-export function scoreFirstTry(id, sound, ok) {
+export function scoreFirstTry(id, sound, ok, secs) {
   if (state.score.some((c) => c.id === id)) return;
-  state.score.push({ id, trap: !sound, ok });
+  state.score.push({ id, trap: !sound, ok, secs });
   save();
 }
 

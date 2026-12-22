@@ -14,5 +14,5 @@ export default function questions() {
       return `<details><summary><b>${s.question}</b><span>${s.name}</span></summary><p>${s.why}</p><p><strong>For example:</strong> ${s.example}</p><p><strong>Ask it when you hear:</strong> ${s.hear}</p><p><strong>When it holds up:</strong> ${s.holds}</p><a href="#practice-${g}">Practise this one</a></details>`;
     }).join("")}</div>`;
   if (missing.length) next(foot, "", `Play game ${GAMES.indexOf(missing[0]) + 1}`, () => go(missing[0]));
-  else next(foot, "", played("mix") ? "Play three quick rounds" : "Try level 2", () => go(played("mix") ? "practice" : "mix"));
+  else next(foot, "", played("mix") ? "Play quick rounds" : "Try level 2", () => go(played("mix") ? "practice" : "mix"));
 }

@@ -28,6 +28,7 @@ npm run e2e     # plays every game on a phone-sized screen (needs Playwright)
 - `js/ui.js` pieces every game shares; `js/games/` one file per game
 - `js/practice-picker.js`, `js/trap-code.js` and `js/score.js` logic with no page access, tested in Node
 - `js/store.js` progress in the browser, and the anonymous score counter
+- `js/timer.js` how long someone spends deciding; `js/challenge.js` the link that gives a friend the same cases
 - `content/rounds.json` cases for practice and level 2, grouped by the game whose question they need (level 2 is played five at a time, in order)
 - `js/games/tools.js` the five tools those cases are played with
 - `functions/` the score counter and the private results page (Cloudflare Pages Functions)
@@ -43,6 +44,7 @@ npm run e2e     # plays every game on a phone-sized screen (needs Playwright)
 - Results show what was right and wrong, with the answer.
 - The score is two numbers, traps caught and honest ones trusted, never one. Only the first try at a case
   counts. The last case in the "How would they know?" game isn't scored, because it marks how far you checked.
+- Time is shown after a set, never during it, and it never changes the score. It stops while the page is hidden.
 - Nothing needs knowledge of a particular country.
 
 ## Privacy
@@ -50,6 +52,7 @@ npm run e2e     # plays every game on a phone-sized screen (needs Playwright)
 Progress stays in the learner's browser. The score counter stores the date, which question,
 which option and whether it was right. It never receives typed text: a "Caught in the wild"
 card is drawn on the device, and a sign sent to a friend is three choices packed into the link.
+A challenge link holds which cases were played, how many were right, and the time taken.
 
 ## The first version
 

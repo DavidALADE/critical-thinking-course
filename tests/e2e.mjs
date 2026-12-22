@@ -23,7 +23,7 @@ const browser = await chromium.launch();
 
 // Which case is on screen.
 async function current(v, game) {
-  await v.sees(/(Round|Case) \d of/);
+  await v.sees(/(Round|Case) \d+ of/);
   const text = (await v.page.locator(`#${game} .top, #${game} .mid`).allInnerTexts()).join(" ").replace(/\s+/g, " ");
   const c = content[game].find((x) => text.includes(x.claim || x.base || (x.post && x.post.join(" ")) || x.lines[0].t));
   assert.ok(c, `unknown case on screen: ${text.slice(0, 200)}`);
@@ -109,6 +109,7 @@ async function visitor({ hash = "", saved = {}, width = 390, height = 740, share
     }
   };
   const sees = (text) => page.getByText(text).filter({ visible: true }).first().waitFor();
+  if (hash.startsWith("practice-")) await tap("3 rounds");
   const screen = () => page.evaluate(() => location.hash);
   return { page, sent, tap, taps, people, look, sees, screen, close: () => context.close() };
 }
@@ -265,6 +266,7 @@ try {
     await v.sees("confounder");
     await v.look("questions-open");
     await v.page.click('#questions a[href="#practice-crowd"]');
+    await v.tap("3 rounds");
     await v.sees("Round 1 of 3");
     await v.close();
   });
@@ -282,6 +284,7 @@ try {
     await v.sees("Work on next");
     await v.look("mix-work");
     await v.tap(`Practise “${SKILLS[content.mix[5].game].question}”`);
+    await v.tap("3 rounds");
     await v.sees("Round 1 of 3");
     await v.close();
   });
@@ -418,11 +421,84 @@ try {
     await v.close();
   });
 
+  await play("people choose how many rounds to play", async () => {
+    const v = await visitor({ hash: "practice", saved: { "tit.v2": allPlayed } });
+    await v.look("practice-size");
+    for (const n of [10, 5]) {
+      await v.tap(`${n} rounds`);
+      for (let i = 1; i <= n; i++) {
+        await v.sees(`Round ${i} of ${n}`);
+        const on = await v.page.evaluate(() => document.querySelector(".scr.on").id);
+        await solve(v, await current(v, on));
+        await v.tap(/Next round|See how/);
+      }
+      await v.sees(`${n} of ${n} right first time`);
+      await v.sees(n === 10 ? "Play ten more" : "Play five more");
+      await v.look(`practice-end-of-${n}`);
+      await v.tap("Play a different number");
+    }
+    await v.close();
+  });
+
+  await play("a friend plays the same three cases, and both results are shown", async () => {
+    const v = await visitor({ hash: "practice-crowd", saved: { "tit.v2": allPlayed } });
+    const ids = [];
+    for (let i = 0; i < 3; i++) {
+      const c = await current(v, "crowd");
+      ids.push(c.id);
+      if (!i) {
+        // Time away from the page isn't counted.
+        await v.page.evaluate(() => {
+          Object.defineProperty(document, "hidden", { value: true, configurable: true });
+          document.dispatchEvent(new Event("visibilitychange"));
+        });
+        await v.page.waitForTimeout(4000);
+        await v.page.evaluate(() => {
+          delete document.hidden;
+          document.dispatchEvent(new Event("visibilitychange"));
+        });
+      }
+      await solve(v, c);
+      await v.tap(/Next round|See how/);
+    }
+    const secs = await v.page.evaluate(() => JSON.parse(localStorage.getItem("tit.v2")).score.map((c) => c.secs));
+    assert.ok(secs[0] >= 1 && secs[0] < 4, `the first case took ${secs[0]}`);
+    await v.sees(/^You took \d+ seconds\.$/);
+    await v.look("practice-time");
+    await v.tap("Challenge a friend with these 3");
+    await v.sees("Copied.");
+    const message = await v.page.evaluate(() => navigator.clipboard.readText());
+    assert.match(message, /^I got 3 of 3 right in \d+ seconds\. Same cases/);
+    assert.ok(v.sent.some((s) => s.source === "share" && s.item === "cases"));
+    await v.close();
+
+    const f = await visitor({ hash: message.split("#")[1] });
+    await f.sees(/Your friend got 3 of 3 right in/);
+    await f.look("challenge");
+    await f.tap("Start");
+    for (const id of ids) {
+      const c = await current(f, "crowd");
+      assert.equal(c.id, id);
+      await solve(f, c);
+      await f.tap(/Next round|See how/);
+    }
+    await f.sees(/You took .* Your friend got 3 of 3 in/);
+    await f.look("challenge-end");
+    await f.tap("Play the first game");
+    assert.equal(await f.screen(), "#crowd");
+    await f.close();
+    const junk = await visitor({ hash: "c=crowd-99~1~5" });
+    await junk.sees("Critical thinking is a skill");
+    await junk.close();
+  });
+
   await play("the score page says what the numbers mean", async () => {
     const list = [...content.crowd, ...content.shop, ...content.dive].map((c, i) => ({ id: c.id, trap: !c.sound, ok: c.sound ? i % 2 === 0 : i > 6 }));
+    for (const c of list) c.secs = c.ok ? 40 : 15;
     for (const width of [320, 390, 1280]) {
       const v = await visitor({ hash: "score", width, saved: { "tit.v2": { ...allPlayed, score: list } } });
       await v.sees("Then and now");
+      await v.sees("quicker on the ones you get wrong");
       await v.page.waitForTimeout(400);
       assert.equal(await v.page.evaluate(() => scrollY), 0, "the score is read from the top");
       await v.look("score-top");
