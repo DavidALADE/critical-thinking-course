@@ -27,7 +27,7 @@ export function stage(id) {
 
 export const say = (text, hidden = false) => `<p class="say" role="status" ${hidden ? "hidden" : ""}>${text}</p>`;
 
-const BACK = '<button class="back" type="button" data-to="home">← All five</button>';
+const BACK = '<button class="back" type="button" data-to="home">← Home</button>';
 const CALM = matchMedia("(prefers-reduced-motion: reduce)");
 
 export function go(screen) {
@@ -102,7 +102,7 @@ export const frame = (id, where) => {
 };
 export function endCard(box, q, how, to, label) {
   next(box, `<h2>${q}</h2><p style="margin-top:10px">${how}</p>`, "What did I just learn?", () => learned(to, label), "end");
-  box.append(textButton("See all five questions", () => go("home")));
+  box.append(textButton("Back to the homepage", () => go("home")));
 }
 
 // Three new cases with no hints, then a list of what you got right and wrong.
@@ -162,6 +162,16 @@ export const SAM = fig(["#e9b98f", "#d39c70"], ["", '<path d="M52 70q-4-36 36-36
     ['<circle cx="86" cy="28" r="17" fill="#2a0715"/>', '<path d="M53 72q0-38 33-38t33 38q-14-6-20-22-16 16-46 22z" fill="#2a0715"/>'],
     "#0d8f8a",
   );
+export const MAYA = fig(
+  ["#b87446", "#a86038"],
+  ['<path d="M46 74q-10-62 40-62t42 62l6 44H40z" fill="#3a0a1e"/>', '<path d="M53 72q2-36 40-34 26 2 26 34-22-2-32-18-10 16-34 18z" fill="#3a0a1e"/>'],
+  "#ffc400",
+);
+export const YOU = fig(
+  ["#f0c8a0", "#d9a97e"],
+  ['<path d="M48 80q-6-54 38-54t38 54l-6 18H54z" fill="#a8452f"/>', '<path d="M54 68q0-30 32-30t32 30q-20 2-40-12-8 10-24 12z" fill="#a8452f"/>'],
+  "#7a3fa0",
+);
 // The idea behind each game, shown only after playing it. "You showed" comes from the no-hint cases alone.
 const LEARN = {
   crowd: [

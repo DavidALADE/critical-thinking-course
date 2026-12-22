@@ -45,5 +45,5 @@ function done(round, said, { game, pool }) {
   next(foot, more ? "" : "<p>You’ve played every round here. You can go again to make it stick.</p>", more ? "Play three more" : "Play them again", () =>
     practice(game),
   );
-  foot.append(textButton("See all five questions", () => go("home")));
+  foot.append(textButton("Back to the homepage", () => go("home")));
 }
