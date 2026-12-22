@@ -140,17 +140,9 @@ function meetThem(home) {
 const OPENERS = [
   ["Don’t believe this poster", "Good. You looked.", "That’s critical thinking: looking behind a claim before you believe it."],
   ["Everyone else tapped this", "We made that up.", "We never counted. We wanted to hurry you. Critical thinking is noticing the push, then checking."],
-  [
-    "100% paper-free poster",
-    "So is every web page.",
-    "It’s true, and it tells you nothing. Critical thinking is seeing past words that only sound good.",
-  ],
+  ["This poster is paper free", "So is every web page.", "It’s true, and it tells you nothing. Critical thinking is seeing past words that only sound good."],
   ["Experts love this poster", "There were no experts.", "We just wrote that. Critical thinking is checking who’s really behind a claim."],
-  [
-    "This poster has a fold",
-    "Yes, it does.",
-    "You checked, and it’s true. Critical thinking isn’t doubting everything. It’s finding out what you can trust.",
-  ],
+  ["This poster has a fold", "Yes, it does.", "You checked, and it’s true. Critical thinking isn’t doubting everything. It’s finding out what you can trust."],
 ];
 // Starts anywhere, then takes turns, so nobody gets the same one twice in a row.
 let opener = Math.floor(Math.random() * OPENERS.length);
