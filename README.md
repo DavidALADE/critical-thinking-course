@@ -4,6 +4,9 @@ Critical thinking you can play. Five short games each teach one question to ask,
 you in a situation where not asking it costs you something. Then a mixed level with no labels,
 practice rounds, and two things to share with a friend.
 
+Live at https://playthinkitthrough.app. Cloudflare Pages publishes `main` there. Two redirect rules in the
+Cloudflare account ("Bulk Redirects") send the first address, `critical-thinking-course-8c7.pages.dev`, and `www.` to it.
+
 ## Run it
 
 No build step and no dependencies. Serve the folder and open it:
