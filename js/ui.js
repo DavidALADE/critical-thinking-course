@@ -13,11 +13,11 @@ const BEHIND = {
   ask: "#fff",
   mix: "#fff",
   practice: "#fff",
-  trap: "#15174f",
-  share: "#15174f",
-  wild: "#2f1250",
+  trap: "#fff",
+  share: "#eaeee5",
+  wild: "#fff",
   home: "#3a0a1e",
-  about: "#fff1dc",
+  about: "#eaeee5",
   questions: "#fff",
 };
 
