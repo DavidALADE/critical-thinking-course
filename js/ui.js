@@ -1,5 +1,6 @@
 // Shared pieces every game is built from: the question box, the screen frame, no-hint rounds and end pages.
 import { state, finish, report } from "./store.js";
+import { reached } from "./visit.js";
 import { GAMES, SKILLS } from "./questions.js";
 
 export const $ = (id) => document.getElementById(id);
@@ -59,6 +60,7 @@ export function textButton(label, fn) {
 export function ask(box, q, ops, done, row) {
   box.innerHTML = `<p class="say" role="status" hidden></p><h2></h2><div class="ops ${row ? "row" : ""}"></div>`;
   box.querySelector("h2").textContent = q;
+  reached(q);
   const say = box.querySelector(".say"),
     o = box.querySelector(".ops");
   for (const a of ops) {
@@ -98,6 +100,7 @@ export function next(box, html, label, f, cls = "") {
 export const frame = (id, where) => {
   $(id).innerHTML =
     `<div class="top"><div class="bar">${BACK}<span>${where}</span></div><div class="body"></div></div><div class="mid"></div><div class="foot"><div></div></div>`;
+  reached(where);
   $(id).focus({ preventScroll: true });
   scrollTo(0, 0);
   return [$(id).querySelector(".body"), $(id).querySelector(".mid"), $(id).querySelector(".foot>div")];
