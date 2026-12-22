@@ -7,19 +7,19 @@ export const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt
 // The colour behind each screen, seen when a phone scrolls past the end.
 const BEHIND = {
   crowd: "#fff",
-  shop: "#07434a",
-  dive: "#04162c",
-  gap: "#3a0a1e",
-  ask: "#560f33",
-  mix: "#3a0a1e",
-  practice: "#3a0a1e",
+  shop: "#fff",
+  dive: "#fff",
+  gap: "#fff",
+  ask: "#fff",
+  mix: "#fff",
+  practice: "#fff",
   trap: "#15174f",
   share: "#15174f",
   wild: "#2f1250",
   home: "#3a0a1e",
   about: "#fff1dc",
-  score: "#2a0b18",
-  questions: "#eaeee5",
+  score: "#fff",
+  questions: "#fff",
 };
 
 // Puts one screen in front. Practice borrows the games' screens, so this isn't always the address.

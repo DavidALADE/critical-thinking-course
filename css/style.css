@@ -207,9 +207,6 @@ button {
   max-width: 160px;
   line-height: 1.2;
 }
-#crowd {
-  background: linear-gradient(#ffb36b, #ff7350 46%, #f2553f);
-}
 #left {
   min-height: 44px;
   display: flex;
@@ -327,13 +324,6 @@ button {
 #shop .mid:empty {
   flex: none;
 }
-#shop {
-  background: #0d6b75;
-  color: #fff;
-}
-#shop .foot {
-  background: #07434a;
-}
 .sign {
   margin: 2px 0 14px;
   padding: 14px 10px 12px;
@@ -440,17 +430,10 @@ button {
 }
 /* dive */
 #dive {
-  color: #fff;
-  background: linear-gradient(#c9f1ff 0, #33b9d8 12%, #127fae 38%, #0a4c80 66%, #041a35);
+  background: linear-gradient(#eaeee5 0, #dbe9ea 12%, #c2dde6 38%, #a6cddd 66%, #8bbcd1);
   background-size: 100% 420%;
   background-position: 0 var(--d, 0%);
   transition: background-position 1s;
-}
-#dive .foot {
-  background: #04162c;
-}
-#dive.up .bar {
-  color: #04223f;
 }
 #dive .mid {
   flex: 1;
@@ -592,12 +575,6 @@ button {
   margin-bottom: 10px;
 }
 /* tower */
-#gap {
-  background: linear-gradient(#ffe37a, #ffc52e 60%, #f7a823);
-}
-#gap .foot {
-  background: #3a0a1e;
-}
 #gap .mid {
   flex: 1;
   display: flex;
@@ -684,12 +661,6 @@ button {
   }
 }
 /* asking an AI */
-#ask {
-  background: linear-gradient(#ffc3d9, #ff93ba 60%, #f3719f);
-}
-#ask .foot {
-  background: #560f33;
-}
 #ask .mid {
   flex: 1;
   display: flex;
@@ -822,39 +793,28 @@ button {
   font-size: 30px;
 }
 /* the five questions, to come back to */
-#questions {
-  background: #eaeee5;
-  color: #2a0b18;
-}
-#questions .foot {
-  background: #fff;
-}
-#questions .go {
-  background: #ffc61a;
-  color: #2a0b18;
-}
-.keep {
+.mine {
   display: grid;
   gap: 10px;
   margin-bottom: 24px;
 }
-.keep details,
-.keep .todo {
+.mine details,
+.mine .todo {
   background: #fff;
   border-radius: 14px;
   padding: 0 16px;
   line-height: 1.4;
 }
-.keep summary {
+.mine summary {
   cursor: pointer;
   list-style: none;
   padding: 13px 34px 13px 0;
   position: relative;
 }
-.keep summary::-webkit-details-marker {
+.mine summary::-webkit-details-marker {
   display: none;
 }
-.keep summary::after {
+.mine summary::after {
   content: "+";
   position: absolute;
   right: 2px;
@@ -862,24 +822,24 @@ button {
   font-size: 28px;
   line-height: 1;
 }
-.keep details[open] summary::after {
+.mine details[open] summary::after {
   content: "–";
 }
-.keep summary b {
+.mine summary b {
   display: block;
   font-size: 19px;
   font-weight: 800;
   line-height: 1.25;
 }
-.keep p {
+.mine p {
   margin-bottom: 10px;
 }
-.keep a {
+.mine a {
   color: inherit;
   display: block;
   padding: 10px 0 16px;
 }
-.keep .todo {
+.mine .todo {
   background: none;
   border: 2px dashed #7d6b72;
   padding: 14px 16px;
@@ -920,12 +880,6 @@ button {
   margin-bottom: 6px;
 }
 /* level 2 */
-#mix {
-  background: #fff1dc;
-}
-#mix .foot {
-  background: #3a0a1e;
-}
 #mix .mid {
   flex: 1;
   display: flex;
@@ -1263,10 +1217,6 @@ button {
 }
 .prof .no {
   color: #b3122f;
-}
-/* practice */
-#practice {
-  background: #fff1dc;
 }
 .lrn p + p {
   margin-top: 8px;
@@ -1619,13 +1569,6 @@ button {
   }
 }
 /* score: the two numbers, on the same quiet wall as the homepage. Every word is at least 7:1. */
-#score {
-  background: #eaeee5;
-  color: #2a0b18;
-}
-#score .foot {
-  background: #2a0b18;
-}
 #score :is(.kind, .lean) {
   background: #fff;
   border-radius: 14px;
@@ -1747,87 +1690,105 @@ button {
 }
 /* Calmer games, in the homepage's colours. The screen is quiet, the claim is the game's own poster, and the only loud
    things are what you tap and the button that moves you on. */
-#crowd.calm {
-  background: #eaeee5;
+.scr.calm {
+  background-color: #eaeee5;
   color: #2a0b18;
 }
-#crowd.calm :focus-visible {
+/* each game's poster, as on the homepage */
+#crowd {
+  --poster: #c9b5f5;
+}
+#shop {
+  --poster: #2340b8;
+  --on-poster: #fff;
+}
+#dive {
+  --poster: #f7bcd3;
+}
+#gap {
+  --poster: #ff8648;
+}
+#ask {
+  --poster: #a5c97b;
+}
+.scr.calm :focus-visible {
   outline-color: #2a0b18;
 }
-#crowd.calm .body > h1:not(.kick + h1):not(.got) {
+.scr.calm .body > h1:not(.kick + h1):not(.got) {
   margin-top: 4px;
   padding: 16px 18px 18px;
   border-radius: 14px;
-  background: #c9b5f5;
+  background: var(--poster, #fff);
+  color: var(--on-poster, #2a0b18);
   font-size: clamp(33px, 9.2vw, 56px);
   letter-spacing: 0.01em;
   filter: drop-shadow(0 6px 10px rgba(42, 11, 24, 0.1));
   transform: rotate(-0.6deg);
 }
-#crowd.calm .job {
+#crowd .job {
   margin-top: 14px;
 }
-#crowd.calm .maya p {
+.scr.calm .maya p {
   background: #fff;
 }
 /* the two groups stand on paper steps */
-#crowd.calm .side .ppl::before {
+#crowd .side .ppl::before {
   background: #fff;
 }
-#crowd.calm .side .blk {
+#crowd .side .blk {
   background: #dccffa;
   color: #2a0b18;
   border-radius: 0 0 12px 12px;
 }
-#crowd.calm .mid:has(#field) {
+#crowd .mid:has(#field) {
   padding-bottom: 14px;
 }
-#crowd.calm .pp svg ellipse {
+#crowd .pp svg ellipse {
   fill: rgba(42, 11, 24, 0.14);
 }
-#crowd.calm .pp svg [fill="#3f93e4"] {
+#crowd .pp svg [fill="#3f93e4"] {
   fill: #2340b8;
 }
-#crowd.calm .pp svg [fill="#ffc400"] {
+#crowd .pp svg [fill="#ffc400"] {
   fill: #ffc61a;
 }
-#crowd.calm .pp svg [fill="#fff7ea"] {
+#crowd .pp svg [fill="#fff7ea"] {
   fill: #e3e7dc;
 }
-#crowd.calm .pp svg [fill="#c48f78"] {
+#crowd .pp svg [fill="#c48f78"] {
   fill: #2a0b18;
 }
-#crowd.calm .mix span:first-child i {
+#crowd .mix span:first-child i {
   background: #ffc61a !important;
 }
-#crowd.calm .mix span:last-child i {
+#crowd .mix span:last-child i {
   background: #2340b8 !important;
 }
 /* the question sits on a white sheet */
-#crowd.calm .foot {
+.scr.calm .foot {
   background: #fff;
   color: #2a0b18;
   border-radius: 22px 22px 0 0;
   box-shadow: 0 -4px 18px rgba(42, 11, 24, 0.08);
   padding-top: 20px;
 }
-#crowd.calm .op {
+.scr.calm .op {
   border-color: #2a0b18;
   color: #2a0b18;
 }
-#crowd.calm .op:active {
+.scr.calm .op:active {
   background: #eaeee5;
 }
-#crowd.calm .op.no {
+.scr.calm .op.no {
   opacity: 1;
   color: #5c4a52;
   border-color: #b9aeb3;
 }
-#crowd.calm .say,
-#crowd.calm #bub {
+.scr.calm .say,
+#bub {
   background: #eaeee5;
 }
-#crowd.calm .go {
+.scr.calm .go {
   min-height: 62px;
   margin-bottom: 9px;
   border-radius: 31px;
@@ -1843,20 +1804,139 @@ button {
     transform 0.09s,
     box-shadow 0.09s;
 }
-#crowd.calm .go:active {
+.scr.calm .go:active {
   transform: translateY(7px);
   box-shadow: 0 0 0 #c77d00;
 }
-#crowd.calm .idea {
+.scr.calm .idea {
   background: #eaeee5;
 }
-#crowd.calm .lrn .hit {
+.scr.calm .lrn .hit {
   background: #a5c97b;
   color: #2a0b18;
 }
-#crowd.calm .lrn .todo {
-  background: #c9b5f5;
+.scr.calm .lrn .todo {
+  background: var(--poster);
+  color: var(--on-poster, #2a0b18);
+}
+/* the sale sign */
+.calm .sign {
+  border: 0;
+  border-radius: 14px;
+  padding: 22px 16px;
+  background: var(--poster);
+  color: var(--on-poster);
+  filter: drop-shadow(0 6px 10px rgba(42, 11, 24, 0.1));
+  transform: rotate(-0.6deg);
+}
+.calm .sign.off {
+  background: #d3d8cc;
+  color: #4a3a42;
+}
+.calm .good {
+  background: #fff;
   color: #2a0b18;
+}
+.calm .it + .it,
+.calm .dial + .dial {
+  border-top: 1px solid rgba(42, 11, 24, 0.16);
+}
+.calm .pct button,
+.calm .dial button {
+  border-color: #2340b8;
+  color: #2a0b18;
+}
+@media (max-width: 350px) {
+  .calm .pct button {
+    font-size: 14px;
+  }
+}
+.calm .pct button[aria-pressed="true"],
+.calm .dial button[aria-pressed="true"] {
+  background: #2340b8;
+  color: #fff;
+}
+/* the dive: the water gets deeper, never dark */
+.calm .post {
+  background: var(--poster);
+  color: #2a0b18;
+  filter: drop-shadow(0 6px 10px rgba(42, 11, 24, 0.1));
+}
+.calm .post .w {
+  color: inherit;
+}
+.calm .post button.w {
+  background: #fbdde9;
+  box-shadow: 0 0 0 4px #fbdde9;
+}
+.calm .post .cut {
+  opacity: 1;
+  color: #45303b;
+}
+.calm .post button.cut {
+  background: none;
+  box-shadow: 0 0 0 2px #5c4a52;
+}
+.calm .wreck {
+  border-color: #2a0b18;
+  background: rgba(255, 255, 255, 0.5);
+  color: #2a0b18;
+}
+.calm .lvl > div,
+.calm .wreck.open {
+  background: #fff;
+}
+/* the tower */
+.calm .bk {
+  background: #dcb88f;
+  color: #2a0b18;
+}
+.calm .bk.plan {
+  background: var(--poster);
+}
+.calm .bk.base {
+  background: #a5c97b;
+}
+.calm .bk.pick {
+  margin: 0 0 4px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 0 0 3px #2a0b18;
+}
+.calm .bk.keep {
+  background: #dcb88f;
+  box-shadow: inset 0 0 0 3px #2a0b18;
+}
+.calm .arg p:last-child {
+  background: var(--poster);
+  color: #2a0b18;
+}
+/* the chat with an AI */
+.calm .q {
+  background: var(--poster);
+  color: #2a0b18;
+}
+.calm .q button {
+  border-color: #2a0b18;
+  background: #d3e6bb;
+  color: #2a0b18;
+}
+.calm .q.edit button.out {
+  background: none;
+  color: #2a0b18;
+}
+/* level 2: the claim is a blank poster, because nobody has said which question it needs */
+.calm .mid:has(.case) {
+  padding: 0 20px;
+}
+.calm .case {
+  padding: 24px 20px;
+  border-radius: 14px;
+  background: #fff;
+  filter: drop-shadow(0 6px 10px rgba(42, 11, 24, 0.1));
+  transform: rotate(-0.6deg);
 }
 @media (prefers-reduced-motion: reduce) {
   * {

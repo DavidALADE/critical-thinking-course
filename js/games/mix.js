@@ -7,13 +7,13 @@ import { duration, startClock, stopClock } from "../timer.js";
 import { TOOLS } from "./tools.js";
 import { scoreStrip } from "./score.js";
 
-// Each question and its colour.
+// Each question and its colour, which is its poster’s on the homepage (lighter for the blue one, so dark text reads on it).
 export const ASK = [
-  [SKILLS.crowd.question, "#ff8a68"],
-  [SKILLS.shop.question, "#5cc6c4"],
-  [SKILLS.dive.question, "#5fbfe4"],
-  [SKILLS.gap.question, "#ffd23f"],
-  [SKILLS.ask.question, "#ff9dc0"],
+  [SKILLS.crowd.question, "#c9b5f5"],
+  [SKILLS.shop.question, "#8fc0f0"],
+  [SKILLS.dive.question, "#f7bcd3"],
+  [SKILLS.gap.question, "#ff8648"],
+  [SKILLS.ask.question, "#a5c97b"],
   ["None. It holds up", "#ffffff"], // offered on a "Caught in the wild" card, where there may be nothing to catch
 ];
 const SET = 5; // cases played in one go

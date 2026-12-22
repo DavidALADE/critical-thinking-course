@@ -39,12 +39,12 @@ export default function score() {
   const list = state.score;
   const playOn = () => go(played("crowd") ? "practice" : "crowd");
   if (!list.length) {
-    body.innerHTML = `<h1>Your score starts with your next new case</h1><p class="job">You’ll get two numbers: the traps you catch, and the honest claims you trust.</p>`;
+    body.innerHTML = `<h1 class="got">Your score starts with your next new case</h1><p class="job">You’ll get two numbers: the traps you catch, and the honest claims you trust.</p>`;
     return next(foot, "", played("crowd") ? "Play quick rounds" : "Play the first game", playOn);
   }
   const t = tally(list);
   const [title, text] = LEANS[t.lean];
-  body.innerHTML = `<h1>Can you tell a trap from the truth?</h1>
+  body.innerHTML = `<h1 class="got">Can you tell a trap from the truth?</h1>
     ${KINDS.map((k) => {
       const { n, right } = t[k.key];
       return `<section class="kind ${k.key}"><h2>${k.name}</h2>${n ? `<p>${big(t[k.key])}<span>${n - right} ${k.missed}</span></p>${tiles(k)}` : `<p>${k.none}</p>`}</section>`;

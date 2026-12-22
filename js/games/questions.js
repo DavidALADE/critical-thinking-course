@@ -7,8 +7,8 @@ export default function questions() {
   const [body, , foot] = frame("questions", "Your questions");
   const missing = GAMES.filter((g) => !played(g));
   // A question is only shown once its game has been played, because finding it is the game.
-  body.innerHTML = `<h1>${missing.length ? `You have ${GAMES.length - missing.length} of the 5 questions` : "Your five questions"}</h1><p class="lead">Ask one of these before you believe, buy or share. Tap a question to see why it works.</p>
-    <div class="keep">${GAMES.map((g, i) => {
+  body.innerHTML = `<h1 class="got">${missing.length ? `You have ${GAMES.length - missing.length} of the 5 questions` : "Your five questions"}</h1><p class="lead">Ask one of these before you believe, buy or share. Tap a question to see why it works.</p>
+    <div class="mine">${GAMES.map((g, i) => {
       const s = SKILLS[g];
       if (!played(g)) return `<a class="todo" href="#${g}">Play game ${i + 1} to get this one</a>`;
       return `<details><summary><b>${s.question}</b><span>${s.name}</span></summary><p>${s.why}</p><p><strong>For example:</strong> ${s.example}</p><p><strong>Ask it when you hear:</strong> ${s.hear}</p><p><strong>When it holds up:</strong> ${s.holds}</p><a href="#practice-${g}">Practise this one</a></details>`;
