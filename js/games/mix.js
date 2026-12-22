@@ -1,8 +1,9 @@
 // Level 2: a claim and no label. Pick the tool that fits, then use it.
-import { esc, frame, go, next, say, see, stage, textButton } from "../ui.js";
-import { finish, played, report, started, state } from "../store.js";
+import { esc, frame, fromTop, go, next, say, see, stage, textButton } from "../ui.js";
+import { finish, played, report, scoreFirstTry, started, state } from "../store.js";
 import { loadRounds } from "../content.js";
 import { TOOLS } from "./tools.js";
+import { scoreStrip } from "./score.js";
 
 // The question behind each game, its colour, and what it looks like as a tool.
 export const ASK = [
@@ -66,10 +67,11 @@ function choose(set, i, said) {
 }
 
 function use(set, i, said, tool) {
-  const { list, from } = set;
+  const { list, from, total } = set;
   const c = list[i];
   TOOLS[c.game](c, `Case ${i + 1} of ${list.length}`, (ok, message, foot) => {
     report({ source: "mixed", item: `mix-${from + i + 1}`, chosen: ok ? "A" : "B", correct: ok });
+    if (setsPlayed() * SET < total) scoreFirstTry(c.id, c.sound, ok); // after that, the sets come round again
     const all = [...said, { tool, ok }];
     const last = i === list.length - 1;
     next(foot, message, last ? "See how I did" : "Next case", () => (last ? profile(set, all) : choose(set, i + 1, all)));
@@ -92,10 +94,11 @@ function profile({ list, total }, said) {
     )
     .join(
       "",
-    )}</div><p class="hint gap">“Picked” means you chose it first time. “Used” means you got the case right first time. It’s only five cases, so treat it as a hint and not a verdict.</p>`;
+    )}</div>${scoreStrip()}<p class="hint gap">“Picked” means you chose it first time. “Used” means you got the case right first time. It’s only five cases, so treat it as a hint and not a verdict.</p>`;
   if (state.mixSets * SET < total) {
     next(foot, "", "Play five more", mix);
     foot.append(textButton("Share something with a friend", () => go("share")));
   } else next(foot, "", "Share something with a friend", () => go("share"));
   foot.append(textButton("Keep practising: three quick rounds", () => go("practice")));
+  fromTop();
 }

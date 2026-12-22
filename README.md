@@ -26,7 +26,7 @@ npm run e2e     # plays every game on a phone-sized screen (needs Playwright)
 
 - `js/main.js` shows one screen at a time, chosen by the address after `#`
 - `js/ui.js` pieces every game shares; `js/games/` one file per game
-- `js/practice-picker.js` and `js/trap-code.js` logic with no page access, tested in Node
+- `js/practice-picker.js`, `js/trap-code.js` and `js/score.js` logic with no page access, tested in Node
 - `js/store.js` progress in the browser, and the anonymous score counter
 - `content/rounds.json` cases for practice and level 2, grouped by the game whose tool they use (level 2 is played five at a time, in order)
 - `js/games/tools.js` the five tools those cases are played with
@@ -41,6 +41,8 @@ npm run e2e     # plays every game on a phone-sized screen (needs Playwright)
 - Practice uses the hands, not a list of answers: ask people, stretch a sign, dive, pull blocks, fix a message.
 - Some claims hold up, so doubting everything loses.
 - Results show what was right and wrong, with the answer.
+- The score is two numbers, traps caught and honest ones trusted, never one. Only the first try at a case
+  counts. The last case in the "How would they know?" game isn't scored, because it marks how far you checked.
 - Nothing needs knowledge of a particular country.
 
 ## Privacy

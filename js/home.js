@@ -1,6 +1,7 @@
 // The homepage: what this is, one thing to do first, the five games in order, then what comes after.
 import { $ } from "./ui.js";
 import { played, state } from "./store.js";
+import { tally } from "./score.js";
 
 // A game's question is only shown after playing, because finding the question is the game.
 const GAMES = [
@@ -66,6 +67,12 @@ function next() {
 }
 const startButton = () => `<a class="go" href="#${next()[0]}"><span>${next()[1]}</span></a>`;
 
+const scoreLine = () => {
+  if (!state.score.length) return "";
+  const { traps, honest } = tally(state.score);
+  return `<p class="facts"><a class="scored" href="#score">Your score: ${traps.right} of ${traps.n} traps caught, ${honest.right} of ${honest.n} honest ones trusted</a></p>`;
+};
+
 function hero() {
   const n = doneCount();
   if (!n) {
@@ -81,7 +88,7 @@ function hero() {
       : played("mix")
         ? "Keep the habit going with a few quick rounds."
         : "Level 2 mixes them up, and nobody tells you what to ask.";
-  return `<h1>${n === 5 ? "You’ve played all five" : `Welcome back. ${n} of 5 played.`}</h1><p class="lead">${lead}</p>${startButton()}`;
+  return `<h1>${n === 5 ? "You’ve played all five" : `Welcome back. ${n} of 5 played.`}</h1><p class="lead">${lead}</p>${startButton()}${scoreLine()}`;
 }
 
 // Every game is a poster. Once played, it stays peeled and shows its question.

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { ROUND, level, pickRound } from "../js/practice-picker.js";
 import { readFileSync } from "node:fs";
 import { decode, encode } from "../js/trap-code.js";
+import { shareText, tally, TOTAL } from "../js/score.js";
 
 const DAY = 24 * 60 * 60 * 1000;
 const pool = Array.from({ length: 24 }, (_, i) => ({ id: `q${i}`, difficulty: 1 + (i % 3), sound: i % 6 === 0 }));
@@ -61,4 +62,35 @@ test("the real rounds give one in three that holds up, for each game and all tog
     }
   }
   assert.ok(mix.some((c) => c.sound) && mix.some((c) => !c.sound));
+});
+
+const tries = (trap, right, wrong) => [...Array(right).fill({ trap, ok: true }), ...Array(wrong).fill({ trap, ok: false })];
+
+test("doubting everything or believing everything can't win both numbers", () => {
+  const doubter = tally([...tries(true, 8, 0), ...tries(false, 0, 5)]);
+  assert.deepEqual([doubter.traps.right, doubter.honest.right, doubter.lean], [8, 0, "doubting"]);
+  const believer = tally([...tries(true, 0, 8), ...tries(false, 5, 0)]);
+  assert.deepEqual([believer.traps.right, believer.honest.right, believer.lean], [0, 5, "believing"]);
+  assert.equal(tally([...tries(true, 7, 1), ...tries(false, 4, 1)]).lean, "even");
+});
+
+test("a few cases aren't enough to say which way someone leans, or whether they've changed", () => {
+  const few = tally([...tries(true, 9, 0), ...tries(false, 0, 4)]);
+  assert.equal(few.lean, "early");
+  assert.equal(few.change, null);
+  assert.deepEqual(tally([...tries(true, 3, 7), ...tries(true, 8, 2)]).change, { first: 3, latest: 8 });
+});
+
+test("the message to a friend owns up to mistakes", () => {
+  const text = (...lists) => shareText(tally(lists.flat()));
+  assert.equal(text(tries(true, 7, 1), tries(false, 3, 2)), "I caught 7 of 8 traps, but I doubted 2 honest claims. Can you beat that?");
+  assert.equal(text(tries(true, 1, 0), tries(false, 3, 0)), "I caught 1 of 1 trap and I trusted all 3 honest claims. Can you beat that?");
+  assert.equal(text(tries(false, 1, 0)), "I trusted the honest claim. Can you beat that?");
+  assert.equal(text(tries(false, 0, 1)), "I doubted 1 honest claim. Can you beat that?");
+  assert.equal(text(tries(true, 0, 1)), "I caught 0 of 1 trap. Can you beat that?");
+});
+
+test("the number of scored cases is right", () => {
+  const rounds = JSON.parse(readFileSync(new URL("../content/rounds.json", import.meta.url), "utf8"));
+  assert.equal(Object.values(rounds).flat().length + 10, TOTAL); // tea, and three each from shop, gap and ask
 });

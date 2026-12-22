@@ -12,6 +12,7 @@ import trap, { fromFriend } from "./games/trap.js";
 import home from "./home.js";
 import share from "./games/share.js";
 import wild from "./games/wild.js";
+import score from "./games/score.js";
 
 // Each screen: its title and what builds it.
 const SCREENS = {
@@ -25,6 +26,7 @@ const SCREENS = {
   trap: ["Trap or straight?", trap],
   share: ["Share with a friend", share],
   wild: ["Caught in the wild", wild],
+  score: ["Your score", score],
   home: ["Critical thinking you can play", home],
   about: ["About", about],
 };

@@ -203,6 +203,9 @@ try {
     }
     await sees("You picked the right tool 5 of 5 times");
     await look("mix-end");
+    // Ten from the games and five from level 2, all right first time.
+    const score = await page.evaluate(() => JSON.parse(localStorage.getItem("tit.v2")).score);
+    assert.deepEqual([score.length, score.filter((c) => c.ok).length, new Set(score.map((c) => c.id)).size], [15, 15, 15]);
     await tap("Share something");
     await look("share");
 
@@ -329,6 +332,63 @@ try {
       await v.tap("lunch boxes to offices");
       await v.tap("Ask the AI");
     });
+  });
+
+  await play("only the first try at a case changes the score", async () => {
+    const fresh = content.gap.slice(0, 3);
+    const trap = fresh.find((c) => !c.sound);
+    const seen = Object.fromEntries(content.gap.slice(3).map((c) => [c.id, { ok: true, at: 1 }]));
+    const v = await visitor({ hash: "practice-gap", saved: { "tit.v2": { ...allPlayed, practice: { seen, rounds: 3 } } } });
+    const score = () => v.page.evaluate(() => JSON.parse(localStorage.getItem("tit.v2")).score);
+    for (let i = 0; i < 3; i++) {
+      const c = await current(v, "gap");
+      if (c === trap) {
+        await v.page.click(`[data-b="${c.blocks.findIndex((b) => b.needed)}"]`);
+        await v.tap("Pull it out");
+        await v.sees("Down it came.");
+      } else await solve(v, c);
+      await v.tap(/Next round|See how/);
+    }
+    const first = await score();
+    assert.deepEqual(first.map((c) => [c.id, c.trap, c.ok]).sort(), fresh.map((c) => [c.id, !c.sound, c !== trap]).sort());
+    await v.page.waitForTimeout(400);
+    assert.equal(await v.page.evaluate(() => scrollY), 0, "the results are read from the top");
+    await v.look("practice-strip");
+    // A second go, including cases met before the score existed, changes nothing.
+    await v.tap("Play them again");
+    for (let i = 0; i < 3; i++) {
+      await solve(v, await current(v, "gap"));
+      await v.tap(/Next round|See how/);
+    }
+    assert.deepEqual(await score(), first);
+    await v.tap("Your score so far");
+    await v.sees("Which way do you lean?");
+    await v.tap("Challenge a friend");
+    await v.sees("Copied.");
+    assert.match(await v.page.evaluate(() => navigator.clipboard.readText()), /^I caught 1 of 2 traps and I trusted the honest claim\. Can you beat that\? http/);
+    assert.ok(v.sent.some((s) => s.source === "share" && s.item === "score"));
+    await v.close();
+  });
+
+  await play("the score page says what the numbers mean", async () => {
+    const list = [...content.crowd, ...content.shop, ...content.dive].map((c, i) => ({ id: c.id, trap: !c.sound, ok: c.sound ? i % 2 === 0 : i > 6 }));
+    for (const width of [320, 390, 1280]) {
+      const v = await visitor({ hash: "score", width, saved: { "tit.v2": { ...allPlayed, score: list } } });
+      await v.sees("Then and now");
+      await v.page.waitForTimeout(400);
+      assert.equal(await v.page.evaluate(() => scrollY), 0, "the score is read from the top");
+      await v.look("score-top");
+      await v.page.click("summary");
+      await v.look("score");
+      await v.page.goto(URL_ + "#home");
+      await v.sees("Your score:");
+      await v.look("home-score");
+      await v.close();
+    }
+    const old = await visitor({ hash: "score", saved: { "tit.v2": allPlayed } });
+    await old.sees("Your score starts with your next new case");
+    await old.look("score-empty");
+    await old.close();
   });
 
   await play("a sign reaches a friend, who can play it and send one back", async () => {

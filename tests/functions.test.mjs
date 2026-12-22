@@ -87,10 +87,11 @@ test("accepts the games' answers and shows starts, finishes and shares", async (
     ["mixed", "mix-7"],
     ["friend", "trap-1-trap"],
     ["share", "wild"],
+    ["share", "score"],
   ]) {
     assert.equal((await onRequestPost({ request: post({ type: "answer", source, item, chosen: "A", correct: true }), env: { DB } })).status, 204);
   }
-  assert.equal(DB.writes.length, 5);
+  assert.equal(DB.writes.length, 6);
   const counts = [
     { source: "start", item: "crowd", n: 8, r: 0 },
     { source: "game", item: "crowd-tea", n: 6, r: 3 },
@@ -103,5 +104,5 @@ test("accepts the games' answers and shows starts, finishes and shares", async (
   });
   const html = await res.text();
   assert.match(html, /What else is different\?<\/td><td>8<\/td><td>6<\/td><td>75%<\/td><td>50%/);
-  assert.match(html, /<td>0<\/td><td>2<\/td><td>4<\/td><td>25%<\/td>/);
+  assert.match(html, /<td>0<\/td><td>2<\/td><td>0<\/td><td>4<\/td><td>25%<\/td>/);
 });

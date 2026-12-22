@@ -3,7 +3,7 @@ const KEY = "tit.v2";
 const OLD_KEY = "ctc.v1"; // the first version of the course; read once, never changed or deleted
 
 export function emptyState() {
-  return { version: 2, games: {}, practice: { seen: {}, rounds: 0 }, shared: false };
+  return { version: 2, games: {}, practice: { seen: {}, rounds: 0 }, score: [], shared: false };
 }
 
 // Someone who used the first version keeps credit for the practice questions they've already met.
@@ -26,7 +26,7 @@ function read(key) {
 
 function load() {
   const saved = read(KEY);
-  if (saved && saved.version === 2 && saved.games && saved.practice && saved.practice.seen) return saved;
+  if (saved && saved.version === 2 && saved.games && saved.practice && saved.practice.seen) return { ...saved, score: saved.score || [] };
   return fromOldVersion(read(OLD_KEY));
 }
 
@@ -48,6 +48,14 @@ export function clearProgress() {
 // A game is finished. `solo` says which of its no-hint cases were right.
 export function finish(id, solo) {
   state.games[id] = { solo, at: Date.now() };
+  save();
+}
+
+// Counts the first try at a case towards the score. `sound` means there was nothing wrong with it.
+// Call it before the case is marked as played: one met before the score existed is no longer a first try.
+export function scoreFirstTry(id, sound, ok) {
+  if (state.score.some((c) => c.id === id)) return;
+  state.score.push({ id, trap: !sound, ok });
   save();
 }
 

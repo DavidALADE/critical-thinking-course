@@ -1,5 +1,5 @@
 // Shared pieces every game is built from: the question box, the screen frame, no-hint rounds and end pages.
-import { state, finish, report } from "./store.js";
+import { state, finish, played, report, scoreFirstTry } from "./store.js";
 
 export const $ = (id) => document.getElementById(id);
 export const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -17,6 +17,7 @@ const BEHIND = {
   wild: "#2f1250",
   home: "#3a0a1e",
   about: "#fff1dc",
+  score: "#2a0b18",
 };
 
 // Puts one screen in front. Practice borrows the games' screens, so this isn't always the address.
@@ -83,6 +84,9 @@ export function see(box) {
     if (f) f.scrollIntoView({ block: "end", behavior: CALM.matches ? "auto" : "smooth" });
   });
 }
+// For pages that are read from the top: undoes the scroll to the buttons that next() asks for.
+export const fromTop = () => requestAnimationFrame(() => scrollTo({ top: 0, behavior: "instant" }));
+
 export function next(box, html, label, f, cls = "") {
   box.innerHTML = `<div class="${cls}">${html}</div>`;
   const b = document.createElement("button");
@@ -105,6 +109,9 @@ export function endCard(box, q, how, to, label) {
   box.append(textButton("Back to the homepage", () => go("home")));
 }
 
+// Which of a game's no-hint cases has nothing wrong with it.
+const HONEST = { shop: 1, gap: 1, ask: 1 };
+
 // Three new cases with no hints, then a list of what you got right and wrong.
 export function rounds(id, list, i, said, draw, fin, word) {
   const [b, m, f] = frame(id, `${word} ${i + 1} of ${list.length}`),
@@ -117,6 +124,7 @@ export function rounds(id, list, i, said, draw, fin, word) {
     (a) => {
       const ok = a.o === q[3];
       report({ source: "game", item: `${id}-${i + 1}`, chosen: "ABCDEF"[a.o], correct: ok });
+      if (!played(id)) scoreFirstTry(`${id}-${i + 1}`, i === HONEST[id], ok);
       const all = [...said, a.o],
         last = i === list.length - 1;
       next(
