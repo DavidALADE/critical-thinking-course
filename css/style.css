@@ -1381,9 +1381,6 @@ button {
   background: #fff;
   color: #111 !important;
 }
-.hero h1 em {
-  font-style: normal;
-}
 /* opening 1: try one */
 .claim {
   height: 190px;
@@ -1510,7 +1507,8 @@ button {
     max-width: 560px;
   }
 }
-/* opening 3: the wall. The wall stays quiet so that only the posters carry colour. */
+/* opening 3: the wall. The wall stays quiet so that only the posters carry colour.
+   Every word on it is at least 7:1 against what is behind it. */
 #home.home3 {
   background: #eaeee5;
   color: #2a0b18;
@@ -1530,10 +1528,65 @@ button {
   font-size: 18px;
   margin: 10px 0 16px;
 }
+/* An arcade button: it stands up from the wall and goes down when pressed. */
 #home.home3 a.go {
-  background: #2a0b18;
-  color: #fff;
+  --rise: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
   max-width: none;
+  min-height: 74px;
+  margin-bottom: 22px;
+  padding: 6px 20px;
+  border: 3px solid #2a0b18;
+  border-radius: 22px;
+  background: linear-gradient(#ffe27a 0 46%, #ffca2b 46%);
+  color: #2a0b18;
+  box-shadow:
+    0 var(--rise) 0 #2a0b18,
+    0 calc(var(--rise) + 8px) 14px rgba(42, 11, 24, 0.22);
+  font:
+    900 min(9.4vw, 40px)/1 "Sofia Sans Extra Condensed",
+    "Arial Narrow",
+    Impact,
+    sans-serif;
+  letter-spacing: 0.01em;
+  transition:
+    transform 0.09s,
+    box-shadow 0.09s;
+  -webkit-tap-highlight-color: transparent;
+}
+#home.home3 a.go::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 28px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+#home.home3 a.go:hover {
+  --rise: 10px;
+  transform: translateY(-2px);
+}
+#home.home3 a.go:active {
+  --rise: 1px;
+  transform: translateY(7px);
+}
+/* Peeling the first poster makes the button hop, to show what comes next. */
+.first.open + .go {
+  animation: hop 0.7s 0.55s;
+}
+@keyframes hop {
+  30% {
+    transform: translateY(-14px) rotate(-1.5deg);
+  }
+  55% {
+    transform: translateY(5px);
+  }
+  75% {
+    transform: translateY(-4px) rotate(1deg);
+  }
 }
 .home3 .facts {
   text-align: center;
@@ -1620,7 +1673,7 @@ button {
   font-size: 18px;
 }
 .first .paper {
-  background: #ff5a7e;
+  background: #ff7a98;
 }
 .first .paper .big {
   font-size: min(16.5vw, 84px);
@@ -1652,7 +1705,7 @@ button {
   background: #ffd04a;
 }
 .p2 .paper {
-  background: #2c4bd1;
+  background: #2340b8;
   color: #fff;
 }
 .p3 .paper {
@@ -1670,12 +1723,9 @@ button {
 .wall li:nth-child(even) {
   transform: rotate(0.7deg);
 }
-.home3 h1 em {
-  font-style: normal;
-  color: #d3174f;
-}
-.home3 h2 {
-  color: #4c6636;
+.home3 h2,
+.wall .big {
+  letter-spacing: 0.01em;
 }
 @media (min-width: 760px) {
   .wall {
