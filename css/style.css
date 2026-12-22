@@ -949,22 +949,6 @@ button {
   font-weight: 800;
 }
 /* trap a friend */
-#trap,
-#share {
-  background: #2b2f8f;
-  color: #fff;
-}
-#trap .foot,
-#share .foot {
-  background: #15174f;
-}
-#wild {
-  background: #e6dcff;
-  color: #2a0f45;
-}
-#wild .foot {
-  background: #2f1250;
-}
 .pick {
   display: block;
   width: 100%;
@@ -974,7 +958,7 @@ button {
   text-align: left;
   margin-top: 14px;
   line-height: 1.3;
-  color: #2a0f45;
+  color: #2a0b18;
 }
 .pick h2 {
   font-size: clamp(33px, 9.4vw, 50px);
@@ -988,10 +972,10 @@ button {
 #wild textarea {
   width: 100%;
   min-height: 112px;
-  border: 2px solid #5b2a91;
+  border: 2px solid #2a0b18;
   border-radius: 14px;
   background: #fff;
-  color: #2a0f45;
+  color: #2a0b18;
   font:
     600 19px/1.35 "Sofia Sans",
     "Helvetica Neue",
@@ -1005,17 +989,6 @@ button {
 }
 #wild .foot .txt {
   text-align: center;
-}
-#wild textarea:focus-visible {
-  outline-color: #5b2a91;
-}
-#wild .pk button {
-  border-color: #5b2a91;
-  color: #2a0f45;
-}
-#wild .pk button[aria-pressed="true"] {
-  background: #5b2a91;
-  color: #fff;
 }
 .hint {
   font-size: 16px;
@@ -1071,25 +1044,21 @@ button {
 }
 .pk button {
   min-height: 50px;
-  border: 2px solid #aeb4ff;
+  border: 2px solid #2a0b18;
   border-radius: 12px;
   background: none;
-  color: #fff;
+  color: inherit;
   font-weight: 600;
   padding: 5px 8px;
   line-height: 1.15;
   font-size: 16px;
 }
 .pk button[aria-pressed="true"] {
-  background: #fff;
-  color: #15174f;
-  border-color: #fff;
+  background: #2a0b18;
+  color: #fff;
   font-weight: 800;
 }
 #trap .sign {
-  background: #ffd23f;
-  color: #3a0a1e;
-  border-color: #2b2f8f;
   margin-top: 8px;
 }
 #trap .sign .big {
@@ -1251,9 +1220,6 @@ button {
   background: #fff;
 }
 /* about */
-#about {
-  background: #fff1dc;
-}
 #about .top {
   padding-bottom: 36px;
 }
@@ -1698,6 +1664,34 @@ button {
 .scr.calm .lrn .todo {
   background: var(--poster);
   color: var(--on-poster, #2a0b18);
+}
+/* a sign made for a friend borrows the homepage's first poster */
+#trap {
+  --poster: #ff7a98;
+  --on-poster: #2a0b18;
+}
+.calm .pick {
+  border-radius: 14px;
+  filter: drop-shadow(0 6px 10px rgba(42, 11, 24, 0.1));
+}
+.calm .pick:nth-of-type(odd) {
+  transform: rotate(-0.6deg);
+}
+.calm .pick:nth-of-type(even) {
+  transform: rotate(0.6deg);
+}
+#wild .six .op:last-child {
+  border: 2px solid #2a0b18; /* "None. It holds up" is white on white */
+}
+#wild textarea::placeholder {
+  color: #5c4a52;
+  opacity: 1;
+}
+@media (max-width: 350px) {
+  #trap .pk button {
+    font-size: 14px;
+    padding: 5px 4px;
+  }
 }
 /* the sale sign */
 .calm .sign {
