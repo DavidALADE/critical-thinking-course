@@ -194,7 +194,7 @@ try {
     await taps("Ask the AI", "on my own", "pushes", "Next q", "fair", "Next q", "pushes", "See how");
     await taps("What did I", "Level 2");
 
-    for (const [n, c] of content.mix.entries()) {
+    for (const [n, c] of content.mix.slice(0, 5).entries()) {
       await sees(`Case ${n + 1} of 5`);
       await look(`mix-${n}`);
       await tap(TOOL_NAMES[c.game]);
@@ -236,22 +236,48 @@ try {
     }
   });
 
+  await play("level 2 carries on with five new cases each time", async () => {
+    const v = await visitor({ hash: "mix", saved: { "tit.v2": { ...allPlayed, games: { ...allPlayed.games, mix: { solo: [], at: 1 } } } } });
+    for (const [n, c] of content.mix.slice(5).entries()) {
+      await v.sees(`Case ${(n % 5) + 1} of 5`);
+      await v.sees(c.claim);
+      await v.look(c.id);
+      await v.tap(TOOL_NAMES[c.game]);
+      await solve(v, c, (step) => v.look(`${c.id}-${step}`));
+      await v.look(`${c.id}-after`);
+      await v.tap(/Next case|See how/);
+      if (n % 5 < 4) continue;
+      await v.sees("You picked the right tool 5 of 5 times");
+      if (n < content.mix.length - 6) await v.tap("Play five more");
+    }
+    assert.equal(await v.page.locator("button:visible", { hasText: "Play five more" }).count(), 0);
+    assert.deepEqual(
+      v.sent.filter((s) => s.item.startsWith("mix-")).map((s) => [s.item, s.correct]),
+      content.mix.slice(5).map((_, n) => [`mix-${n + 6}`, true]),
+    );
+    assert.ok(!v.sent.some((s) => s.source === "start"));
+    await v.close();
+  });
+
   await play("every practice round can be won, and the answer is explained", async () => {
     for (const game of ["crowd", "shop", "dive", "gap", "ask"]) {
       const v = await visitor({ hash: `practice-${game}`, saved: { "tit.v2": allPlayed } });
-      for (let i = 1; i <= 3; i++) {
-        await v.sees(`Round ${i} of 3`);
+      const total = content[game].length;
+      for (let n = 0; n < total; n++) {
+        await v.sees(`Round ${(n % 3) + 1} of 3`);
         const c = await current(v, game);
         await v.look(`${c.id}`);
         await solve(v, c, (step) => v.look(`${c.id}-${step}`));
         await v.sees(/✓/);
         await v.look(`${c.id}-end`);
         await v.tap(/Next round|See how/);
+        if (n % 3 < 2) continue;
+        await v.sees("3 of 3 right first time");
+        await v.look(`${game}-practice-end-${(n + 1) / 3}`);
+        if (n < total - 1) await v.tap("Play three more");
       }
-      await v.sees("3 of 3 right first time");
-      await v.look(`${game}-practice-end`);
-      assert.equal(v.sent.filter((s) => s.source === "practice" && s.correct).length, 3);
-      assert.equal(await v.page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("tit.v2")).practice.seen).length), 3);
+      assert.equal(v.sent.filter((s) => s.source === "practice" && s.correct).length, total);
+      assert.equal(await v.page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("tit.v2")).practice.seen).length), total);
       await v.tap("Play them again");
       await v.sees("Round 1 of 3");
       await v.close();
@@ -260,7 +286,9 @@ try {
 
   await play("mistakes in practice are explained and never dead-end", async () => {
     const run = async (game, id, fn) => {
-      const v = await visitor({ hash: `practice-${game}`, saved: { "tit.v2": allPlayed } });
+      // Everything but the first three has been played, so those three come up.
+      const seen = Object.fromEntries(content[game].slice(3).map((c) => [c.id, { ok: true, at: 1 }]));
+      const v = await visitor({ hash: `practice-${game}`, saved: { "tit.v2": { ...allPlayed, practice: { seen, rounds: 3 } } } });
       for (let i = 0; i < 3; i++) {
         const c = await current(v, game);
         if (c.id === id) await fn(v, c);
