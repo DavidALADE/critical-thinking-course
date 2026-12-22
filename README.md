@@ -20,6 +20,8 @@ npm test        # practice picker, share links, score counter
 npm run e2e     # plays every game on a phone-sized screen (needs Playwright)
 ```
 
+GitHub runs all three on every pull request (`.github/workflows/test.yml`). Merge only when they pass.
+
 `node tests/e2e.mjs some-folder` also saves a picture of each screen.
 
 ## Layout
