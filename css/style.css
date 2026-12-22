@@ -1244,7 +1244,38 @@ button {
   padding: 0 20px;
 }
 #home header {
-  padding-top: 16px;
+  padding-top: 10px;
+}
+.mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+/* Sharing the course: the same pink and sign as sharing a result, but small beside the play button. */
+.mast .send {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  border: 0;
+  border-radius: 22px;
+  background: #ff7a98;
+  color: #2a0b18;
+  font-weight: 800;
+}
+.mast .send:active {
+  background: #f0607f;
+}
+.mast .send::before {
+  zoom: 0.72;
+}
+#home .sent:not(:empty) {
+  margin-top: 12px;
+}
+#home .sent .say,
+#home .note .say {
+  background: #fff;
 }
 #home h1 {
   font-size: clamp(40px, 11.4vw, 72px);
@@ -1293,6 +1324,55 @@ button {
   font-weight: 800;
   line-height: 1.25;
   margin-bottom: 2px;
+}
+.nets {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  max-width: 460px;
+  margin-top: 16px;
+}
+#home .nets > * {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 350px) {
+  #home .nets > * {
+    font-size: 12px;
+  }
+}
+.nets i {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #2a0b18;
+}
+.nets svg {
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+}
+.nets .line {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.nets > :active i {
+  transform: translateY(2px);
+}
+.social .note:not(:empty) {
+  margin-top: 16px;
 }
 #home footer {
   padding-top: 24px;
@@ -1795,7 +1875,7 @@ button {
 .scr.calm .go.send:active {
   box-shadow: 0 0 0 #b5304f;
 }
-.go.send::before {
+.send::before {
   content: "";
   flex: none;
   width: 25px;

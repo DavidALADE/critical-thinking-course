@@ -4,6 +4,14 @@ import { foldVisits } from "../db/fold.js";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const pct = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "–");
 
+// Links the course makes itself. The rest are endings we chose when posting.
+const LINKS = { friend: "A friend’s challenge, score or sign" };
+// The homepage's share buttons: what the results page calls each, the item its taps are counted under, and its link's ending.
+const BUTTONS = [
+  ["Pink Share button", "course", "shared"],
+  ...[["WhatsApp", "whatsapp"], ["X", "x"], ["Facebook", "facebook"], ["LinkedIn", "linkedin"], ["Copy link", "copy"]].map(([name, id]) => [name, `course-${id}`, `shared-${id}`]),
+];
+
 // Each game, with the item recorded when someone answers its last case.
 const GAMES = [
   ["crowd", "1. What else is different?", "crowd-tea"],
@@ -93,13 +101,20 @@ export async function onRequestGet({ request, env }) {
 <p class="muted">End a link with /linkedin (or any short name) before you post it, and it gets its own row here.</p>
 <table><tr><th>Link</th><th>Visits</th><th>Finished a game</th></tr>${
     about("from")
-      .map((v) => `<tr><td>${esc(v.name)}</td><td>${v.n}</td><td>${pct(finishers.find((f) => f.name === v.name)?.n || 0, v.n)}</td></tr>`)
+      .filter((v) => !BUTTONS.some((b) => b[2] === v.name))
+      .map((v) => `<tr><td>${esc(LINKS[v.name] ?? v.name)}</td><td>${v.n}</td><td>${pct(finishers.find((f) => f.name === v.name)?.n || 0, v.n)}</td></tr>`)
       .join("") || `<tr><td colspan="3" class="muted">None yet.</td></tr>`
   }</table>
 <h2>Games</h2>
 <p class="muted">"Right alone" is the share of no-hint cases answered correctly. Someone who replays a game is counted again.</p>
 <table><tr><th>Game</th><th>Started</th><th>Finished</th><th>Finish rate</th><th>Right alone</th></tr>${GAMES.map(gameRow).join("")}</table>
-<h2>Sharing</h2>
+<h2>Shared from the homepage</h2>
+<p class="muted">Pink button: shares that went through. The others: taps, because only the network knows if they posted.</p>
+<table><tr><th>Button</th><th>Shares</th><th>Visits they brought</th><th>Finished a game</th></tr>${BUTTONS.map(([name, item, from]) => {
+    const n = about("from").find((v) => v.name === from)?.n || 0;
+    return `<tr><td>${name}</td><td>${count("share", item)}</td><td>${n}</td><td>${pct(finishers.find((f) => f.name === from)?.n || 0, n)}</td></tr>`;
+  }).join("")}</table>
+<h2>Shared after playing</h2>
 <table><tr><th>Signs sent</th><th>Real claims shared</th><th>Scores shared</th><th>Challenges sent</th><th>Game results shared</th><th>Friends who played</th><th>Friends who got it right</th></tr><tr><td>${count("share", "trap")}</td><td>${count("share", "wild")}</td><td>${count("share", "score")}</td><td>${count("share", "cases")}</td><td>${count("share", "game")}</td><td>${friends.n}</td><td>${pct(friends.r, friends.n)}</td></tr></table>
 <h2>Checks (first version of the course)</h2>
 <table><tr><th></th><th>Finished</th><th>Average score</th></tr>${row("Starting check", by.start)}${row("Final check", by.end)}</table>

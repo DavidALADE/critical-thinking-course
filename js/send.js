@@ -16,7 +16,7 @@ export function shareButton({ label = "Challenge a friend", hint, ...message }) 
 }
 
 // `note(html)` shows what happened, next to the button. `item` is what the results page counts.
-async function sendText({ text, url, item, note }) {
+export async function sendText({ text, url, item, note }) {
   const sent = () => report({ source: "share", item });
   if (navigator.share) {
     try {

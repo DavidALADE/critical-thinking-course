@@ -3,6 +3,8 @@ import { $ } from "./ui.js";
 import { SKILLS } from "./questions.js";
 import { played, state } from "./store.js";
 import { tally } from "./score.js";
+import { sendText } from "./send.js";
+import { ABOUT, socialRow, socialTaps } from "./social.js";
 
 // A game's question is only shown after playing, because finding the question is the game.
 const GAMES = [
@@ -98,18 +100,28 @@ const after = () => `<section><h2>After the games</h2><div class="after">${[
   doneCount() && ["questions", "Your questions", "Why each one works, with an example. Come back whenever you need them."],
   doneCount() && ["practice", "Practise", "Quick rounds from the games you’ve played."],
   ["mix", "Level 2", "New claims. You choose which of the five questions to ask."],
-  ["share", "Share", "Set a trap for a friend, or show them a claim you caught."],
+  ["share", "Fool a friend", "Set a trap for a friend, or show them a claim you caught."],
 ]
   .filter(Boolean)
   .map(([to, title, text]) => `<a href="#${to}"><b>${title}</b>${text}</a>`)
   .join("")}</div></section>
+  ${socialRow()}
   <footer>${state.returning ? '<p class="hint">This course has been rebuilt since your last visit. Your old progress is still saved, and the games start fresh.</p>' : ""}<a href="#about">About and privacy</a></footer>`;
 
 export default function home() {
   const screen = $("home");
   const n = doneCount();
-  screen.innerHTML = `<header><p class="nm"><strong>Think It Through</strong></p>${hero()}</header>
+  screen.innerHTML = `<header><div class="mast"><p class="nm"><strong>Think It Through</strong></p><button type="button" class="send">Share</button></div><div class="sent"></div>${hero()}</header>
     <section><h2>${n ? "Your wall" : "Five posters, five games"}</h2><p class="sub">${n ? "Each poster you’ve checked shows the question that got behind it." : "Each game gives you one question to keep. Play them in order, or start with any one."}</p>${wall()}</section>${after()}`;
+  // The course itself, for someone who has never seen it. Its own ending keeps these visits apart from friends' challenges.
+  screen.querySelector(".send").onclick = () =>
+    sendText({
+      text: ABOUT,
+      url: `${location.origin}/shared`,
+      item: "course",
+      note: (html) => (screen.querySelector(".sent").innerHTML = html),
+    });
+  socialTaps(screen.querySelector(".social"));
   const first = screen.querySelector(".first");
   if (first) first.onclick = () => first.setAttribute("aria-expanded", first.classList.toggle("open"));
   document.body.style.background = getComputedStyle(screen).backgroundColor; // shows when a phone scrolls past the edge
