@@ -153,7 +153,6 @@ function links() {
         "gap",
         G,
         said,
-        "What has to be true?",
         "Leo had one fact and two guesses. When someone says “so”, look for the guess in between. Then ask: if that’s wrong, does the plan still work?",
         "ask",
         "Next: ask an AI",

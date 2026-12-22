@@ -1,5 +1,6 @@
 // The homepage: what this is, one thing to do first, the five games in order, then what comes after.
 import { $ } from "./ui.js";
+import { SKILLS } from "./questions.js";
 import { played, state } from "./store.js";
 
 // A game's question is only shown after playing, because finding the question is the game.
@@ -8,31 +9,26 @@ const GAMES = [
     id: "crowd",
     claim: "Students who use our app score 20% higher",
     title: "Should Maya buy this app?",
-    asks: "What else is different?",
   },
   {
     id: "shop",
     claim: "Up to 70% off everything",
     title: "What will the coat cost you?",
-    asks: "What’s the least this could mean?",
   },
   {
     id: "dive",
     claim: "Cold showers work. Scientists have proved it!",
     title: "Should Sam share this post?",
-    asks: "How would they know?",
   },
   {
     id: "gap",
     claim: "My own shop will pay my bills",
     title: "Should Leo quit his job?",
-    asks: "What has to be true?",
   },
   {
     id: "ask",
     claim: "The AI says get a dog",
     title: "Should Priya get a dog?",
-    asks: "Did my question pick the answer?",
   },
 ];
 
@@ -80,7 +76,7 @@ function hero() {
       ? `Next: ${GAMES.find((g) => !played(g.id)).title}`
       : played("mix")
         ? "Keep the habit going with a few quick rounds."
-        : "Level 2 mixes them up, and nobody tells you what to ask.";
+        : "You have five questions now. In level 2, you choose which one to ask.";
   return `<h1>${n === 5 ? "You’ve played all five" : `Welcome back. ${n} of 5 played.`}</h1><p class="lead">${lead}</p>${startButton()}`;
 }
 
@@ -88,12 +84,13 @@ function hero() {
 const wall = () =>
   `<ol class="wall">${GAMES.map((g, i) => {
     const name = `${i + 1}. ${g.title}`;
-    return `<li><a class="poster p${i + 1} ${played(g.id) ? "open" : ""}" href="#${g.id}"><span class="under"><span>✓ ${name}</span><b class="big">${g.asks}</b></span><span class="paper"><span>${name}</span><span class="big">${g.claim}</span></span></a></li>`;
+    return `<li><a class="poster p${i + 1} ${played(g.id) ? "open" : ""}" href="#${g.id}"><span class="under"><span>✓ ${name}</span><b class="big">${SKILLS[g.id].question}</b></span><span class="paper"><span>${name}</span><span class="big">${g.claim}</span></span></a></li>`;
   }).join("")}</ol>`;
 
 const after = () => `<section><h2>After the games</h2><div class="after">${[
+  doneCount() && ["questions", "Your questions", "Why each one works, with an example. Come back whenever you need them."],
   doneCount() && ["practice", "Practise", "Quick rounds from the games you’ve played."],
-  ["mix", "Level 2", "New claims, and nobody tells you what to ask."],
+  ["mix", "Level 2", "New claims. You choose which of the five questions to ask."],
   ["share", "Share", "Set a trap for a friend, or show them a claim you caught."],
 ]
   .filter(Boolean)
@@ -105,7 +102,7 @@ export default function home() {
   const screen = $("home");
   const n = doneCount();
   screen.innerHTML = `<header><p class="nm"><strong>Think It Through</strong></p>${hero()}</header>
-    <section><h2>${n ? "Your wall" : "Five posters, five games"}</h2><p class="sub">${n ? "Each poster you’ve checked shows the question that got behind it." : "Play them in order, or start with any one."}</p>${wall()}</section>${after()}`;
+    <section><h2>${n ? "Your wall" : "Five posters, five games"}</h2><p class="sub">${n ? "Each poster you’ve checked shows the question that got behind it." : "Each game gives you one question to keep. Play them in order, or start with any one."}</p>${wall()}</section>${after()}`;
   const first = screen.querySelector(".first");
   if (first) first.onclick = () => first.setAttribute("aria-expanded", first.classList.toggle("open"));
   document.body.style.background = getComputedStyle(screen).backgroundColor; // shows when a phone scrolls past the edge

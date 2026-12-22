@@ -295,7 +295,6 @@ function alone() {
         $("crowd").querySelector(".job").hidden = true;
         endCard(
           foot1,
-          "What else is different about these people?",
           "<strong>The app:</strong> most of its users already studied every day. That’s why they scored higher.</p><p><strong>The tea:</strong> both sides had the same mix of people, so the tea might really help.</p><p>When you hear “people who do this do better”, ask what else is different about them.",
           "shop",
           "Next: the sale sign",

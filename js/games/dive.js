@@ -142,7 +142,6 @@ function bus(i, msg) {
     report({ source: "game", item: "dive-bus", chosen: "AB"[i - 1], correct: i === 2 });
     endCard(
       f,
-      "How would they know?",
       `${i === 2 ? "You went all the way down to the people who made the decision, and every word held up." : "It was true. One more level down was the city’s own notice, which would have settled it."} Sam’s post fell apart on the way down. This one didn’t. When a post surprises you, ask who would really know, and go and look.`,
       "gap",
       "Next: test a friend’s big plan",
