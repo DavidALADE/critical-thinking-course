@@ -136,6 +136,10 @@ try {
   await play("a new visitor plays all five games and level 2 in one sitting", async () => {
     const v = await visitor();
     await v.look("home-new");
+    await v.page.click(".first");
+    await v.sees("Good. You looked.");
+    await v.look("home-peeled");
+    await v.page.click(".versions a");
     for (const q of ["What were they asked", "Which people", "Did they pay"]) await v.tap(q);
     await v.look("home-asked");
     await v.page.click(".doubt .go");
@@ -208,10 +212,10 @@ try {
     await look("share");
 
     await page.goto(URL_ + "#home");
-    assert.equal(await page.locator(".learned").count(), 5);
+    assert.equal(await page.locator(".learned, .wall .open").count(), 5);
     await look("home");
     await page.reload();
-    assert.equal(await page.locator(".learned").count(), 5, "progress survives a reload");
+    assert.equal(await page.locator(".learned, .wall .open").count(), 5, "progress survives a reload");
 
     assert.deepEqual(
       sent.filter((s) => s.source === "start").map((s) => s.item),
@@ -403,7 +407,7 @@ try {
   });
 
   await play("each homepage leads a new and a returning visitor to the right game", async () => {
-    for (const n of [1, 2])
+    for (const n of [1, 2, 3])
       for (const [saved, to] of [
         [{}, "#crowd"],
         [{ "tit.v2": { ...allPlayed, games: { crowd: allPlayed.games.crowd } } }, "#shop"],
@@ -438,6 +442,7 @@ try {
         "crowd",
         "home-1",
         "home-2",
+        "home-3",
         "shop",
         "dive",
         "gap",

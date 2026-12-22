@@ -1,5 +1,5 @@
 // The homepage: what this is, one thing to do first, the five games in order, then what comes after.
-// Two openings to choose from. The unused one goes once one is picked.
+// Three openings to choose from. The unused ones go once one is picked.
 import { $, LEO, MAYA, PRIYA, SAM, YOU } from "./ui.js";
 import { played, state } from "./store.js";
 
@@ -7,6 +7,7 @@ import { played, state } from "./store.js";
 const GAMES = [
   {
     id: "crowd",
+    claim: "Students who use our app score 20% higher",
     face: MAYA,
     title: "Should Maya buy this app?",
     about: "It says students who use it score 20% higher.",
@@ -15,6 +16,7 @@ const GAMES = [
   },
   {
     id: "shop",
+    claim: "Up to 70% off everything",
     face: YOU,
     title: "What will the coat cost you?",
     about: "The shop sign says “Up to 70% off everything”.",
@@ -23,6 +25,7 @@ const GAMES = [
   },
   {
     id: "dive",
+    claim: "Cold showers work. Scientists have proved it!",
     face: SAM,
     title: "Should Sam share this post?",
     about: "It says science has proved cold showers work.",
@@ -31,6 +34,7 @@ const GAMES = [
   },
   {
     id: "gap",
+    claim: "My own shop will pay my bills",
     face: LEO(),
     title: "Should Leo quit his job?",
     about: "A friend’s online shop made $5,000 last month.",
@@ -39,6 +43,7 @@ const GAMES = [
   },
   {
     id: "ask",
+    claim: "The AI says get a dog",
     face: PRIYA,
     title: "Should Priya get a dog?",
     about: "An AI said yes, and it sounded very sure.",
@@ -58,14 +63,14 @@ function next() {
 }
 const startButton = () => `<a class="go" href="#${next()[0]}">${next()[1]}</a>`;
 
-function hero(picture = "") {
+function hero(picture = "", taste = "") {
   const n = doneCount();
   const words = n
     ? `<h1>${n === 5 ? "You’ve played all five" : `Welcome back. ${n} of 5 played.`}</h1>
-      <p class="lead">${n < 5 ? GAMES.find((g) => !played(g.id)).title : played("mix") ? "Keep the habit going with a few quick rounds." : "Level 2 mixes them up, and nobody tells you what to ask."}</p>${startButton()}`
+      <p class="lead">${n < 5 ? `Next: ${GAMES.find((g) => !played(g.id)).title}` : played("mix") ? "Keep the habit going with a few quick rounds." : "Level 2 mixes them up, and nobody tells you what to ask."}</p>${startButton()}`
     : `<h1>Critical thinking is a skill. Practise it here.</h1>
-      <p class="lead">Adverts, posts and AI answers all want you to believe them. Five short games teach you what to ask first.</p>${startButton()}
-      <p class="facts">For beginners. Free, no sign-up, about three minutes a game.</p>`;
+      <p class="lead">Adverts, posts and AI answers all want you to believe them. Five short games teach you what to ask first.</p>${taste}${startButton()}
+      <p class="facts">For beginners. Free, no sign‑up, about three minutes a game.</p>`;
   return `<header class="hero"><div class="in"><p class="nm"><strong>Think It Through</strong></p>${words}</div>${n ? "" : picture}</header>`;
 }
 
@@ -129,14 +134,25 @@ function meetThem(home) {
   home.innerHTML = `${hero(crowd)}${doneCount() ? "" : how}${games()}${after()}`;
 }
 
-const VERSIONS = { 1: tryOne, 2: meetThem };
+/* ---------- opening 3: the wall, where every claim is a poster you look behind ---------- */
+function theWall(home) {
+  const n = doneCount();
+  const poster = `<button type="button" class="poster first" aria-expanded="false"><span class="under"><b class="big">Good. You looked.</b>That’s critical thinking: looking behind a claim before you believe it. Now try it on the five below.</span><span class="paper"><span class="big">Don’t believe this poster</span><small>Tap to look behind it</small></span></button>`;
+  home.innerHTML = `${hero("", n ? "" : poster)}
+    <section><h2>${n ? "Your wall" : "Five posters, five games"}</h2><p class="sub">${n ? "Each poster you’ve checked shows the question that got behind it." : "Play them in order, or start with any one."}</p>
+    <ol class="wall">${GAMES.map((g, i) => `<li><a class="poster p${i + 1} ${played(g.id) ? "open" : ""}" href="#${g.id}"><span class="under"><span>✓ ${i + 1}. ${g.title}</span><b class="big">${g.asks}</b></span><span class="paper"><span>${i + 1}. ${g.title}</span><span class="big">${g.claim}</span></span></a></li>`).join("")}</ol></section>${after()}`;
+  const first = home.querySelector(".first");
+  if (first) first.onclick = () => first.setAttribute("aria-expanded", first.classList.toggle("open"));
+}
+
+const VERSIONS = { 1: tryOne, 2: meetThem, 3: theWall };
 const LIVE = "critical-thinking-course-8c7.pages.dev";
 
 export default function home(pick) {
   const screen = $("home");
   const preview = location.hostname !== LIVE;
   if (preview && VERSIONS[pick]) sessionStorage.home = pick;
-  const version = (preview && VERSIONS[sessionStorage.home] && sessionStorage.home) || "1";
+  const version = (preview && VERSIONS[sessionStorage.home] && sessionStorage.home) || "3";
   screen.className = `scr on home${version}`;
   VERSIONS[version](screen);
   if (preview)
