@@ -1229,105 +1229,56 @@ button {
 .scr:focus {
   outline: none;
 }
-/* home */
+/* home: a wall of posters. The wall stays quiet so that only the posters and the play button carry colour.
+   Every word on it is at least 7:1 against what is behind it. */
 #home {
-  color: #3a0a1e;
-  background: #fff8ec;
+  background: #eaeee5;
+  color: #2a0b18;
+  overflow: clip; /* a peeled poster swings past the edge */
 }
 #home a {
   color: inherit;
   text-decoration: none;
 }
-#home a.go {
-  display: grid;
-  place-items: center;
-  background: #3a0a1e;
-  color: #fff;
-  max-width: 420px;
-}
+#home header,
 #home section,
-#home footer,
-.hero .in {
+#home footer {
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
   padding: 0 20px;
 }
-.hero {
-  background: #ffd23f;
-}
-.hero .in {
+#home header {
   padding-top: 16px;
-  padding-bottom: 30px;
 }
-.hero h1 {
-  font-size: clamp(50px, 14.6vw, 92px);
+#home h1 {
+  font-size: clamp(40px, 11.4vw, 72px);
   line-height: 0.92;
-  margin-top: 22px;
+  margin-top: 16px;
 }
 .lead {
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.35;
-  margin: 14px 0 20px;
+  margin: 10px 0 16px;
   max-width: 34em;
   text-wrap: pretty;
 }
 .facts {
   margin-top: 12px;
   font-size: 16px;
+  text-align: center;
+  text-wrap: balance;
 }
 #home section {
   padding-top: 38px;
 }
 #home h2 {
   font-size: clamp(36px, 9.6vw, 50px);
+  letter-spacing: 0.01em;
 }
 .sub {
   font-size: 18px;
   margin-top: 6px;
-}
-.games {
-  list-style: none;
-  margin: 12px 0 0;
-  padding: 0;
-}
-.games a {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  gap: 16px;
-  align-items: center;
-  padding: 12px 0;
-  line-height: 1.3;
-  border-top: 1px solid rgba(58, 10, 30, 0.18);
-}
-.games li:first-child a {
-  border-top: 0;
-}
-.games i {
-  height: 72px;
-  border-radius: 18px;
-  overflow: hidden;
-  display: grid;
-  place-items: end center;
-}
-.games svg {
-  width: 58px;
-  height: 66px;
-  display: block;
-}
-.games b,
-.after b,
-.steps b {
-  display: block;
-  font-size: 19px;
-  font-weight: 800;
-  line-height: 1.25;
-  margin-bottom: 2px;
-}
-.learned {
-  display: block;
-  font-weight: 600;
-  color: #0b6b45;
 }
 .after {
   margin-top: 8px;
@@ -1336,10 +1287,17 @@ button {
   display: block;
   padding: 14px 0;
   line-height: 1.3;
-  border-top: 1px solid rgba(58, 10, 30, 0.18);
+  border-top: 1px solid rgba(42, 11, 24, 0.14);
 }
 .after a:first-child {
   border-top: 0;
+}
+.after b {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 2px;
 }
 #home footer {
   padding-top: 24px;
@@ -1351,200 +1309,9 @@ button {
   min-height: 44px;
   text-decoration: underline;
 }
-/* only on the preview address */
-.versions {
-  position: sticky;
-  top: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 4px;
-  padding: 2px;
-  background: #111;
-  color: #fff;
-  font-weight: 600;
-  font-size: 15px;
-  z-index: 5;
-}
-@media (max-width: 420px) {
-  .versions span {
-    display: none;
-  }
-}
-.versions button {
-  min-height: 40px;
-  margin-left: 8px;
-  padding: 0 12px;
-  border: 1px solid #fff;
-  border-radius: 20px;
-  background: none;
-  font-weight: 600;
-}
-.versions span {
-  margin-right: 6px;
-}
-.versions a {
-  width: 44px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: 20px;
-  font-weight: 800;
-}
-.versions a[aria-current] {
-  background: #fff;
-  color: #111 !important;
-}
-/* opening 1: try one */
-.claim {
-  height: 190px;
-  display: grid;
-  align-items: center;
-  margin-top: 16px;
-  padding: 18px 20px;
-  border-radius: 20px;
-  background: #ff9dc0;
-}
-.claim .big {
-  font-size: min(14.2vw, 64px);
-  line-height: 0.92;
-  transition: font-size 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
-}
-[data-size="1"] .big {
-  font-size: min(10vw, 46px);
-}
-[data-size="2"] .big {
-  font-size: min(7.4vw, 34px);
-}
-[data-size="3"] .big {
-  font-size: 25px;
-  line-height: 1;
-}
-.found {
-  display: grid;
-}
-.found p {
-  margin-top: 8px;
-  background: #fff;
-  border-radius: 14px;
-  padding: 10px 16px;
-  font-size: 18px;
-  line-height: 1.25;
-  font-weight: 600;
-  animation: drop 0.5s both;
-}
-.found small {
-  display: block;
-  font-size: 15px;
-  font-weight: 400;
-}
-@keyframes drop {
-  from {
-    opacity: 0;
-    transform: translateY(-14px);
-  }
-}
-.doubt {
-  display: grid;
-  gap: 8px;
-  margin-top: 12px;
-}
-.doubt > p {
-  font-size: 18px;
-  line-height: 1.35;
-  margin: 4px 0 8px;
-}
-.doubt button {
-  min-height: 52px;
-  border: 2px solid #3a0a1e;
-  border-radius: 26px;
-  background: none;
-  font-weight: 800;
-  font-size: 18px;
-  padding: 8px 20px;
-}
-.doubt .go {
-  width: 100%;
-}
-/* opening 2: meet the people */
-.home2 .hero {
-  background: #9fdcec;
-}
-.crowd {
-  display: flex;
-  justify-content: center;
-  align-items: end;
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 0 8px;
-}
-.crowd svg {
-  flex: 1 1 0;
-  max-width: 140px;
-  height: auto;
-  margin: 0 -5px;
-  display: block;
-}
-.steps {
-  list-style: none;
-  counter-reset: s;
-  margin: 14px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 18px;
-}
-.steps li {
-  counter-increment: s;
-  position: relative;
-  padding-left: 54px;
-  line-height: 1.35;
-}
-.steps li::before {
-  content: counter(s);
-  position: absolute;
-  left: 0;
-  top: 1px;
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #3a0a1e;
-  color: #fff;
-  font-weight: 800;
-}
-@media (min-width: 760px) {
-  .doubt:has(button) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .claim .big {
-    max-width: 560px;
-  }
-}
-/* opening 3: the wall. The wall stays quiet so that only the posters carry colour.
-   Every word on it is at least 7:1 against what is behind it. */
-#home.home3 {
-  background: #eaeee5;
-  color: #2a0b18;
-  overflow: clip; /* a peeled poster swings past the edge */
-}
-.home3 .hero {
-  background: none;
-}
-.home3 .hero .in {
-  padding-bottom: 0;
-}
-.home3 .hero h1 {
-  font-size: clamp(40px, 11.4vw, 72px);
-  margin-top: 16px;
-}
-.home3 .lead {
-  font-size: 18px;
-  margin: 10px 0 16px;
-}
 /* The play button: a cut-out shape like the posters, on a solid base it sinks into when pressed.
    Its yellow is used nowhere else on the page. */
-#home.home3 a.go {
+#home a.go {
   --rise: 9px;
   display: block;
   max-width: 460px;
@@ -1560,14 +1327,14 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 /* The base is the face's own shape, one step lower, so a pressed face covers it exactly. */
-#home.home3 a.go::before {
+#home a.go::before {
   content: "";
   position: absolute;
   inset: var(--rise) 0 0;
   border-radius: 38px;
   background: #c77d00;
 }
-#home.home3 a.go span {
+#home a.go span {
   position: relative;
   width: 100%;
   display: flex;
@@ -1587,7 +1354,7 @@ button {
   white-space: nowrap;
   transition: transform 0.09s;
 }
-#home.home3 a.go span::before {
+#home a.go span::before {
   content: "";
   flex: none;
   width: 48px;
@@ -1596,10 +1363,10 @@ button {
   background: #2a0b18
     url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M19 14.5v19L35 24z" fill="%23ffc61a" stroke="%23ffc61a" stroke-width="3" stroke-linejoin="round"/></svg>');
 }
-#home.home3 a.go:hover span {
+#home a.go:hover span {
   transform: translateY(2px);
 }
-#home.home3 a.go:active span {
+#home a.go:active span {
   transform: translateY(var(--rise));
 }
 /* Peeling the first poster makes the button hop, to show what comes next. */
@@ -1616,14 +1383,6 @@ button {
   75% {
     transform: translateY(-4px) rotate(1deg);
   }
-}
-.home3 .facts {
-  text-align: center;
-  text-wrap: balance;
-}
-.home3 .after a,
-.home3 .after a:first-child {
-  border-color: rgba(42, 11, 24, 0.14);
 }
 .poster {
   filter: drop-shadow(0 1px 1px rgba(42, 11, 24, 0.1)) drop-shadow(0 6px 12px rgba(42, 11, 24, 0.1));
@@ -1753,7 +1512,6 @@ button {
 .wall li:nth-child(even) {
   transform: rotate(0.7deg);
 }
-.home3 h2,
 .wall .big {
   letter-spacing: 0.01em;
 }

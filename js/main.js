@@ -56,7 +56,6 @@ function route() {
   document.title = `${title} · ${NAME}`;
   if (friend !== null) fromFriend(friend);
   else if (id === "practice") build(GAMES.includes(game) ? game : undefined);
-  else if (id === "home") build(game);
   else build();
   scrollTo(0, 0);
 }

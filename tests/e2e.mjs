@@ -137,10 +137,7 @@ try {
     const v = await visitor();
     await v.look("home-new");
     await v.page.click(".first");
-    await v.page.click(".versions a");
-    for (const q of ["What were they asked", "Which people", "Did they pay"]) await v.tap(q);
-    await v.look("home-asked");
-    await v.page.click(".doubt .go");
+    await v.page.click("#home .go");
     const { page, tap, taps, people, look, sees, sent } = v;
     await look("crowd-start");
     await tap("Buy it");
@@ -210,10 +207,10 @@ try {
     await look("share");
 
     await page.goto(URL_ + "#home");
-    assert.equal(await page.locator(".learned, .wall .open").count(), 5);
+    assert.equal(await page.locator(".wall .open").count(), 5);
     await look("home");
     await page.reload();
-    assert.equal(await page.locator(".learned, .wall .open").count(), 5, "progress survives a reload");
+    assert.equal(await page.locator(".wall .open").count(), 5, "progress survives a reload");
 
     assert.deepEqual(
       sent.filter((s) => s.source === "start").map((s) => s.item),
@@ -423,20 +420,18 @@ try {
     }
   });
 
-  await play("each homepage leads a new and a returning visitor to the right game", async () => {
-    for (const n of [1, 2, 3])
-      for (const [saved, to] of [
-        [{}, "#crowd"],
-        [{ "tit.v2": { ...allPlayed, games: { crowd: allPlayed.games.crowd } } }, "#shop"],
-        [{ "tit.v2": allPlayed }, "#mix"],
-      ]) {
-        const v = await visitor({ hash: `home-${n}`, saved });
-        await v.look(`home-${n}-${to.slice(1)}`);
-        if (shots) await v.page.screenshot({ path: `${shots}/full-${n}-${to.slice(1)}.png`, fullPage: true });
-        await v.page.locator("#home .go").first().click();
-        assert.equal(await v.screen(), to);
-        await v.close();
-      }
+  await play("the homepage leads a new and a returning visitor to the right game", async () => {
+    for (const [saved, to] of [
+      [{}, "#crowd"],
+      [{ "tit.v2": { ...allPlayed, games: { crowd: allPlayed.games.crowd } } }, "#shop"],
+      [{ "tit.v2": allPlayed }, "#mix"],
+    ]) {
+      const v = await visitor({ saved });
+      await v.look(`home-${to.slice(1)}`);
+      await v.page.locator("#home .go").first().click();
+      assert.equal(await v.screen(), to);
+      await v.close();
+    }
   });
 
   await play("about page clears progress only after a second tap", async () => {
@@ -455,23 +450,7 @@ try {
       [320, 568],
       [1280, 760],
     ])
-      for (const hash of [
-        "crowd",
-        "home-1",
-        "home-2",
-        "home-3",
-        "shop",
-        "dive",
-        "gap",
-        "ask",
-        "mix",
-        "practice",
-        "trap",
-        "share",
-        "wild",
-        "about",
-        "t=" + encode([1, 2, 1]),
-      ]) {
+      for (const hash of ["home", "crowd", "shop", "dive", "gap", "ask", "mix", "practice", "trap", "share", "wild", "about", "t=" + encode([1, 2, 1])]) {
         const v = await visitor({ hash, width, height, saved: { "tit.v2": allPlayed } });
         await v.page.waitForTimeout(150);
         await v.look(hash.replace(/=.*/, "-link"));
