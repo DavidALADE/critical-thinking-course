@@ -66,6 +66,12 @@ for (const game of [...GAMES, "mix"]) {
   }
   const sound = list.filter((c) => c.sound).length;
   if (list.length < 3 || !sound || sound === list.length) errors.push(`${game}: needs at least three cases, with some that hold up and some that don't`);
+  if (game === "mix")
+    for (let i = 0; i < list.length; i += 5) {
+      const set = list.slice(i, i + 5);
+      const holds = set.filter((c) => c.sound).length;
+      if (set.length < 5 || !holds || holds === 5) errors.push(`mix: set ${i / 5 + 1} needs five cases, with some that hold up and some that don't`);
+    }
   console.log(`${game}: ${list.length} cases, ${sound} hold up`);
 }
 
