@@ -1528,50 +1528,55 @@ button {
   font-size: 18px;
   margin: 10px 0 16px;
 }
-/* An arcade button: it stands up from the wall and goes down when pressed. */
+/* The play button: a cut-out shape like the posters, on a solid base it sinks into when pressed.
+   Its yellow is used nowhere else on the page. */
 #home.home3 a.go {
-  --rise: 8px;
+  --rise: 9px;
+  display: block;
+  max-width: 460px;
+  margin-inline: auto;
+  margin-bottom: 18px;
+  min-height: 0;
+  padding: 0 0 var(--rise);
+  border-radius: 46px;
+  background: linear-gradient(transparent 50%, #c77d00 50%); /* only the lower half, so none shows above a pressed face */
+  color: #2a0b18;
+  filter: drop-shadow(0 6px 10px rgba(42, 11, 24, 0.14));
+  -webkit-tap-highlight-color: transparent;
+}
+#home.home3 a.go span {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  max-width: none;
-  min-height: 74px;
-  margin-bottom: 22px;
-  padding: 6px 20px;
-  border: 3px solid #2a0b18;
-  border-radius: 22px;
-  background: linear-gradient(#ffe27a 0 46%, #ffca2b 46%);
-  color: #2a0b18;
-  box-shadow:
-    0 var(--rise) 0 #2a0b18,
-    0 calc(var(--rise) + 8px) 14px rgba(42, 11, 24, 0.22);
+  min-height: 76px;
+  padding: 8px 24px 8px 14px;
+  border-radius: 38px;
+  background: #ffc61a;
   font:
-    900 min(9.4vw, 40px)/1 "Sofia Sans Extra Condensed",
+    900 min(8.8vw, 40px)/1 "Sofia Sans Extra Condensed",
     "Arial Narrow",
     Impact,
     sans-serif;
   letter-spacing: 0.01em;
-  transition:
-    transform 0.09s,
-    box-shadow 0.09s;
-  -webkit-tap-highlight-color: transparent;
+  white-space: nowrap;
+  transition: transform 0.09s;
 }
-#home.home3 a.go::before {
+#home.home3 a.go span::before {
   content: "";
   flex: none;
-  width: 24px;
-  height: 28px;
-  background: currentColor;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #2a0b18
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M19 14.5v19L35 24z" fill="%23ffc61a" stroke="%23ffc61a" stroke-width="3" stroke-linejoin="round"/></svg>');
 }
-#home.home3 a.go:hover {
-  --rise: 10px;
-  transform: translateY(-2px);
+#home.home3 a.go:hover span {
+  transform: translateY(2px);
 }
-#home.home3 a.go:active {
-  --rise: 1px;
-  transform: translateY(7px);
+#home.home3 a.go:active span {
+  transform: translateY(var(--rise));
 }
 /* Peeling the first poster makes the button hop, to show what comes next. */
 .first.open + .go {
@@ -1662,14 +1667,15 @@ button {
   height: 52px;
 }
 .first {
-  min-height: 236px;
   margin-bottom: 16px;
 }
 .first > span {
   justify-content: space-between;
+  gap: 22px;
 }
 .first .under {
   justify-content: center;
+  gap: 8px;
   font-size: 18px;
 }
 .first .paper {
@@ -1702,7 +1708,7 @@ button {
   padding-right: 26px;
 }
 .p1 .paper {
-  background: #ffd04a;
+  background: #c9b5f5;
 }
 .p2 .paper {
   background: #2340b8;
