@@ -68,7 +68,7 @@ function hero(picture = "", taste = "") {
   const words = n
     ? `<h1>${n === 5 ? "You’ve played all five" : `Welcome back. ${n} of 5 played.`}</h1>
       <p class="lead">${n < 5 ? `Next: ${GAMES.find((g) => !played(g.id)).title}` : played("mix") ? "Keep the habit going with a few quick rounds." : "Level 2 mixes them up, and nobody tells you what to ask."}</p>${startButton()}`
-    : `<h1>Critical thinking is a skill. Practise it here.</h1>
+    : `<h1><em>Critical thinking</em> is a skill. Practise it here.</h1>
       <p class="lead">Adverts, posts and AI answers all want you to believe them. Five short games teach you what to ask first.</p>${taste}${startButton()}
       <p class="facts">For beginners. Free, no sign‑up, about three minutes a game.</p>`;
   return `<header class="hero"><div class="in"><p class="nm"><strong>Think It Through</strong></p>${words}</div>${n ? "" : picture}</header>`;
@@ -155,6 +155,7 @@ export default function home(pick) {
   const version = (preview && VERSIONS[sessionStorage.home] && sessionStorage.home) || "3";
   screen.className = `scr on home${version}`;
   VERSIONS[version](screen);
+  document.body.style.background = getComputedStyle(screen).backgroundColor; // shows when a phone scrolls past the edge
   if (preview)
     screen.insertAdjacentHTML(
       "afterbegin",

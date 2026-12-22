@@ -1381,6 +1381,9 @@ button {
   background: #fff;
   color: #111 !important;
 }
+.hero h1 em {
+  font-style: normal;
+}
 /* opening 1: try one */
 .claim {
   height: 190px;
@@ -1507,10 +1510,10 @@ button {
     max-width: 560px;
   }
 }
-/* opening 3: the wall */
+/* opening 3: the wall. The wall stays quiet so that only the posters carry colour. */
 #home.home3 {
-  background: #2f6b57;
-  color: #fff;
+  background: #eaeee5;
+  color: #2a0b18;
   overflow: clip; /* a peeled poster swings past the edge */
 }
 .home3 .hero {
@@ -1528,8 +1531,8 @@ button {
   margin: 10px 0 16px;
 }
 #home.home3 a.go {
-  background: #ffd23f;
-  color: #3a0a1e;
+  background: #2a0b18;
+  color: #fff;
   max-width: none;
 }
 .home3 .facts {
@@ -1538,9 +1541,10 @@ button {
 }
 .home3 .after a,
 .home3 .after a:first-child {
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(42, 11, 24, 0.14);
 }
 .poster {
+  filter: drop-shadow(0 1px 1px rgba(42, 11, 24, 0.1)) drop-shadow(0 6px 12px rgba(42, 11, 24, 0.1));
   display: grid;
   position: relative;
   width: 100%;
@@ -1552,9 +1556,10 @@ button {
   line-height: 1.35;
 }
 #home .poster {
-  color: #3a0a1e;
+  color: #2a0b18;
 }
 .poster > span {
+  border-radius: 14px;
   grid-area: 1/1;
   display: flex;
   flex-direction: column;
@@ -1567,7 +1572,7 @@ button {
   text-wrap: balance;
 }
 .poster .under {
-  background: #fff8ec;
+  background: #fff;
   visibility: hidden;
 }
 .poster .paper {
@@ -1615,7 +1620,7 @@ button {
   font-size: 18px;
 }
 .first .paper {
-  background: #ff4f6d;
+  background: #ff5a7e;
 }
 .first .paper .big {
   font-size: min(16.5vw, 84px);
@@ -1644,25 +1649,33 @@ button {
   padding-right: 26px;
 }
 .p1 .paper {
-  background: #ffd23f;
+  background: #ffd04a;
 }
 .p2 .paper {
-  background: #8fdcec;
+  background: #2c4bd1;
+  color: #fff;
 }
 .p3 .paper {
-  background: #ff9dc0;
+  background: #f7bcd3;
 }
 .p4 .paper {
-  background: #ffb27a;
+  background: #ff8648;
 }
 .p5 .paper {
-  background: #cdb8f5;
+  background: #a5c97b;
 }
 .wall li:nth-child(odd) {
   transform: rotate(-0.7deg);
 }
 .wall li:nth-child(even) {
   transform: rotate(0.7deg);
+}
+.home3 h1 em {
+  font-style: normal;
+  color: #d3174f;
+}
+.home3 h2 {
+  color: #4c6636;
 }
 @media (min-width: 760px) {
   .wall {
