@@ -5,7 +5,7 @@ import { played, report, save, scoreFirstTry, state } from "../store.js";
 import { loadRounds } from "../content.js";
 import { pickRound, SIZES } from "../practice-picker.js";
 import { decodeSet, encodeSet, setText } from "../challenge.js";
-import { sendText } from "../send.js";
+import { shareButton } from "../send.js";
 import { duration, startClock, stopClock } from "../timer.js";
 import { CERTAIN, SURE, TOOLS } from "./tools.js";
 import { scoreStrip } from "./score.js";
@@ -86,16 +86,13 @@ function done(round, said, { game, pool, friend, size }) {
     result.right,
     result.secs,
   )}`;
-  const footer = (note = "") => {
-    if (friend && !played("crowd")) next(foot, note, "Play the first game", () => go("crowd"));
-    else {
-      const all = more ? "" : "<p>You’ve played every round here. You can go again to make it stick.</p>";
-      next(foot, note || all, more ? `Play ${friend ? "" : WORDS[size] + " "}more` : "Play them again", () => (friend ? go("practice") : practice(game, size)));
-    }
-    foot.append(textButton(`Challenge a friend with these ${result.n}`, () => sendText({ text: setText(result), url, item: "cases", footer })));
-    if (!friend) foot.append(textButton("Play a different number", () => practice(game)));
-    foot.append(textButton("Look back at your questions", () => go("questions")));
-  };
-  footer();
+  body.querySelector(".took").after(shareButton({ hint: `Same ${result.n} rounds. See if they do better.`, text: setText(result), url, item: "cases" }));
+  if (friend && !played("crowd")) next(foot, "", "Play the first game", () => go("crowd"));
+  else {
+    const all = more ? "" : "<p>You’ve played every round here. You can go again to make it stick.</p>";
+    next(foot, all, more ? `Play ${friend ? "" : WORDS[size] + " "}more` : "Play them again", () => (friend ? go("practice") : practice(game, size)));
+  }
+  if (!friend) foot.append(textButton("Play a different number", () => practice(game)));
+  foot.append(textButton("Look back at your questions", () => go("questions")));
   fromTop();
 }
