@@ -53,7 +53,13 @@ GitHub runs all three on every pull request (`.github/workflows/test.yml`). Merg
 ## Privacy
 
 Progress stays in the learner's browser. The score counter stores the date, which question,
-which option and whether it was right. It never receives typed text: a "Caught in the wild"
+which option and whether it was right. Each visit also gets one row saying how far it got, how long
+it lasted and which link it came from (`?from=linkedin`), under a random number that is never stored
+on the device. After a day or two the rows become daily totals and are deleted (`db/fold.js`), so
+nothing about a single visit is kept. "Don't count me" on the About page stops all of it. That
+follows the UK regulator's rules for [statistics without a consent
+banner](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/).
+The tables are in `db/schema.sql`. The course never sends typed text: a "Caught in the wild"
 card is drawn on the device, and a sign sent to a friend is three choices packed into the link.
 A challenge link holds which cases were played, how many were right, and the time taken.
 

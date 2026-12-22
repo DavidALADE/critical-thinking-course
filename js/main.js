@@ -1,5 +1,6 @@
 // Shows one screen at a time, chosen by the part of the address after "#".
 import { $, cancelLater, go, stage } from "./ui.js";
+import { isCounting, opened, setCounting } from "./visit.js";
 import { GAMES, SKILLS } from "./questions.js";
 import { clearProgress } from "./store.js";
 import crowd from "./games/crowd.js";
@@ -36,6 +37,13 @@ const SCREENS = {
 const NAME = "Think It Through";
 
 function about() {
+  const count = $("count");
+  const label = () => (count.textContent = isCounting() ? "Don’t count me" : "You’re not counted. Count me again");
+  label();
+  count.onclick = () => {
+    setCounting(!isCounting());
+    label();
+  };
   const button = $("clear");
   button.textContent = "Clear my progress";
   button.onclick = () => {
@@ -59,6 +67,7 @@ function route() {
   const id = friend !== null ? "trap" : challenge !== null ? "practice" : known ? name : "home";
   const [title, build] = SCREENS[id];
   stage(id);
+  opened(challenge !== null ? "challenge" : id);
   document.title = `${title} · ${NAME}`;
   if (friend !== null) fromFriend(friend);
   else if (challenge !== null) fromChallenge(challenge);

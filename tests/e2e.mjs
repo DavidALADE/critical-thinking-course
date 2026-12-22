@@ -73,7 +73,7 @@ async function solve(v, c, look = async () => {}, sure = "Certain") {
 }
 
 // A fresh visitor. `saved` puts progress in the browser before the page opens.
-async function visitor({ hash = "", saved = {}, width = 390, height = 740, share = "none" } = {}) {
+async function visitor({ query = "", hash = "", saved = {}, width = 390, height = 740, share = "none" } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, acceptDownloads: true });
   await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: URL_ });
   await context.addInitScript(
@@ -93,11 +93,13 @@ async function visitor({ hash = "", saved = {}, width = 390, height = 740, share
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   const sent = [];
+  const visits = [];
   await page.route("**/api/record", async (route) => {
-    sent.push(JSON.parse(route.request().postData()));
+    const body = JSON.parse(route.request().postData());
+    (body.type === "visit" ? visits : sent).push(body);
     await route.fulfill({ status: 204 });
   });
-  await page.goto(URL_ + (hash && "#" + hash));
+  await page.goto(URL_ + query + (hash && "#" + hash));
   const tap = (text) => page.locator("button:visible", { hasText: text }).first().click();
   const taps = async (...list) => {
     for (const t of list) await tap(t);
@@ -116,7 +118,15 @@ async function visitor({ hash = "", saved = {}, width = 390, height = 740, share
   const sees = (text) => page.getByText(text).filter({ visible: true }).first().waitFor();
   if (hash.startsWith("practice-")) await tap("3 rounds");
   const screen = () => page.evaluate(() => location.hash);
-  return { page, sent, tap, taps, people, look, sees, screen, close: () => context.close() };
+  // What a phone does when someone switches app or locks the screen.
+  const hide = () =>
+    page.evaluate(() => {
+      Object.defineProperty(document, "hidden", { value: true, configurable: true });
+      document.dispatchEvent(new Event("visibilitychange"));
+      delete document.hidden;
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+  return { page, sent, visits, hide, tap, taps, people, look, sees, screen, close: () => context.close() };
 }
 
 async function play(name, fn) {
@@ -128,6 +138,11 @@ async function play(name, fn) {
     errors.push(`${name}: ${e.message}`);
     console.log(`✗ ${name}`);
   }
+}
+
+async function expectVisits(v, n) {
+  for (let i = 0; i < 20 && v.visits.length < n; i++) await v.page.waitForTimeout(50);
+  assert.equal(v.visits.length, n);
 }
 
 const allPlayed = {
@@ -646,6 +661,40 @@ try {
     assert.equal(await played(), 5);
     await v.tap("Tap again");
     assert.equal(await played(), 0);
+    await v.close();
+  });
+
+  await play("a visit says how far it got, without saying who, and stops when asked", async () => {
+    const v = await visitor({ query: "?from=linkedin" });
+    await v.page.locator("#home .go").first().click();
+    await v.page.locator("#crowd").waitFor();
+    await v.hide();
+    await expectVisits(v, 1);
+    assert.deepEqual(
+      { ...v.visits[0], id: 0, seconds: 0, step: 0 },
+      { type: "visit", id: 0, from: "linkedin", first: "home", screen: "crowd", step: 0, games: [], answers: 0, seconds: 0 },
+    );
+    assert.match(v.visits[0].step, /^[a-z0-9-]{1,40}$/);
+    await v.page.goto(v.page.url().replace("#crowd", "#about"));
+    await v.page.locator("#about").waitFor();
+    await v.hide();
+    await expectVisits(v, 2);
+    assert.equal(v.visits[1].id, v.visits[0].id, "still the same visit");
+    assert.ok(!(await v.page.evaluate(() => JSON.stringify(localStorage))).includes(v.visits[0].id), "its number is not kept on the device");
+    await v.tap("Don’t count me");
+    await v.sees("You’re not counted");
+    await v.look("about-uncounted");
+    await v.tap("Clear my progress");
+    await v.tap("Tap again");
+    await v.page.reload();
+    await v.sees("You’re not counted");
+    await v.hide();
+    await v.page.waitForTimeout(200);
+    assert.equal(v.visits.length, 2);
+    await v.tap("Count me again");
+    await v.hide();
+    await expectVisits(v, 3);
+    assert.notEqual(v.visits[2].id, v.visits[0].id, "a new visit can't be linked to the last one");
     await v.close();
   });
 

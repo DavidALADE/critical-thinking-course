@@ -1,3 +1,5 @@
+import { foldVisits } from "../db/fold.js";
+
 // Private results page: /results?key=<RESULTS_KEY>. Shows totals only.
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const pct = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "–");
@@ -12,11 +14,26 @@ const GAMES = [
   ["mix", "Level 2: choose the question", "mix-5"],
 ];
 
+// These names are written by the visit_counts view in db/schema.sql.
+const REACH = ["Looked, but didn’t play", "Started playing, finished no game", "Finished 1 game", "Finished 2 to 4 games", "Finished 5 or more"];
+const TIME = ["Under 1 minute", "1 to 5 minutes", "5 to 15 minutes", "Over 15 minutes"];
+
 export async function onRequestGet({ request, env }) {
   const key = new URL(request.url).searchParams.get("key");
   if (!env.RESULTS_KEY || key !== env.RESULTS_KEY) return new Response("Not found", { status: 404 });
   if (!env.DB) return new Response("No database on this deployment", { status: 503 });
   const q = async (sql) => (await env.DB.prepare(sql).all()).results;
+
+  await env.DB.batch(foldVisits(env.DB));
+  const visits = await q(
+    "SELECT what, name, SUM(n) n FROM (SELECT * FROM visit_totals UNION ALL SELECT * FROM visit_counts) GROUP BY what, name ORDER BY n DESC, name",
+  );
+  const about = (what) => visits.filter((v) => v.what === what);
+  const visitCount = about("reach").reduce((t, v) => t + v.n, 0);
+  const share = (n) => `<td>${n}</td><td>${pct(n, visitCount)}</td>`;
+  // Fixed rows, in order, even when nobody is in them.
+  const ladder = (what, names) => names.map((name) => `<tr><td>${name}</td>${share(about(what).find((v) => v.name === name)?.n || 0)}</tr>`).join("");
+  const finishers = about("from-finished");
 
   const checks = await q("SELECT kind, COUNT(*) n, AVG(score) avg, AVG(total) total FROM checks GROUP BY kind");
   const paired = (
@@ -56,6 +73,29 @@ export async function onRequestGet({ request, env }) {
 <style>body{font:16px/1.45 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1rem;color:#18181b;background:#f4f2ee}h1{font-size:1.6rem}h2{margin-top:2rem;font-size:1.15rem}table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}td,th{padding:.5rem .6rem;border-bottom:1px solid #e4e4e7;text-align:left;font-size:.92rem}th{background:#e8e6fb}.low{color:#b45309;font-weight:700}.muted{color:#52525b;font-size:.9rem}</style></head><body>
 <h1>Think It Through: results</h1>
 <p class="muted">Anonymous counts only. Each row is one answer or one finished check; the same person can appear more than once.</p>
+<h2>How far a visit gets</h2>
+<p class="muted">${visitCount} visits. One visit is one opening of the page, so a person who comes back tomorrow is counted again.</p>
+<table><tr><th>Got to</th><th>Visits</th><th>Share</th></tr>${ladder("reach", REACH)}</table>
+<h2>Where people stop</h2>
+<p class="muted">The last thing on screen in visits that left a game unfinished, most common first. A place high on this list is the first one to fix.</p>
+<table><tr><th>Game</th><th>Last thing on screen</th><th>Visits</th></tr>${
+    about("stop")
+      .slice(0, 20)
+      .map((v) => {
+        const [screen, step] = v.name.split(" ");
+        return `<tr><td>${esc(GAMES.find((g) => g[0] === screen)?.[1] ?? screen)}</td><td>${esc(step.replaceAll("-", " "))}</td><td>${v.n}</td></tr>`;
+      })
+      .join("") || `<tr><td colspan="3" class="muted">None yet.</td></tr>`
+  }</table>
+<h2>How long they stay</h2>
+<table><tr><th>Time with the page open in front of them</th><th>Visits</th><th>Share</th></tr>${ladder("time", TIME)}</table>
+<h2>Which link they came from</h2>
+<p class="muted">Add ?from=linkedin (or any short name) to a link before you post it, and it gets its own row here.</p>
+<table><tr><th>Link</th><th>Visits</th><th>Finished a game</th></tr>${
+    about("from")
+      .map((v) => `<tr><td>${esc(v.name)}</td><td>${v.n}</td><td>${pct(finishers.find((f) => f.name === v.name)?.n || 0, v.n)}</td></tr>`)
+      .join("") || `<tr><td colspan="3" class="muted">None yet.</td></tr>`
+  }</table>
 <h2>Games</h2>
 <p class="muted">"Right alone" is the share of no-hint cases answered correctly. Someone who replays a game is counted again.</p>
 <table><tr><th>Game</th><th>Started</th><th>Finished</th><th>Finish rate</th><th>Right alone</th></tr>${GAMES.map(gameRow).join("")}</table>

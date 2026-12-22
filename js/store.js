@@ -1,4 +1,6 @@
 // Progress lives in this browser only. Anonymous answer counts go to /api/record.
+import { answered, finished, post } from "./visit.js";
+
 const KEY = "tit.v2";
 const OLD_KEY = "ctc.v1"; // the first version of the course; read once, never changed or deleted
 
@@ -47,6 +49,7 @@ export function clearProgress() {
 
 // A game is finished. `solo` says which of its no-hint cases were right.
 export function finish(id, solo) {
+  finished(id);
   state.games[id] = { solo, at: Date.now() };
   save();
 }
@@ -62,18 +65,10 @@ export function scoreFirstTry(id, sound, ok, { secs, sure } = {}) {
 export const played = (id) => !!state.games[id];
 
 // Sends which option was picked and whether it was right. Never sends anything typed,
-// and nothing that identifies a person or device. Failures are ignored.
+// and nothing that identifies a person or device.
 export function report({ source, item, chosen = null, correct = false }) {
-  try {
-    fetch("/api/record", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "answer", source, item, chosen, correct }),
-      keepalive: true,
-    }).catch(() => {});
-  } catch {
-    // ignore
-  }
+  if (source !== "share") answered();
+  post({ type: "answer", source, item, chosen, correct });
 }
 
 // The first real decision in a game, so the results page can show how many people finish it.

@@ -1,11 +1,16 @@
-// Anonymous results. Stores only: the date (no time), which question, which option,
-// right or wrong, and check scores. No IP addresses, names, typed text or device ids.
+// Anonymous results. Stores only: the date (no time), which question, which option, right or wrong,
+// check scores, and how far each visit got. A visit's number is random and forgotten when the page closes,
+// and its row is folded into daily totals. No IP addresses, names, typed text or device ids. Tables: db/schema.sql.
+import { foldVisits } from "../../db/fold.js";
+
 const ID = /^[A-Za-z0-9_-]{1,40}$/;
 const OPT = /^[A-Za-z0-9]{1,4}$/;
 const SOURCES = new Set([
   "start", "game", "mixed", "practice", "share", "friend", // the games
   "cold", "guided", "review", "capstone", "check-start", "check-end", // the first version, for pages still open
 ]);
+const GAMES = ["crowd", "shop", "dive", "gap", "ask", "mix"];
+const SCREENS = new Set([...GAMES, "home", "practice", "questions", "trap", "share", "wild", "about", "score", "challenge"]);
 const ok = () => new Response(null, { status: 204 });
 
 export async function onRequestPost({ request, env }) {
@@ -33,6 +38,19 @@ export async function onRequestPost({ request, env }) {
       env.DB.prepare("INSERT INTO checks (day, kind, form, score, total, start_score) VALUES (?, ?, ?, ?, ?, ?)").bind(day, d.kind, d.form, score, total, start),
       ...answers.map((a) => env.DB.prepare("INSERT INTO answers (day, source, item, chosen, correct) VALUES (?, ?, ?, ?, ?)").bind(day, source, a.item, opt(a.chosen), a.correct ? 1 : 0)),
     ]);
+    return ok();
+  }
+  if (d && d.type === "visit") {
+    const id = (v) => (typeof v === "string" && ID.test(v) ? v : null);
+    const upTo = (n, max) => (Number.isFinite(n) ? Math.min(Math.max(Math.round(n), 0), max) : 0);
+    if (!/^[0-9a-f]{16}$/.test(d.id || "") || !SCREENS.has(d.first) || !SCREENS.has(d.screen)) return new Response("Bad", { status: 400 });
+    const games = Array.isArray(d.games) ? [...new Set(d.games)].filter((g) => GAMES.includes(g)) : [];
+    // A visit is saved each time the page goes out of sight, so a later save replaces how far it got.
+    const save = env.DB.prepare(
+      `INSERT INTO visits (visit, day, came_from, first, screen, step, games, answers, seconds) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (visit) DO UPDATE SET screen = excluded.screen, step = excluded.step, games = excluded.games, answers = excluded.answers, seconds = excluded.seconds`,
+    ).bind(d.id, day, id(d.from), d.first, d.screen, id(d.step), games.join(" "), upTo(d.answers, 500), upTo(d.seconds, 7200));
+    await env.DB.batch([save, ...foldVisits(env.DB)]);
     return ok();
   }
   return new Response("Bad", { status: 400 });
