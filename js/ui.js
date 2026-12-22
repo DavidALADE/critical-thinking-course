@@ -27,7 +27,7 @@ export function stage(id) {
 
 export const say = (text, hidden = false) => `<p class="say" role="status" ${hidden ? "hidden" : ""}>${text}</p>`;
 
-const BACK = '<button class="back" type="button" data-to="home">← All five</button>';
+const BACK = '<button class="back" type="button" data-to="home">← Home</button>';
 const CALM = matchMedia("(prefers-reduced-motion: reduce)");
 
 export function go(screen) {
@@ -102,7 +102,7 @@ export const frame = (id, where) => {
 };
 export function endCard(box, q, how, to, label) {
   next(box, `<h2>${q}</h2><p style="margin-top:10px">${how}</p>`, "What did I just learn?", () => learned(to, label), "end");
-  box.append(textButton("See all five questions", () => go("home")));
+  box.append(textButton("Back to the homepage", () => go("home")));
 }
 
 // Three new cases with no hints, then a list of what you got right and wrong.

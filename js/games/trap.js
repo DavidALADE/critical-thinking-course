@@ -96,7 +96,7 @@ async function send(sign, footer) {
 // What the friend sees when they open the link.
 export function fromFriend(code) {
   const sign = decode(code);
-  if (!sign) return go("crowd");
+  if (!sign) return go("home");
   play(sign, false);
 }
 

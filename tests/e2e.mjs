@@ -135,6 +135,9 @@ const allPlayed = {
 try {
   await play("a new visitor plays all five games and level 2 in one sitting", async () => {
     const v = await visitor();
+    await v.look("home-new");
+    await v.page.click(".first");
+    await v.page.click("#home .go");
     const { page, tap, taps, people, look, sees, sent } = v;
     await look("crowd-start");
     await tap("Buy it");
@@ -204,10 +207,10 @@ try {
     await look("share");
 
     await page.goto(URL_ + "#home");
-    assert.equal(await page.locator(".was").count(), 6);
+    assert.equal(await page.locator(".wall .open").count(), 5);
     await look("home");
     await page.reload();
-    assert.equal(await page.locator(".was").count(), 6, "progress survives a reload");
+    assert.equal(await page.locator(".wall .open").count(), 5, "progress survives a reload");
 
     assert.deepEqual(
       sent.filter((s) => s.source === "start").map((s) => s.item),
@@ -356,7 +359,7 @@ try {
     assert.match((await p.page.evaluate(() => window.shared))[0].url, /#t=\w\w$/);
     await p.close();
     const junk = await visitor({ hash: "t=<b>" });
-    await junk.sees("Maya");
+    await junk.sees("Critical thinking is a skill");
     await junk.close();
     await v.close();
   });
@@ -398,6 +401,39 @@ try {
     await v.close();
   });
 
+  await play("the first poster changes on every load, and all five have something behind them", async () => {
+    for (const width of [320, 390, 1280]) {
+      const v = await visitor({ width });
+      const fronts = [];
+      for (let i = 1; i <= 5; i++) {
+        fronts.push(await v.page.locator(".first .paper .big").innerText());
+        await v.look(`opener-${i}`);
+        await v.page.click(".first");
+        await v.sees("ritical thinking");
+        await v.sees("Now try the five below.");
+        await v.look(`opener-${i}-open`);
+        await v.page.reload();
+      }
+      assert.equal(new Set(fronts).size, 5);
+      assert.equal(await v.page.locator(".first .paper .big").innerText(), fronts[0]);
+      await v.close();
+    }
+  });
+
+  await play("the homepage leads a new and a returning visitor to the right game", async () => {
+    for (const [saved, to] of [
+      [{}, "#crowd"],
+      [{ "tit.v2": { ...allPlayed, games: { crowd: allPlayed.games.crowd } } }, "#shop"],
+      [{ "tit.v2": allPlayed }, "#mix"],
+    ]) {
+      const v = await visitor({ saved });
+      await v.look(`home-${to.slice(1)}`);
+      await v.page.locator("#home .go").first().click();
+      assert.equal(await v.screen(), to);
+      await v.close();
+    }
+  });
+
   await play("about page clears progress only after a second tap", async () => {
     const v = await visitor({ hash: "about", saved: { "tit.v2": allPlayed } });
     await v.look("about");
@@ -414,7 +450,7 @@ try {
       [320, 568],
       [1280, 760],
     ])
-      for (const hash of ["crowd", "home", "shop", "dive", "gap", "ask", "mix", "practice", "trap", "share", "wild", "about", "t=" + encode([1, 2, 1])]) {
+      for (const hash of ["home", "crowd", "shop", "dive", "gap", "ask", "mix", "practice", "trap", "share", "wild", "about", "t=" + encode([1, 2, 1])]) {
         const v = await visitor({ hash, width, height, saved: { "tit.v2": allPlayed } });
         await v.page.waitForTimeout(150);
         await v.look(hash.replace(/=.*/, "-link"));

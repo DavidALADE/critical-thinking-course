@@ -1,6 +1,6 @@
 // Shows one screen at a time, chosen by the part of the address after "#".
 import { $, cancelLater, go, stage } from "./ui.js";
-import { clearProgress, played, state } from "./store.js";
+import { clearProgress } from "./store.js";
 import crowd from "./games/crowd.js";
 import shop from "./games/shop.js";
 import dive from "./games/dive.js";
@@ -9,6 +9,7 @@ import askAi from "./games/ask-ai.js";
 import mix from "./games/mix.js";
 import practice, { GAMES } from "./games/practice.js";
 import trap, { fromFriend } from "./games/trap.js";
+import home from "./home.js";
 import share from "./games/share.js";
 import wild from "./games/wild.js";
 
@@ -24,21 +25,10 @@ const SCREENS = {
   trap: ["Trap or straight?", trap],
   share: ["Share with a friend", share],
   wild: ["Caught in the wild", wild],
-  home: ["All five questions", home],
+  home: ["Critical thinking you can play", home],
   about: ["About", about],
 };
 const NAME = "Think It Through";
-
-function home() {
-  for (const link of document.querySelectorAll("#bands .band, #more .band")) {
-    const id = link.hash.slice(1);
-    const done = id === "share" ? state.shared : played(id);
-    link.querySelector(".was")?.remove();
-    if (done) link.querySelector("p").insertAdjacentHTML("beforeend", `<strong class="was">✓ ${id === "share" ? "Shared" : "Played"}</strong>`);
-  }
-  $("keep").hidden = !GAMES.some(played);
-  $("was").hidden = !state.returning;
-}
 
 function about() {
   const button = $("clear");
@@ -59,8 +49,8 @@ function route() {
   const friend = hash.startsWith("t=") ? hash.slice(2) : null;
   const [name, game] = hash.split("-");
   const known = Object.hasOwn(SCREENS, name);
-  // First visit: straight into the first game. After that: the list of games.
-  const id = friend !== null ? "trap" : known ? name : GAMES.some(played) || state.returning ? "home" : "crowd";
+  // Anything else, including the plain address, is the homepage.
+  const id = friend !== null ? "trap" : known ? name : "home";
   const [title, build] = SCREENS[id];
   stage(id);
   document.title = `${title} · ${NAME}`;
