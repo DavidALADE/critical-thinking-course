@@ -136,7 +136,7 @@ try {
   await play("a new visitor plays all five games and level 2 in one sitting", async () => {
     const v = await visitor();
     await v.look("home-new");
-    for (const q of ["What did you ask", "Which people", "Did they pay"]) await v.tap(q);
+    for (const q of ["What were they asked", "Which people", "Did they pay"]) await v.tap(q);
     await v.look("home-asked");
     await v.page.click(".doubt .go");
     const { page, tap, taps, people, look, sees, sent } = v;
@@ -332,7 +332,7 @@ try {
     assert.match((await p.page.evaluate(() => window.shared))[0].url, /#t=\w\w$/);
     await p.close();
     const junk = await visitor({ hash: "t=<b>" });
-    await junk.sees("love this pillow");
+    await junk.sees("Critical thinking is a skill");
     await junk.close();
     await v.close();
   });
@@ -375,21 +375,16 @@ try {
   });
 
   await play("each homepage leads a new and a returning visitor to the right game", async () => {
-    for (const n of [1, 2, 3])
+    for (const n of [1, 2])
       for (const [saved, to] of [
         [{}, "#crowd"],
         [{ "tit.v2": { ...allPlayed, games: { crowd: allPlayed.games.crowd } } }, "#shop"],
         [{ "tit.v2": allPlayed }, "#mix"],
       ]) {
         const v = await visitor({ hash: `home-${n}`, saved });
-        if (n === 3 && to === "#crowd") {
-          await v.look("home-3-new");
-          await v.page.click(".first");
-          await v.sees("Good. You looked.");
-        }
         await v.look(`home-${n}-${to.slice(1)}`);
         if (shots) await v.page.screenshot({ path: `${shots}/full-${n}-${to.slice(1)}.png`, fullPage: true });
-        await v.page.locator("#home .go, #home .skip").first().click();
+        await v.page.locator("#home .go").first().click();
         assert.equal(await v.screen(), to);
         await v.close();
       }
@@ -415,7 +410,6 @@ try {
         "crowd",
         "home-1",
         "home-2",
-        "home-3",
         "shop",
         "dive",
         "gap",
