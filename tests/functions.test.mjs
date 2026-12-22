@@ -96,6 +96,7 @@ test("accepts the games' answers and shows starts, finishes and shares", async (
     { source: "start", item: "crowd", n: 8, r: 0 },
     { source: "game", item: "crowd-tea", n: 6, r: 3 },
     { source: "share", item: "course", n: 7, r: 0 },
+    { source: "share", item: "course-whatsapp", n: 5, r: 0 },
     { source: "share", item: "wild", n: 2, r: 0 },
     { source: "share", item: "game", n: 3, r: 0 },
     { source: "friend", item: "trap-1-trap", n: 4, r: 1 },
@@ -106,5 +107,6 @@ test("accepts the games' answers and shows starts, finishes and shares", async (
   });
   const html = await res.text();
   assert.match(html, /What else is different\?<\/td><td>8<\/td><td>6<\/td><td>75%<\/td><td>50%/);
-  assert.match(html, /<td>7<\/td><td>0<\/td><td>2<\/td><td>0<\/td><td>0<\/td><td>3<\/td><td>4<\/td><td>25%<\/td>/);
+  assert.match(html, /Pink Share button<\/td><td>7<\/td>.*WhatsApp<\/td><td>5<\/td><td>0<\/td>/s);
+  assert.match(html, /<td>0<\/td><td>2<\/td><td>0<\/td><td>0<\/td><td>3<\/td><td>4<\/td><td>25%<\/td>/);
 });

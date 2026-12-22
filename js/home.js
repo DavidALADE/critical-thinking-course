@@ -4,6 +4,7 @@ import { SKILLS } from "./questions.js";
 import { played, state } from "./store.js";
 import { tally } from "./score.js";
 import { sendText } from "./send.js";
+import { ABOUT, socialRow, socialTaps } from "./social.js";
 
 // A game's question is only shown after playing, because finding the question is the game.
 const GAMES = [
@@ -99,11 +100,12 @@ const after = () => `<section><h2>After the games</h2><div class="after">${[
   doneCount() && ["questions", "Your questions", "Why each one works, with an example. Come back whenever you need them."],
   doneCount() && ["practice", "Practise", "Quick rounds from the games you’ve played."],
   ["mix", "Level 2", "New claims. You choose which of the five questions to ask."],
-  ["share", "Share", "Set a trap for a friend, or show them a claim you caught."],
+  ["share", "Fool a friend", "Set a trap for a friend, or show them a claim you caught."],
 ]
   .filter(Boolean)
   .map(([to, title, text]) => `<a href="#${to}"><b>${title}</b>${text}</a>`)
   .join("")}</div></section>
+  ${socialRow()}
   <footer>${state.returning ? '<p class="hint">This course has been rebuilt since your last visit. Your old progress is still saved, and the games start fresh.</p>' : ""}<a href="#about">About and privacy</a></footer>`;
 
 export default function home() {
@@ -114,11 +116,12 @@ export default function home() {
   // The course itself, for someone who has never seen it. Its own ending keeps these visits apart from friends' challenges.
   screen.querySelector(".send").onclick = () =>
     sendText({
-      text: "Can you tell an honest claim from a trap? These five short games train you to question adverts, posts and AI answers. Free, no sign-up.",
+      text: ABOUT,
       url: `${location.origin}/shared`,
       item: "course",
       note: (html) => (screen.querySelector(".sent").innerHTML = html),
     });
+  socialTaps(screen.querySelector(".social"));
   const first = screen.querySelector(".first");
   if (first) first.onclick = () => first.setAttribute("aria-expanded", first.classList.toggle("open"));
   document.body.style.background = getComputedStyle(screen).backgroundColor; // shows when a phone scrolls past the edge

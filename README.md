@@ -35,6 +35,7 @@ GitHub runs all three on every pull request (`.github/workflows/test.yml`). Merg
 - `js/store.js` progress in the browser, and the anonymous score counter
 - `js/timer.js` how long someone spends deciding; `js/challenge.js` the link that gives a friend the same cases
 - `content/rounds.json` cases for practice and level 2, grouped by the game whose question they need (level 2 is played five at a time, in order)
+- `js/send.js` the phone's share menu; `js/social.js` the homepage's row of share buttons (plain links, no network code)
 - `js/games/tools.js` the five tools those cases are played with
 - `functions/` the score counter and the private results page (Cloudflare Pages Functions)
 - `scripts/make-images.mjs` redraws the link picture and icon

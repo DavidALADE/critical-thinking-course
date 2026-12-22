@@ -663,6 +663,19 @@ try {
       await v.sees("Copied.");
       assert.match(await v.page.evaluate(() => navigator.clipboard.readText()), /^Can you tell an honest claim from a trap\? .* http[^ ]*\/shared$/);
       assert.deepEqual(v.sent.map((s) => [s.source, s.item]), [["share", "course"]]);
+      // The networks get a plain link with its own ending, and the tap is counted here.
+      await v.page.context().route(/wa\.me|x\.com|facebook\.com|linkedin\.com/, (r) => r.fulfill({ status: 200, body: "ok" }));
+      for (const [name, id] of [["WhatsApp", "whatsapp"], ["X", "x"], ["Facebook", "facebook"], ["LinkedIn", "linkedin"]]) {
+        const [popup] = await Promise.all([v.page.context().waitForEvent("page"), v.page.locator(".nets a", { hasText: new RegExp(`^${name}$`) }).click()]);
+        await popup.waitForLoadState();
+        assert.ok(decodeURIComponent(popup.url()).endsWith(`${URL_}shared-${id}`), popup.url());
+        assert.equal(v.sent.at(-1).item, `course-${id}`);
+        await popup.close();
+      }
+      await v.tap("Copy link");
+      await v.sees("Link copied.");
+      assert.equal(await v.page.evaluate(() => navigator.clipboard.readText()), URL_ + "shared-copy");
+      assert.equal(v.sent.at(-1).item, "course-copy");
       await v.page.locator("#home .go").first().click();
       assert.equal(await v.screen(), to);
       await v.close();
@@ -720,6 +733,7 @@ try {
       ["TikTok/", "", "tiktok", "home"],
       ["friend", "shop", "friend", "shop"],
       ["shared", "", "shared", "home"],
+      ["shared-whatsapp", "", "shared-whatsapp", "home"],
       ["?from=ad-ai", "", "ad-ai", "home"],
       ["x?fbclid=abc", "", "x", "home"],
       ["", "", null, "home"],
