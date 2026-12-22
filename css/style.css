@@ -1539,12 +1539,22 @@ button {
   min-height: 0;
   padding: 0 0 var(--rise);
   border-radius: 46px;
-  background: linear-gradient(transparent 50%, #c77d00 50%); /* only the lower half, so none shows above a pressed face */
+  position: relative;
+  background: none;
   color: #2a0b18;
   filter: drop-shadow(0 6px 10px rgba(42, 11, 24, 0.14));
   -webkit-tap-highlight-color: transparent;
 }
+/* The base is the face's own shape, one step lower, so a pressed face covers it exactly. */
+#home.home3 a.go::before {
+  content: "";
+  position: absolute;
+  inset: var(--rise) 0 0;
+  border-radius: 38px;
+  background: #c77d00;
+}
 #home.home3 a.go span {
+  position: relative;
   width: 100%;
   display: flex;
   align-items: center;
