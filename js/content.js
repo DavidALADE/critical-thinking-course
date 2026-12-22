@@ -9,7 +9,7 @@ export async function loadRounds(screen, again) {
   const [body, , foot] = frame(screen, "Practice");
   const at = location.hash;
   try {
-    const reply = await fetch("content/rounds.json");
+    const reply = await fetch("/content/rounds.json");
     if (!reply.ok) throw new Error(reply.status);
     content = await reply.json();
   } catch {

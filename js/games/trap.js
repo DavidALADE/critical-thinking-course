@@ -65,7 +65,7 @@ export default function make(sign = [0, 0, 0]) {
 }
 
 async function send(sign, footer) {
-  const url = `${location.origin}${location.pathname}#t=${encode(sign)}`;
+  const url = `${location.origin}/#t=${encode(sign)}`;
   const text = "I made this sign. Is it a trap, or is it straight?";
   const sent = () => {
     state.shared = true;

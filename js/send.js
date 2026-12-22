@@ -2,8 +2,8 @@
 import { report } from "./store.js";
 import { esc } from "./ui.js";
 
-// Where a shared result leads. The tag lets the results page count people who came from a friend.
-export const gameUrl = (hash = "") => `${location.origin}${location.pathname}?from=friend${hash}`;
+// Where a shared result leads. The ending lets the results page count people who came from a friend.
+export const gameUrl = (hash = "") => `${location.origin}/friend${hash}`;
 
 // The share button shown with a result: pink, with the share sign, and a line saying what gets sent.
 export function shareButton({ label = "Challenge a friend", hint, ...message }) {

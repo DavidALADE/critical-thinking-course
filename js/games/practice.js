@@ -81,7 +81,7 @@ function done(round, said, { game, pool, friend, size }) {
     )
     .join("")}</ul>${scoreStrip()}`;
   const more = pool.some((c) => !state.practice.seen[c.id]);
-  const url = `${location.origin}${location.pathname}#c=${encodeSet(
+  const url = `${location.origin}/#c=${encodeSet(
     round.map((c) => c.id),
     result.right,
     result.secs,

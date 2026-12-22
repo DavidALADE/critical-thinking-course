@@ -99,6 +99,10 @@ async function visitor({ query = "", hash = "", saved = {}, width = 390, height 
     (body.type === "visit" ? visits : sent).push(body);
     await route.fulfill({ status: 204 });
   });
+  // The live site serves the page for any short ending, such as /x. The test server doesn't, so this does.
+  await page.route(/\/[a-zA-Z0-9-]+\/?([?#].*)?$/, (route) =>
+    route.request().resourceType() === "document" ? route.fulfill({ path: "index.html", contentType: "text/html" }) : route.fallback(),
+  );
   await page.goto(URL_ + query + (hash && "#" + hash));
   const tap = (text) => page.locator("button:visible", { hasText: text }).first().click();
   const taps = async (...list) => {
@@ -171,7 +175,7 @@ try {
     await look("crowd-end");
     await tap("Challenge a friend");
     await sees("Copied.");
-    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^I just played this critical thinking game\. .* How will you do\? http.*\?from=friend#crowd$/);
+    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^I just played this critical thinking game\. .* How will you do\? http[^?]*\/friend#crowd$/);
     assert.ok(sent.some((s) => s.source === "share" && s.item === "game"));
     await tap("What did I");
     await sees("confounder");
@@ -186,7 +190,7 @@ try {
     await look("shop-end");
     await tap("Challenge a friend");
     await sees("Copied.");
-    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^I got 3 of 3 rounds right in this critical thinking game\. How will you do\? http.*\?from=friend#shop$/);
+    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^I got 3 of 3 rounds right in this critical thinking game\. How will you do\? http[^?]*\/friend#shop$/);
     await taps("What did I", "Next: help a friend");
 
     await tap("Let me check");
@@ -458,7 +462,7 @@ try {
     await v.sees("Which way do you lean?");
     await v.tap("Challenge a friend");
     await v.sees("Copied.");
-    assert.match(await v.page.evaluate(() => navigator.clipboard.readText()), /^In this critical thinking game, I caught 1 of 2 traps and I trusted the honest claim\. Can you beat that\? http.*\?from=friend$/);
+    assert.match(await v.page.evaluate(() => navigator.clipboard.readText()), /^In this critical thinking game, I caught 1 of 2 traps and I trusted the honest claim\. Can you beat that\? http[^?]*\/friend$/);
     assert.ok(v.sent.some((s) => s.source === "share" && s.item === "score"));
     await v.close();
   });
@@ -704,6 +708,28 @@ try {
     await expectVisits(v, 3);
     assert.notEqual(v.visits[2].id, v.visits[0].id, "a new visit can't be linked to the last one");
     await v.close();
+  });
+
+  await play("a short ending says where a visit came from, and leaves a plain address", async () => {
+    for (const [query, hash, from, first] of [
+      ["x", "", "x", "home"],
+      ["TikTok/", "", "tiktok", "home"],
+      ["friend", "shop", "friend", "shop"],
+      ["?from=ad-ai", "", "ad-ai", "home"],
+      ["x?fbclid=abc", "", "x", "home"],
+      ["", "", null, "home"],
+      ["index.html", "", null, "home"],
+    ]) {
+      const v = await visitor({ query, hash });
+      await v.page.locator(`#${first}.on`).waitFor();
+      assert.equal(v.page.url(), URL_ + (hash && "#" + hash), query);
+      await v.page.goto(URL_ + "#practice-gap"); // the cases still load
+      await v.sees("How many rounds?");
+      await v.hide();
+      await expectVisits(v, 1);
+      assert.deepEqual([v.visits[0].from, v.visits[0].first], [from, first], query);
+      await v.close();
+    }
   });
 
   await play("every screen fits small phones and wide screens", async () => {

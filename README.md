@@ -4,6 +4,9 @@ Critical thinking you can play. Five short games each teach one question to ask,
 you in a situation where not asking it costs you something. Then a mixed level with no labels,
 practice rounds, and two things to share with a friend.
 
+Live at https://playthinkitthrough.app. Cloudflare Pages publishes `main` there. Two redirect rules in the
+Cloudflare account ("Bulk Redirects") send the first address, `critical-thinking-course-8c7.pages.dev`, and `www.` to it.
+
 ## Run it
 
 No build step and no dependencies. Serve the folder and open it:
@@ -54,7 +57,7 @@ GitHub runs all three on every pull request (`.github/workflows/test.yml`). Merg
 
 Progress stays in the learner's browser. The score counter stores the date, which question,
 which option and whether it was right. Each visit also gets one row saying how far it got, how long
-it lasted and which link it came from (`?from=linkedin`), under a random number that is never stored
+it lasted and which link it came from (`/linkedin`, or `?from=linkedin`), under a random number that is never stored
 on the device. After a day or two the rows become daily totals and are deleted (`db/fold.js`), so
 nothing about a single visit is kept. "Don't count me" on the About page stops all of it. That
 follows the UK regulator's rules for [statistics without a consent
