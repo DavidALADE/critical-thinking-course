@@ -1,8 +1,7 @@
-import { $, ask, frame, next, see, endCard, later, cancelLater } from "../ui.js";
+import { $, ask, frame, next, person, see, endCard, later, cancelLater } from "../ui.js";
 import { finish, played, report, scoreFirstTry, started } from "../store.js";
 
 /* ---------- 1. what else is different? ---------- */
-const HEAD = ["#4b1c14", "#7c4527", "#b87446", "#e9b98f"];
 const C1 = {
   claim: "“Students who use our app score 20% higher.”",
   a: "Use the app",
@@ -82,10 +81,7 @@ const fair = () => {
     e = cnt(1, 0);
   return a + b > 0 && d + e > 0 && a * e === b * d;
 };
-function person(p) {
-  const s = !p.seen ? "#fff7ea" : p.y ? "#ffc400" : "#3f93e4";
-  return `<svg viewBox="0 0 48 62" aria-hidden="true"><ellipse cx="28" cy="58" rx="18" ry="3.6" fill="rgba(120,30,40,.26)"/><rect x="10" y="22" width="28" height="36" rx="12" fill="${s}"/><circle cx="24" cy="14" r="11" fill="${p.h}"/>${p.seen ? `<text x="24" y="46" text-anchor="middle" font-family="Sofia Sans,Arial,sans-serif" font-weight="800" font-size="16" fill="${p.y ? "#3a0a1e" : "#fff"}">${p.v}</text>` : '<text x="24" y="47" text-anchor="middle" font-family="Sofia Sans,Arial,sans-serif" font-weight="800" font-size="17" fill="#c48f78">?</text>'}</svg>`;
-}
+const shirt = (p) => person(p.seen ? p.v : "?", !p.seen ? "" : p.y ? "yes" : "no", p.h);
 function field() {
   const m = $("crowd").querySelector(".mid");
   if (!m.firstChild) {
@@ -101,7 +97,7 @@ function field() {
   }
   m.querySelectorAll(".pp").forEach((b) => {
     const p = P[b.dataset.p];
-    b.innerHTML = person(p);
+    b.innerHTML = shirt(p);
     b.classList.toggle("out", p.out);
     b.setAttribute("aria-label", (p.seen ? `${p.y ? c.y : c.n}, ${p.v}${c.unit}` : "Someone you haven’t asked") + (p.out ? ", sent home" : ""));
   });
@@ -109,10 +105,10 @@ function field() {
     const a = av(k),
       all = P.every((p) => p.seen);
     b.style.height = 84 + (((a ?? c.lo) - c.lo) / (c.hi - c.lo)) * 34 + "px";
-    b.innerHTML = `<div class="big">${a === null ? "–" : +a.toFixed(1) + c.unit}</div><span>${k ? c.b : c.a}</span>${all ? `<span style="margin-top:3px;font-weight:400">${cnt(k, 1)} yellow, ${cnt(k, 0)} blue</span>` : ""}`;
+    b.innerHTML = `<div class="big">${a === null ? "–" : +a.toFixed(1) + c.unit}</div><span>${k ? c.b : c.a}</span>${all ? `<span>${cnt(k, 1)} yellow, ${cnt(k, 0)} blue</span>` : ""}`;
   });
   m.querySelector(".mix").innerHTML = P.some((p) => p.seen)
-    ? `<span><i style="background:#ffc400"></i>${c.y}</span><span><i style="background:#3f93e4"></i>${c.n}</span>`
+    ? `<span><i></i>${c.y}</span><span><i></i>${c.n}</span>`
     : "";
 }
 const talk = (t) => {
@@ -141,9 +137,9 @@ const MAYA =
   '<div class="maya"><svg viewBox="0 0 170 200" aria-hidden="true"><path d="M46 74q-10-62 40-62t42 62l6 44H40z" fill="#3a0a1e"/><path d="M22 200q0-78 64-78t64 78z" fill="#ffc400"/><path d="M74 100h24v24q-12 12-24 0z" fill="#a86038"/><circle cx="86" cy="74" r="32" fill="#b87446"/><path d="M53 72q2-36 40-34 26 2 26 34-22-2-32-18-10 16-34 18z" fill="#3a0a1e"/><circle cx="76" cy="80" r="3.4" fill="#3a0a1e"/><circle cx="99" cy="80" r="3.4" fill="#3a0a1e"/><path d="M80 93q8 5 15 0" fill="none" stroke="#3a0a1e" stroke-width="3" stroke-linecap="round"/><rect x="112" y="128" width="30" height="50" rx="6" fill="#3a0a1e"/><rect x="116" y="134" width="22" height="36" rx="2" fill="#9cd0ff"/><circle cx="114" cy="164" r="10" fill="#b87446"/></svg><p>Is it worth it?</p></div>';
 function start(C, where, job) {
   c = C;
-  P = [C.g, C.h].flatMap((l, k) => l.map(([y, x, v], i) => ({ k, y, x, v, s: i % 2, h: HEAD[(i * 3 + k) % 4], seen: false, out: false })));
+  P = [C.g, C.h].flatMap((l, k) => l.map(([y, x, v], i) => ({ k, y, x, v, s: i % 2, h: i * 3 + k, seen: false, out: false })));
   const [b, , f] = frame("crowd", where);
-  b.innerHTML = `<h1>${C.claim}</h1><p class="job">${job}</p>`;
+  b.innerHTML = `<h1 class="claim">${C.claim}</h1><p class="job">${job}</p>`;
   foot1 = f;
   field();
 }
@@ -164,12 +160,12 @@ export default function crowd() {
       `${a.t === "I’d need to know more" ? "Good. So find out more." : "Hold that thought and check it."} Here are 12 students. The big number is each side’s average score. <strong>Tap each student to ask about them.</strong>`,
     );
     onTap = "ask";
-    foot1.innerHTML = '<div id="bub" style="color:#3a0a1e;margin-top:0" role="status">Tap anyone above.</div><p id="left" style="margin:4px 0 0"></p>';
+    foot1.innerHTML = '<div id="bub" role="status">Tap anyone above.</div><p id="left"></p>';
     after = () => {
       const n = P.filter((p) => !p.seen).length,
         l = $("left");
       if (n && l) {
-        l.innerHTML = `${n} left to ask.` + (n <= 7 ? ' <button class="txt" type="button" style="width:auto">Ask the rest for me</button>' : "");
+        l.innerHTML = `${n} left to ask.` + (n <= 7 ? ' <button class="txt inline" type="button">Ask the rest for me</button>' : "");
         const t = l.querySelector("button");
         if (t)
           t.onclick = () => {
@@ -210,7 +206,7 @@ function fairTest() {
   job(todo);
   const base = () => {
     foot1.innerHTML =
-      '<div id="bub" style="color:#3a0a1e;margin-top:0" role="status">Who should go home to make it fair?</div><p id="left" style="margin:4px 0 0"></p>';
+      '<div id="bub" role="status">Who should go home to make it fair?</div><p id="left"></p>';
   };
   base();
   after = () => {
@@ -254,7 +250,7 @@ function alone() {
   start(C2, "On your own", "Tap someone to ask them. Tap again to send them home. Decide when you’re ready.");
   onTap = "send";
   foot1.innerHTML =
-    '<div id="bub" style="color:#3a0a1e;margin:0" role="status">The big numbers are average hours of sleep.</div><p id="left" style="margin:4px 0 0"></p><div id="dq"></div>';
+    '<div id="bub" role="status">The big numbers are average hours of sleep.</div><p id="left"></p><div id="dq"></div>';
   const left = () => P.filter((p) => !p.seen).length,
     guess = () => {
       const n = 12 - left();
@@ -313,8 +309,7 @@ function alone() {
     if (n && n <= 7) {
       const t = document.createElement("button");
       t.type = "button";
-      t.className = "txt";
-      t.style.width = "auto";
+      t.className = "txt inline";
       t.textContent = "Ask the rest for me";
       t.onclick = () => {
         P.forEach((p) => (p.seen = true));

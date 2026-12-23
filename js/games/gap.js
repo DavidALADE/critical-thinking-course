@@ -24,7 +24,7 @@ const BL = [
 export default function gap() {
   cancelLater();
   const [b, m, f] = frame("gap", "A big decision");
-  b.innerHTML = `<h1>${PLAN}</h1><p class="job">Your friend Leo has a friend, Nina. ${BASE.replace("Nina’s", "Her")}</p>`;
+  b.innerHTML = `<h1 class="claim">${PLAN}</h1><p class="job">Your friend Leo has a friend, Nina. ${BASE.replace("Nina’s", "Her")}</p>`;
   m.innerHTML = stand(LEO(), "I could do that too!");
   ask(f, "What do you tell Leo?", [{ t: "Go for it" }, { t: "Don’t do it" }, { t: "Let’s test the plan first" }], (a) => {
     started("gap");
@@ -36,12 +36,12 @@ function tower(said) {
     st = [0, 0, 0, 0];
   let pick = -1,
     busy = false;
-  b.innerHTML = `<p class="job" style="margin-top:0">${said.startsWith("Let") ? "Good idea." : "Maybe. Test it first."} Leo knows the green block. He’s <strong>assuming</strong> the brown ones. <strong>Knock out every brown block his plan doesn’t need.</strong></p>`;
+  b.innerHTML = `<p class="job tight">${said.startsWith("Let") ? "Good idea." : "Maybe. Test it first."} Leo knows the green block. He’s <strong>assuming</strong> the brown ones. <strong>Knock out every brown block his plan doesn’t need.</strong></p>`;
   const draw = (fall) => {
-    m.innerHTML = `<div class="tow ${fall === undefined ? "" : "fall"}">${LEO("fig" + (fall === undefined ? "" : " above"))}<div class="bk plan ${fall === undefined ? "" : "above"}" style="display:grid;place-items:center">${PLAN}</div>${BL.map((k, i) => (st[i] === 2 ? "" : `<button type="button" class="bk ${st[i] === 1 ? "keep" : ""} ${pick === i ? "pick" : ""} ${fall !== undefined && i < fall ? "above" : ""} ${fall === i ? "gone" : ""}" data-b="${i}">${st[i] === 1 ? "✓ " : ""}${k[0]}</button>`)).join("")}<div class="bk base" style="display:grid;place-items:center">${BASE}</div></div>`;
+    m.innerHTML = `<div class="tow ${fall === undefined ? "" : "fall"}">${LEO("fig" + (fall === undefined ? "" : " above"))}<div class="bk plan ${fall === undefined ? "" : "above"}">${PLAN}</div>${BL.map((k, i) => (st[i] === 2 ? "" : `<button type="button" class="bk ${st[i] === 1 ? "keep" : ""} ${pick === i ? "pick" : ""} ${fall !== undefined && i < fall ? "above" : ""} ${fall === i ? "gone" : ""}" data-b="${i}">${st[i] === 1 ? "✓ " : ""}${k[0]}</button>`)).join("")}<div class="bk base">${BASE}</div></div>`;
   };
   const idle = (t) => {
-    f.innerHTML = `<p class="say" role="status" style="margin:0!important">${t}</p>`;
+    f.innerHTML = `<p class="say alone" role="status">${t}</p>`;
     see(f);
   };
   const check = (t) => {

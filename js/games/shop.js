@@ -34,14 +34,14 @@ function keeper(r) {
   let done = false;
   b.innerHTML =
     SIGN +
-    `<p class="job">${r === "Yes" ? "It feels like a lie. Try being the shopkeeper and see." : "You’re right, it didn’t. See how the shop does it."} <strong>Pick a discount for each thing. Keep the sign true, but give away less than $10.</strong></p><p id="why" role="status" style="font-weight:800;margin-top:12px"></p><div class="lose" style="margin-top:0"><span>You give away</span><span class="big" id="lost"></span></div><div class="good">${ITEMS.map(([n, p, s], i) => `<div class="it">${sv(s)}<div><b>${n}</b>, $${p}</div><div class="pct" role="group" aria-label="Discount on ${n}">${[0, 1, 30, 70].map((d) => `<button type="button" data-i="${i}" data-v="${d}">${d}%</button>`).join("")}</div></div>`).join("")}</div>`;
+    `<p class="job">${r === "Yes" ? "It feels like a lie. Try being the shopkeeper and see." : "You’re right, it didn’t. See how the shop does it."} <strong>Pick a discount for each thing. Keep the sign true, but give away less than $10.</strong></p><p id="why" class="truth" role="status"></p><div class="lose"><span>You give away</span><span class="big" id="lost"></span></div><div class="good">${ITEMS.map(([n, p, s], i) => `<div class="it">${sv(s)}<div><b>${n}</b>, $${p}</div><div class="pick-line" role="group" aria-label="Discount on ${n}">${[0, 1, 30, 70].map((d) => `<button type="button" data-i="${i}" data-v="${d}">${d}%</button>`).join("")}</div></div>`).join("")}</div>`;
   f.parentNode.hidden = true;
   const up = () => {
     const lost = ITEMS.reduce((s, t, i) => s + (t[1] * D[i]) / 100, 0),
       none = !D.includes(70),
       zero = D.includes(0),
       ok = !none && !zero;
-    b.querySelectorAll(".pct button").forEach((x) => x.setAttribute("aria-pressed", D[x.dataset.i] === +x.dataset.v));
+    b.querySelectorAll(".pick-line button").forEach((x) => x.setAttribute("aria-pressed", D[x.dataset.i] === +x.dataset.v));
     b.querySelector(".sign").classList.toggle("off", !ok);
     $("lost").textContent = "$" + lost.toFixed(2);
     $("why").textContent = none
@@ -75,7 +75,7 @@ function keeper(r) {
     }
   };
   b.onclick = (e) => {
-    const x = e.target.closest(".pct button");
+    const x = e.target.closest(".pick-line button");
     if (x && !done) {
       D[x.dataset.i] = +x.dataset.v;
       up();

@@ -3,7 +3,7 @@
 import { $, ask, frame, go, next, textButton } from "../ui.js";
 import { report, save, state } from "../store.js";
 import { decode, encode } from "../trap-code.js";
-import { ASK } from "./mix.js";
+import { GAMES, SKILLS } from "../questions.js";
 
 const THINGS = ["headphones", "running shoes", "notebooks"];
 const CLAIMS = [
@@ -33,16 +33,16 @@ const CLAIMS = [
   },
 ];
 const LABELS = ["What are you selling?", "What does it talk about?", "Your secret"];
-const CHOICES = [THINGS.map((t) => t[0].toUpperCase() + t.slice(1)), CLAIMS.map((c) => c.about), ["It’s a trap", "It’s straight"]];
+const CHOICES = [THINGS.map((t) => t[0].toUpperCase() + t.slice(1)), CLAIMS.map((c) => c.about), ["It’s a trap", "It’s honest"]];
 const signText = ([thing, claim, straight]) => CLAIMS[claim][straight ? "straight" : "trap"](THINGS[thing]);
 const signHtml = (sign) => `<div class="sign"><h1 class="big">${signText(sign)}</h1></div>`;
 
 export default function make(sign = [0, 0, 0]) {
   const [body, , foot] = frame("trap", "Fool a friend");
   const draw = () => {
-    body.innerHTML = `<p class="job tight"><strong>Make a sign.</strong> It can be a trap or completely straight. Your friend has to tell which.</p>${signHtml(sign)}${CHOICES.map(
+    body.innerHTML = `<p class="job tight"><strong>Make a sign.</strong> It can be a trap or completely honest. Your friend has to tell which.</p>${signHtml(sign)}${CHOICES.map(
       (options, r) =>
-        `<div class="pk"><small>${LABELS[r]}</small><div role="group" aria-label="${LABELS[r]}">${options
+        `<div class="pk"><small>${LABELS[r]}</small><div class="pick-line" role="group" aria-label="${LABELS[r]}">${options
           .map((t, k) => `<button type="button" data-r="${r}" data-k="${k}" aria-pressed="${sign[r] === k}">${t}</button>`)
           .join("")}</div></div>`,
     ).join("")}`;
@@ -58,6 +58,7 @@ export default function make(sign = [0, 0, 0]) {
   };
   const footer = (note = "") => {
     next(foot, note, "Send it to a friend", () => send(sign, footer));
+    foot.querySelector(".go").classList.add("send");
     foot.append(textButton("See what they’ll get", () => play(sign, true)));
   };
   draw();
@@ -66,7 +67,7 @@ export default function make(sign = [0, 0, 0]) {
 
 async function send(sign, footer) {
   const url = `${location.origin}/#t=${encode(sign)}`;
-  const text = "I made this sign. Is it a trap, or is it straight?";
+  const text = "I made this sign. Is it a trap, or is it honest?";
   const sent = () => {
     state.shared = true;
     save();
@@ -103,20 +104,20 @@ export function fromFriend(code) {
 function play(sign, preview) {
   const claim = CLAIMS[sign[1]];
   const [body, , foot] = frame("trap", preview ? "What your friend gets" : "Think It Through");
-  body.innerHTML = `<p class="job tight">${preview ? "“I made this sign. Is it a trap, or is it straight?”" : "A friend made this sign for you. <strong>Is it a trap, or is it straight?</strong>"}</p>${signHtml(sign)}`;
+  body.innerHTML = `<p class="job tight">${preview ? "“I made this sign. Is it a trap, or is it honest?”" : "A friend made this sign for you. <strong>Is it a trap, or is it honest?</strong>"}</p>${signHtml(sign)}`;
   ask(
     foot,
     preview ? "This is how it will look. What would you say?" : "What do you say?",
     [
       { t: "It’s a trap", v: 0 },
-      { t: "It’s straight", v: 1 },
+      { t: "It’s honest", v: 1 },
     ],
     ({ v }) => {
       const ok = v === sign[2];
       if (!preview) report({ source: "friend", item: `trap-${sign[1] + 1}-${sign[2] ? "straight" : "trap"}`, chosen: "AB"[v], correct: ok });
       body.insertAdjacentHTML(
         "beforeend",
-        `<div class="lrn"><div><small>${sign[2] ? "It’s straight" : "It’s a trap"}</small>${sign[2] ? claim.whyStraight : claim.whyTrap}</div>${sign[2] ? "" : `<div><small>The question that catches it</small>${ASK[claim.question][0]}</div>`}</div>`,
+        `<div class="lrn"><div><small>${sign[2] ? "It’s honest" : "It’s a trap"}</small>${sign[2] ? claim.whyStraight : claim.whyTrap}</div>${sign[2] ? "" : `<div><small>The question that catches it</small>${SKILLS[GAMES[claim.question]].question}</div>`}</div>`,
       );
       if (preview) return next(foot, "<p>They’ll see this after they answer.</p>", "Go back and send it", () => make(sign));
       next(

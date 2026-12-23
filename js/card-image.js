@@ -1,7 +1,6 @@
 // Draws a "Caught in the wild" card as a picture, on the device, so it can be shared anywhere.
 const W = 1080;
 const PAD = 84;
-const INK = "#2a0715";
 const BODY = '"Sofia Sans", Arial, sans-serif';
 const BIG = '"Sofia Sans Extra Condensed", "Arial Narrow", sans-serif';
 
@@ -24,7 +23,7 @@ function wrap(ctx, text, width) {
   return lines;
 }
 
-export async function drawCard({ colour, from, claim, question, find, status }) {
+export async function drawCard({ colour, ink, from, claim, question, find, status }) {
   await Promise.all([`900 100px ${BIG}`, `600 40px ${BODY}`, `800 40px ${BODY}`, `400 40px ${BODY}`].map((f) => document.fonts.load(f)));
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
@@ -49,7 +48,7 @@ export async function drawCard({ colour, from, claim, question, find, status }) 
   canvas.height = Math.max(W, height); // resizing resets the drawing settings, so set them below
   ctx.fillStyle = colour;
   ctx.fillRect(0, 0, W, canvas.height);
-  ctx.fillStyle = INK;
+  ctx.fillStyle = ink;
   ctx.textBaseline = "alphabetic";
   let y = PAD + (canvas.height - height) / 2;
   for (const b of blocks) {
