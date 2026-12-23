@@ -21,9 +21,43 @@ const content = JSON.parse(readFileSync(new URL("../content/rounds.json", import
 const cases = Object.values(content).flat();
 const browser = await chromium.launch();
 
+// The design standard on a live screen: every word at least 7:1 on what's behind it, everything you tap at least 44px tall.
+const offStandard = () => {
+  const parse = (c) => c.match(/[\d.]+/g).map(Number);
+  const light = (c) => {
+    const [r, g, b] = c.map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const behind = (el) => {
+    for (let n = el; n; n = n.parentElement) {
+      const s = getComputedStyle(n);
+      if (s.backgroundImage !== "none") return null; // the water, checked by scripts/check-design.mjs
+      const [r, g, b, a = 1] = parse(s.backgroundColor);
+      if (a === 1) return [r, g, b];
+      if (a) return null; // see-through, so it depends on the water behind it
+    }
+    return [255, 255, 255];
+  };
+  const found = [];
+  for (const el of document.querySelectorAll(".scr.on *")) {
+    const s = getComputedStyle(el);
+    const box = el.getBoundingClientRect();
+    if (!box.width || s.visibility === "hidden" || el.closest("svg")) continue;
+    const name = `${el.tagName.toLowerCase()}.${el.className} “${el.textContent.trim().slice(0, 30)}”`;
+    if ([...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) {
+      const ground = behind(el);
+      const [x, y] = ground ? [light(parse(s.color).slice(0, 3)), light(ground)].sort((a, b) => b - a) : [1, 0];
+      if ((x + 0.05) / (y + 0.05) < 7) found.push(`${name} is ${((x + 0.05) / (y + 0.05)).toFixed(1)}:1`);
+    }
+    const tapped = el.matches("button, summary, input, textarea") || (el.matches("a") && s.display !== "inline");
+    if (tapped && Math.round(el.offsetHeight) < 44) found.push(`${name} is ${el.offsetHeight}px tall`);
+  }
+  return found;
+};
+
 // Which case is on screen.
 async function current(v, game) {
-  await v.sees(/(Round|Case) \d+ of/);
+  await v.sees(/Round \d+ of/);
   const text = (await v.page.locator(`#${game} .top, #${game} .mid`).allInnerTexts()).join(" ").replace(/\s+/g, " ");
   const c = content[game].find((x) => text.includes(x.claim || x.base || (x.post && x.post.join(" ")) || x.lines[0].t));
   assert.ok(c, `unknown case on screen: ${text.slice(0, 200)}`);
@@ -114,6 +148,7 @@ async function visitor({ query = "", hash = "", saved = {}, width = 390, height 
   const look = async (name) => {
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     assert.ok(wide <= 0, `${name} is ${wide}px too wide at ${width}`);
+    assert.deepEqual(await page.evaluate(offStandard), [], `${name} is off the design standard at ${width}`);
     if (shots) {
       await page.waitForTimeout(700);
       await page.screenshot({ path: `${shots}/${name}-${width}.png` });
@@ -229,12 +264,12 @@ try {
     await tap("Show me a claim");
 
     for (const [n, c] of content.mix.slice(0, 5).entries()) {
-      await sees(`Case ${n + 1} of 5`);
+      await sees(`Round ${n + 1} of 5`);
       await look(`mix-${n}`);
       await tap(SKILLS[c.game].question);
       await solve(v, c);
       await look(`mix-${n}-after`);
-      await tap(/Next case|See how/);
+      await tap(/Next round|See how/);
     }
     await sees("You asked the right question 5 of 5 times");
     await look("mix-end");
@@ -284,7 +319,7 @@ try {
     await v.sees("Up to 70% off");
     await v.page.goBack();
     await v.tap("Start level 2 anyway");
-    await v.sees("Case 1 of 5");
+    await v.sees("Round 1 of 5");
     await v.close();
   });
 
@@ -306,11 +341,11 @@ try {
   await play("level 2 explains a missed question again and offers practice on it", async () => {
     const v = await visitor({ hash: "mix", saved: { "tit.v2": { ...allPlayed, games: { ...allPlayed.games, mix: { solo: [], at: 1 } } } } });
     for (const [n, c] of content.mix.slice(5, 10).entries()) {
-      await v.sees(`Case ${n + 1} of 5`);
+      await v.sees(`Round ${n + 1} of 5`);
       if (!n) await v.tap(SKILLS.dive.question);
       await v.tap(SKILLS[c.game].question);
       await solve(v, c);
-      await v.tap(/Next case|See how/);
+      await v.tap(/Next round|See how/);
     }
     await v.sees("You asked the right question 4 of 5 times");
     await v.sees("Work on next");
@@ -324,13 +359,13 @@ try {
   await play("level 2 carries on with five new cases each time", async () => {
     const v = await visitor({ hash: "mix", saved: { "tit.v2": { ...allPlayed, games: { ...allPlayed.games, mix: { solo: [], at: 1 } } } } });
     for (const [n, c] of content.mix.slice(5).entries()) {
-      await v.sees(`Case ${(n % 5) + 1} of 5`);
+      await v.sees(`Round ${(n % 5) + 1} of 5`);
       await v.sees(c.claim);
       await v.look(c.id);
       await v.tap(SKILLS[c.game].question);
       await solve(v, c, (step) => v.look(`${c.id}-${step}`));
       await v.look(`${c.id}-after`);
-      await v.tap(/Next case|See how/);
+      await v.tap(/Next round|See how/);
       if (n % 5 < 4) continue;
       await v.sees("You asked the right question 5 of 5 times");
       if (n < content.mix.length - 6) await v.tap("Play five more");
@@ -557,14 +592,14 @@ try {
       await v.close();
     }
     const old = await visitor({ hash: "score", saved: { "tit.v2": allPlayed } });
-    await old.sees("Your score starts with your next new case");
+    await old.sees("Your score starts with your next new round");
     await old.look("score-empty");
     await old.close();
   });
 
   await play("a sign reaches a friend, who can play it and send one back", async () => {
     const v = await visitor({ hash: "trap" });
-    await v.taps("Notebooks", "The experts", "straight");
+    await v.taps("Notebooks", "The experts", "honest");
     await v.look("trap");
     await v.tap("Send it");
     await v.sees("Link copied");

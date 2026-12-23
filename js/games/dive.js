@@ -61,7 +61,7 @@ function lvl(i, cut, said) {
     l = L[i];
   depth(i + 1);
   b.innerHTML = post(W, cut, true) + `<div class="lvl">${DV}<div><small>${l[0]}</small><h2 class="big">${l[1]}</h2>${l[2] ? `<p>${l[2]}</p>` : ""}</div></div>`;
-  f.innerHTML = `<h2 style="margin:0">${i === 0 ? (said === "Let me check first" ? "Good. The post links to this story. " : "Before he does anything, check. The post links to this story. ") : "One link deeper. "}Tap the part of the post that this doesn’t back up.</h2><p class="say" role="status" hidden style="margin:12px 0 0!important"></p>`;
+  f.innerHTML = `<h2 class="alone">${i === 0 ? (said === "Let me check first" ? "Good. The post links to this story. " : "Before he does anything, check. The post links to this story. ") : "One link deeper. "}Tap the part of the post that this doesn’t back up.</h2><p class="say" role="status" hidden></p>`;
   b.onclick = (e) => {
     const x = e.target.closest("[data-w]");
     if (!x) return;
@@ -89,7 +89,7 @@ function tell(cut) {
   b.innerHTML =
     post(W, cut) +
     talkTo(SAM, "Oh. Not much of it is left! So what can I post instead?") +
-    `<div class="lvl" style="grid-template-columns:1fr;margin:0 0 8px"><div><small>What you found: the study</small><h2 class="big">${L[2][1]}</h2></div></div>`;
+    `<div class="lvl found"><div><small>What you found: the study</small><h2 class="big">${L[2][1]}</h2></div></div>`;
   ask(
     f,
     "Which post would be true?",

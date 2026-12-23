@@ -2,7 +2,7 @@
 // the picture themselves. The card asks a question about the claim, and never names who made it.
 import { ask, esc, frame, next, see, textButton } from "../ui.js";
 import { report, save, state } from "../store.js";
-import { ASK } from "./mix.js";
+import { GAMES, questionButtons, SKILLS } from "../questions.js";
 import { drawCard } from "../card-image.js";
 
 const WH = ["An advert", "A post", "An AI", "A person"];
@@ -24,7 +24,7 @@ const STATUS = [
   "I checked, and it holds up.",
   "I looked at who said it and how they know.",
 ];
-const HOLDS_UP = 5;
+const HOLDS_UP = 5; // the sixth button, after the five questions
 
 export default function wild() {
   catchIt({ t: "", w: 0, k: -1, s: 0 });
@@ -33,7 +33,7 @@ export default function wild() {
 function catchIt(v) {
   const [b, m, f] = frame("wild", "Caught in the wild");
   let x = 0;
-  b.innerHTML = `<label for="cl" style="margin-top:4px;font-size:20px">What claim did you see or hear?</label><textarea id="cl" maxlength="120" placeholder="Write it in your own words">${esc(v.t)}</textarea><p class="hint">Leave out names, so your card is about the claim and not the person.</p><button type="button" class="txt" style="width:auto">I can’t think of one. Show me an example</button><div class="pk"><small>Where did it come from?</small><div role="group" aria-label="Where did it come from?" style="grid-template-columns:1fr 1fr;grid-auto-flow:row">${WH.map((w, i) => `<button type="button" data-w="${i}" aria-pressed="${i === v.w}">${w}</button>`).join("")}</div></div><div style="height:16px"></div>`;
+  b.innerHTML = `<label for="cl">What claim did you see or hear?</label><textarea id="cl" maxlength="120" placeholder="Write it in your own words">${esc(v.t)}</textarea><p class="hint">Leave out names, so your card is about the claim and not the person.</p><button type="button" class="txt inline">I can’t think of one. Show me an example</button><div class="pk last"><small>Where did it come from?</small><div class="pick-line pairs" role="group" aria-label="Where did it come from?">${WH.map((w, i) => `<button type="button" data-w="${i}" aria-pressed="${i === v.w}">${w}</button>`).join("")}</div></div>`;
   const ta = b.querySelector("textarea");
   ta.oninput = () => {
     v.t = ta.value;
@@ -62,14 +62,14 @@ function catchIt(v) {
 }
 function askIt(v) {
   const [b, m, f] = frame("wild", "Pick the question");
-  b.innerHTML = `<h1 style="margin-top:14px">“${esc(v.t)}”</h1>`;
-  f.innerHTML = `<h2>Which question matters most here?</h2><div class="six">${ASK.map((a, k) => `<button type="button" class="op" data-k="${k}" style="background:${a[1]}">${a[0]}</button>`).join("")}</div>`;
+  b.innerHTML = `<h1 class="claim">“${esc(v.t)}”</h1>`;
+  f.innerHTML = `<h2>Which question matters most here?</h2><div class="six">${questionButtons()}<button type="button" class="none" data-k="${HOLDS_UP}">None. It holds up</button></div>`;
   see(f);
   f.querySelectorAll("button").forEach(
     (n) =>
       (n.onclick = () => {
         v.k = +n.dataset.k;
-        const no = v.k === 5;
+        const no = v.k === HOLDS_UP;
         ask(
           f,
           no ? "How sure are you that it holds up?" : "Have you found out the answer?",
@@ -97,17 +97,17 @@ function askIt(v) {
 function card(v) {
   const holds = v.k === HOLDS_UP;
   const c = {
-    colour: holds ? "#a8e0bf" : ASK[v.k][1],
     from: `Caught in the wild: ${WH[v.w][0].toLowerCase()}${WH[v.w].slice(1)}`,
     claim: `“${v.t}”`,
-    question: holds ? "This one holds up" : ASK[v.k][0],
+    question: holds ? "This one holds up" : SKILLS[GAMES[v.k]].question,
     find: holds ? "" : FIND[v.k],
     status: STATUS[v.s],
   };
   const [body, , foot] = frame("wild", "Your card");
-  body.innerHTML = `<div class="card" style="background:${c.colour}"><p class="kick">${c.from}</p><blockquote>${esc(c.claim)}</blockquote><h2>${c.question}</h2><hr>${c.find ? `<p><strong>To find out:</strong> ${c.find}</p>` : ""}<p>${c.status}</p><p class="name">Think It Through</p></div>`;
+  body.innerHTML = `<div class="card on-ink ${holds ? "holds" : `c-${GAMES[v.k]}`}"><p class="kick">${c.from}</p><blockquote>${esc(c.claim)}</blockquote><h2>${c.question}</h2><hr>${c.find ? `<p><strong>To find out:</strong> ${c.find}</p>` : ""}<p>${c.status}</p><p class="name">Think It Through</p></div>`;
   // Drawn now, because phones only allow sharing straight after a tap.
-  const picture = drawCard(c).catch(() => null);
+  const { backgroundColor: colour, color: ink } = getComputedStyle(body.querySelector(".card"));
+  const picture = drawCard({ ...c, colour, ink }).catch(() => null);
   const footer = (note) => {
     next(foot, note, "Share this card", async () => {
       const blob = await picture;
@@ -135,6 +135,7 @@ function card(v) {
       shared();
       footer('<p class="say" role="status">Saved as a picture. You can post it or send it to anyone.</p>');
     });
+    foot.querySelector(".go").classList.add("send");
     foot.append(textButton("Change this card", () => catchIt(v)));
   };
   footer('<p class="hint">Nothing leaves your device until you share it.</p>');

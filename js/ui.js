@@ -6,28 +6,13 @@ import { gameUrl, shareButton } from "./send.js";
 
 export const $ = (id) => document.getElementById(id);
 export const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-// The colour behind each screen, seen when a phone scrolls past the end.
-const BEHIND = {
-  crowd: "#fff",
-  shop: "#fff",
-  dive: "#fff",
-  gap: "#fff",
-  ask: "#fff",
-  mix: "#fff",
-  practice: "#fff",
-  trap: "#fff",
-  share: "#eaeee5",
-  wild: "#fff",
-  home: "#3a0a1e",
-  about: "#eaeee5",
-  score: "#fff",
-  questions: "#fff",
-};
+// Screens with no white sheet at the bottom. The colour behind a screen shows when a phone scrolls past its end.
+const BARE = ["home", "share", "about"];
 
 // Puts one screen in front. Practice borrows the games' screens, so this isn't always the address.
 export function stage(id) {
   for (const s of document.querySelectorAll(".scr")) s.classList.toggle("on", s.id === id);
-  document.body.style.background = BEHIND[id];
+  document.body.style.background = BARE.includes(id) ? "var(--wall)" : "var(--paper)";
 }
 
 export const say = (text, hidden = false) => `<p class="say" role="status" ${hidden ? "hidden" : ""}>${text}</p>`;
@@ -115,7 +100,7 @@ export function endCard(box, how, to, label, did = "I just played this critical 
   const id = document.querySelector(".scr.on").id;
   next(
     box,
-    `<p class="kick">Question ${GAMES.indexOf(id) + 1} of ${GAMES.length}. It’s yours to keep.</p><h2>${SKILLS[id].question}</h2><p style="margin-top:10px">${how}</p>`,
+    `<p class="kick">Question ${GAMES.indexOf(id) + 1} of ${GAMES.length}. It’s yours to keep.</p><h2>${SKILLS[id].question}</h2><p>${how}</p>`,
     "What did I just learn?",
     () => learned(to, label),
     "end",
@@ -164,7 +149,7 @@ export function results(id, list, said, how, to, label, again) {
       const ok = said[i] === r[3];
       return `<li class="${ok ? "" : "x"}"><i aria-label="${ok ? "Right" : "Wrong"}">${ok ? "✓" : "✗"}</i><b>${r[5] || r[0]}</b><span>${ok ? `You said: ${r[2][said[i]]}` : `You said: ${r[2][said[i]]}<br><b>Answer: ${r[2][r[3]]}</b>`}</span></li>`;
     })
-    .join("")}</ul><div style="height:16px"></div>`;
+    .join("")}</ul>`;
   endCard(f, how, to, label, `I got ${n} of ${list.length} rounds right in this critical thinking game.`);
   if (n < 2) {
     const g = f.querySelector(".go"),
@@ -175,6 +160,10 @@ export function results(id, list, said, how, to, label, again) {
     t.onclick = () => learned(to, label);
   }
 }
+// Someone in the crowd. Their shirt shows their answer, once they've been asked.
+const HAIR = ["#4b1c14", "#7c4527", "#b87446", "#e9b98f"];
+export const person = (label, answer, i) =>
+  `<svg viewBox="0 0 48 62" aria-hidden="true"><ellipse cx="28" cy="58" rx="18" ry="3.6"/><rect class="shirt ${answer}" x="10" y="22" width="28" height="36" rx="12"/><circle cx="24" cy="14" r="11" fill="${HAIR[i % 4]}"/><text x="24" y="46">${label}</text></svg>`;
 export function fig(skin, hair, shirt, cls = "") {
   return `<svg class="${cls}" viewBox="0 0 170 200" aria-hidden="true">${hair[0]}<path d="M22 200q0-78 64-78t64 78z" fill="${shirt}"/><path d="M74 100h24v24q-12 12-24 0z" fill="${skin[1]}"/><circle cx="86" cy="74" r="32" fill="${skin[0]}"/>${hair[1]}<circle cx="76" cy="80" r="3.4" fill="#2a0715"/><circle cx="99" cy="80" r="3.4" fill="#2a0715"/><path d="M80 93q8 5 15 0" fill="none" stroke="#2a0715" stroke-width="3" stroke-linecap="round"/></svg>`;
 }

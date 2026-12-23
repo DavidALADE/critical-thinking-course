@@ -18,7 +18,7 @@ export default function askAi() {
 }
 function flip(said) {
   const [b, m, f] = frame("ask", "Same AI, opposite message");
-  b.innerHTML = `<p class="job" style="margin:0 0 12px">${said.startsWith("Let") ? "Good idea." : "Hold on."} Tell the same AI the opposite.</p><div class="chat">${qa(NQ, "")}</div>`;
+  b.innerHTML = `<p class="job tight">${said.startsWith("Let") ? "Good idea." : "Hold on."} Tell the same AI the opposite.</p><div class="chat">${qa(NQ, "")}</div>`;
   ask(f, "What will it say this time?", [{ t: "A dog is perfect, same as before" }, { t: "A dog would be a mistake" }, { t: "A bit of both" }], (a) => {
     b.innerHTML = `<div class="chat cmp">${qa(PQ, PA)}${qa(NQ, NA)}</div>`;
     ask(
@@ -42,7 +42,7 @@ function build() {
   const [b, m, f] = frame("ask", "Your turn to ask"),
     v = [0, 0, 0];
   b.innerHTML =
-    '<p class="job" style="margin:0 0 10px"><strong>Help Priya ask a question that gives her an honest, useful answer.</strong> Tap a line to edit.</p><div class="chat"></div>';
+    '<p class="job tight"><strong>Help Priya ask a question that gives her an honest, useful answer.</strong> Tap a line to edit.</p><div class="chat"></div>';
   const c = b.querySelector(".chat");
   const draw = (a) => {
     c.innerHTML = `<div class="q"><small>Priya</small>${v.map((x, i) => `<button type="button" data-l="${i}">${Q[i][x]}</button>`).join("")}</div>${a ? `<div class="a"><small>The AI</small>${a}</div>` : ""}`;
@@ -142,7 +142,7 @@ function asks() {
         "ask",
         K,
         said,
-        'AIs can lean towards what you seem to believe. <a href="https://www.aisi.gov.uk/blog/ask-dont-tell-reducing-sycophancy-in-large-language-models-2" style="color:inherit">One 2026 study</a> found they agreed more when people stated a belief than when they asked a question. So ask a plain question, and ask for both sides.',
+        'AIs can lean towards what you seem to believe. <a href="https://www.aisi.gov.uk/blog/ask-dont-tell-reducing-sycophancy-in-large-language-models-2">One 2026 study</a> found they agreed more when people stated a belief than when they asked a question. So ask a plain question, and ask for both sides.',
         "mix",
         "Level 2: choose the question",
         asks,

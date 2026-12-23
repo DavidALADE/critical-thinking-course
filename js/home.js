@@ -77,7 +77,7 @@ function hero() {
     const [front, title, text] = OPENERS[opener];
     return `<h1>Critical thinking is a skill. Practise it here.</h1>
       <p class="lead">Adverts, posts and AI answers all want you to believe them. Five short games teach you what to ask before you do.</p>
-      <button type="button" class="poster first" aria-expanded="false"><span class="under"><b class="big">${title}</b>${text} Now try the five below.</span><span class="paper"><span class="big">${front}</span><small>Tap to look behind it</small></span></button>${startButton()}
+      <button type="button" class="poster first c-send" aria-expanded="false"><span class="under"><b class="big">${title}</b>${text} Now try the five below.</span><span class="paper"><span class="big">${front}</span><small>Tap to look behind it</small></span></button>${startButton()}
       <p class="facts">For beginners. Free, no sign‑up, about three minutes a game.</p>`;
   }
   const lead =
@@ -93,7 +93,7 @@ function hero() {
 const wall = () =>
   `<ol class="wall">${GAMES.map((g, i) => {
     const name = `${i + 1}. ${g.title}`;
-    return `<li><a class="poster p${i + 1} ${played(g.id) ? "open" : ""}" href="#${g.id}"><span class="under"><span>✓ ${name}</span><b class="big">${SKILLS[g.id].question}</b></span><span class="paper"><span>${name}</span><span class="big">${g.claim}</span></span></a></li>`;
+    return `<li><a class="poster c-${g.id} ${played(g.id) ? "open" : ""}" href="#${g.id}"><span class="under"><span>✓ ${name}</span><b class="big">${SKILLS[g.id].question}</b></span><span class="paper"><span>${name}</span><span class="big">${g.claim}</span></span></a></li>`;
   }).join("")}</ol>`;
 
 const after = () => `<section><h2>After the games</h2><div class="after">${[
@@ -111,7 +111,7 @@ const after = () => `<section><h2>After the games</h2><div class="after">${[
 export default function home() {
   const screen = $("home");
   const n = doneCount();
-  screen.innerHTML = `<header><div class="mast"><p class="nm"><strong>Think It Through</strong></p><button type="button" class="send">Share</button></div><div class="sent"></div>${hero()}</header>
+  screen.innerHTML = `<header><div class="mast"><p>Think It Through</p><button type="button" class="send">Share</button></div><div class="sent"></div>${hero()}</header>
     <section><h2>${n ? "Your wall" : "Five posters, five games"}</h2><p class="sub">${n ? "Each poster you’ve checked shows the question that got behind it." : "Each game gives you one question to keep. Play them in order, or start with any one."}</p>${wall()}</section>${after()}`;
   // The course itself, for someone who has never seen it. Its own ending keeps these visits apart from friends' challenges.
   screen.querySelector(".send").onclick = () =>
@@ -124,5 +124,4 @@ export default function home() {
   socialTaps(screen.querySelector(".social"));
   const first = screen.querySelector(".first");
   if (first) first.onclick = () => first.setAttribute("aria-expanded", first.classList.toggle("open"));
-  document.body.style.background = getComputedStyle(screen).backgroundColor; // shows when a phone scrolls past the edge
 }

@@ -18,7 +18,7 @@ python3 -m http.server 8080   # then open http://localhost:8080
 ## Check it
 
 ```bash
-npm run check   # quality rules for the practice rounds
+npm run check   # quality rules for the practice rounds, and the design standard
 npm test        # practice picker, share links, score counter
 npm run e2e     # plays every game on a phone-sized screen (needs Playwright)
 ```
@@ -38,6 +38,9 @@ GitHub runs all three on every pull request (`.github/workflows/test.yml`). Merg
 - `js/send.js` the phone's share menu; `js/social.js` the homepage's row of share buttons (plain links, no network code)
 - `js/games/tools.js` the five tools those cases are played with
 - `functions/` the score counter and the private results page (Cloudflare Pages Functions)
+- `css/style.css` every style, built on the named values at the top
+- `docs/design.md` the design standard. Read it before changing how anything looks or reads.
+- `scripts/check-design.mjs` fails when the styles leave the standard; `tests/e2e.mjs` measures contrast and tap sizes on every screen
 - `scripts/make-images.mjs` redraws the link picture and icon
 
 ## Rules the games follow

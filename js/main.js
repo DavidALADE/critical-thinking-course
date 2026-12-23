@@ -27,7 +27,7 @@ const SCREENS = {
   mix: ["Level 2", mix],
   practice: ["Practice", practice],
   questions: ["Your questions", questions],
-  trap: ["Trap or straight?", trap],
+  trap: ["Trap or honest?", trap],
   share: ["Share with a friend", share],
   wild: ["Caught in the wild", wild],
   score: ["Your score", score],

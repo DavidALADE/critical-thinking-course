@@ -5,7 +5,7 @@
   "type": "module",
   "description": "A hands-on critical thinking course for everyday life and AI use",
   "scripts": {
-    "check": "node scripts/check-content.mjs",
+    "check": "node scripts/check-content.mjs && node scripts/check-design.mjs",
     "test": "node --test tests/games.test.mjs tests/functions.test.mjs tests/visits.test.mjs",
     "e2e": "node tests/e2e.mjs",
     "images": "node scripts/make-images.mjs",

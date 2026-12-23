@@ -50,5 +50,8 @@ export const SKILLS = {
 };
 export const GAMES = Object.keys(SKILLS);
 
+// The five questions as buttons, each in its game's colour. `data-k` is the question's place in GAMES.
+export const questionButtons = () => GAMES.map((g, k) => `<button type="button" class="on-ink c-${g}" data-k="${k}">${SKILLS[g].question}</button>`).join("");
+
 // After a case goes wrong: the idea again, in a line. A claim that held up needs the other half of it.
 export const reminder = (game, sound) => `<p class="idea"><strong>${SKILLS[game].name}.</strong> ${sound ? SKILLS[game].holds : SKILLS[game].remind}</p>`;

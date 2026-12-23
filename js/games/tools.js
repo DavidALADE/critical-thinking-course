@@ -2,7 +2,7 @@
 // game's screen, under the question it answers, and calls end(ok, message, foot, sure) once. `ok` means the first full attempt was right,
 // and `sure` is how sure they said they were of it.
 import { SKILLS } from "../questions.js";
-import { cancelLater, esc, fig, frame, later, LEO, next, PRIYA, say, see, stage } from "../ui.js";
+import { cancelLater, esc, fig, frame, later, LEO, next, person, PRIYA, say, see, stage } from "../ui.js";
 
 // From least to most sure. The score page needs them in this order.
 export const SURE = ["I’m guessing", "Fairly sure", "Certain"];
@@ -35,29 +35,22 @@ function buttons(box, title, list) {
 const howSure = (foot, then) => buttons(foot, "How sure are you?", SURE.map((label, i) => [label, () => then(i)]));
 
 /* ---------- ask the crowd: two questions, then decide ---------- */
-const HAIR = ["#4b1c14", "#7c4527", "#b87446", "#e9b98f"];
-const COLOURS = { none: "#fff7ea", yes: "#ffc400", no: "#3f93e4" };
-
-function personSvg(value, answer, i) {
-  return `<svg viewBox="0 0 48 62" aria-hidden="true"><ellipse cx="28" cy="58" rx="18" ry="3.6" fill="rgba(120,30,40,.26)"/><rect class="shirt" x="10" y="22" width="28" height="36" rx="12" fill="${COLOURS[answer]}"/><circle cx="24" cy="14" r="11" fill="${HAIR[(i * 3) % 4]}"/><text x="24" y="46" text-anchor="middle" font-family="Sofia Sans,Arial,sans-serif" font-weight="800" font-size="16" fill="${answer === "no" ? "#fff" : "#3a0a1e"}">${value}</text></svg>`;
-}
-
 function askCrowd(c, where, end) {
   const [body, mid, foot] = open("crowd", where);
   const asked = [];
   const average = (side) => +(c.values[side].reduce((a, b) => a + b, 0) / 6).toFixed(1);
   const low = Math.min(average(0), average(1));
   const high = Math.max(average(0), average(1));
-  body.innerHTML = `<h1>${esc(c.claim)}</h1><p class="job">Is something else different about these people? <strong>You get two questions.</strong></p>`;
+  body.innerHTML = `<h1 class="claim">${esc(c.claim)}</h1><p class="job">Is something else different about these people? <strong>You get two questions.</strong></p>`;
 
   const draw = (ask) => {
     const yes = (side) => [...ask.who[side]].filter((x) => x === "1").length;
     mid.innerHTML = `<p class="asked" role="status">${ask ? `“${ask.q}”` : `Shirt numbers: ${c.means}`}</p>
-      <div class="mix">${ask ? '<span><i style="background:#ffc400"></i>Yes</span><span><i style="background:#3f93e4"></i>No</span>' : ""}</div>
+      <div class="mix">${ask ? '<span><i></i>Yes</span><span><i></i>No</span>' : ""}</div>
       <div id="field">${[0, 1]
         .map(
           (side) =>
-            `<div class="side"><div class="ppl">${c.values[side].map((v, i) => `<span class="pp">${personSvg(v, ask ? (ask.who[side][i] === "1" ? "yes" : "no") : "none", i + side)}</span>`).join("")}</div><div class="blk" style="height:${84 + ((average(side) - low) / (high - low)) * 34}px"><div class="big">${average(side)}${c.unit}</div><span>${c.sides[side]}</span>${ask ? `<span>${yes(side)} yes, ${6 - yes(side)} no</span>` : ""}</div></div>`,
+            `<div class="side"><div class="ppl">${c.values[side].map((v, i) => `<span class="pp">${person(v, ask ? (ask.who[side][i] === "1" ? "yes" : "no") : "", (i + side) * 3)}</span>`).join("")}</div><div class="blk" style="height:${84 + ((average(side) - low) / (high - low)) * 34}px"><div class="big">${average(side)}${c.unit}</div><span>${c.sides[side]}</span>${ask ? `<span>${yes(side)} yes, ${6 - yes(side)} no</span>` : ""}</div></div>`,
         )
         .join("")}</div>`;
   };
@@ -98,7 +91,7 @@ const lines = (list, at, { locked, note = () => "" } = {}) =>
   `<div class="good">${list
     .map(
       ({ name, set }, i) =>
-        `<div class="dial"><b>${name}</b><div role="group" aria-label="${name.replace(/<[^>]+>/g, "")}">${set.map((s, k) => `<button type="button" data-i="${i}" data-k="${k}" aria-pressed="${at[i] === k}" ${locked ? "disabled" : ""}>${s}</button>`).join("")}</div>${note(i)}</div>`,
+        `<div class="dial"><b>${name}</b><div class="pick-line" role="group" aria-label="${name.replace(/<[^>]+>/g, "")}">${set.map((s, k) => `<button type="button" data-i="${i}" data-k="${k}" aria-pressed="${at[i] === k}" ${locked ? "disabled" : ""}>${s}</button>`).join("")}</div>${note(i)}</div>`,
     )
     .join("")}</div>`;
 
@@ -108,7 +101,7 @@ function pickLines(body, foot, at, draw, footer) {
     draw();
     const left = at.filter((k) => k < 0).length;
     if (!left) return footer();
-    foot.innerHTML = `<p class="say" role="status" style="margin:0!important">${left === at.length ? "Pick one on every line." : `${left} more line${left === 1 ? "" : "s"} to go.`}</p>`;
+    foot.innerHTML = `<p class="say alone" role="status">${left === at.length ? "Pick one on every line." : `${left} more line${left === 1 ? "" : "s"} to go.`}</p>`;
     see(foot);
   };
   body.onclick = (e) => {
@@ -137,10 +130,10 @@ function stretchSign(c, where, end) {
     body.onclick = null;
     const wrong = at.filter((k, i) => k !== worst[i]).length;
     const note = (i) => {
-      if (at[i] === worst[i]) return '<p class="mark">✓ Right</p>';
+      if (at[i] === worst[i]) return '<p class="mark yes">✓ Right</p>';
       const said = c.dials[i].set[at[i]];
       const best = c.dials[i].set[worst[i]];
-      return `<p class="mark x">✗ You picked “${said}”. ${breaks(i, at[i]) || `The sign is still true with “${best}”.`}</p>`;
+      return `<p class="mark no">✗ You picked “${said}”. ${breaks(i, at[i]) || `The sign is still true with “${best}”.`}</p>`;
     };
     body.innerHTML = sign + lines(c.dials, worst, { locked: true, note });
     const judged = honest === c.sound;
@@ -184,7 +177,7 @@ function diveForIt(c, where, end) {
   };
   const footer = () => {
     if (!seen.length) {
-      foot.innerHTML = '<p class="say" role="status" style="margin:0!important">Tap a source to dive to it.</p>';
+      foot.innerHTML = '<p class="say alone" role="status">Tap a source to dive to it.</p>';
       return see(foot);
     }
     next(foot, "", cut.size === c.post.length ? "Don’t share any of it" : cut.size ? "Share what’s left" : "Share all of it", () => howSure(foot, check));
@@ -237,7 +230,7 @@ function pullBlocks(c, where, end) {
     pick = -1;
     draw();
     if (!note) {
-      foot.innerHTML = '<p class="say" role="status" style="margin:0!important">Tap a block to test it.</p>';
+      foot.innerHTML = '<p class="say alone" role="status">Tap a block to test it.</p>';
       return see(foot);
     }
     next(foot, say(note), out.size === c.blocks.length ? "It stands on the facts alone" : "It needs what’s left", () => howSure(foot, check));
@@ -266,7 +259,7 @@ function pullBlocks(c, where, end) {
     const block = c.blocks[i];
     pick = -1;
     busy = true;
-    foot.innerHTML = '<p class="say" role="status" style="margin:0!important">Pulling…</p>';
+    foot.innerHTML = '<p class="say alone" role="status">Pulling…</p>';
     if (!block.needed) {
       mid.querySelector(`[data-b="${i}"]`).classList.add("gone");
       later(() => {
@@ -312,7 +305,7 @@ function fixMessage(c, where, end) {
   const draw = (reply, locked) => {
     const list = c.lines.map((l, i) => ({ name: at[i] === CUT ? `<s>${l.t}</s>` : l.t, set: ["Keep", "Cut"] }));
     body.innerHTML = `<p class="job tight"><strong>Get ${c.who} an honest, useful answer.</strong> Keep or cut each line of the message. Some messages are fine as they are.</p>
-      <div class="who small">${FACES[c.who]}<b>${c.who}’s message to an AI</b></div>${lines(list, at, { locked })}
+      <div class="who">${FACES[c.who]}<b>${c.who}’s message to an AI</b></div>${lines(list, at, { locked })}
       ${reply ? `<div class="a" role="status"><small>The AI</small>${reply}</div>` : ""}`;
   };
   const footer = (note = "") => next(foot, note, "Ask the AI", () => (tries ? send() : howSure(foot, send)));
