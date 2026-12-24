@@ -33,6 +33,7 @@ Each game has a poster colour and a pale partner. The pale one is for things to 
 | 4. The tower | What has to be true?              | `gap`   | `gap-pale`   |
 | 5. The AI    | Did the question pick the answer? | `ask`   | `ask-pale`   |
 
+- The day out, the sixth game, is in preview and not on the homepage. Its poster colour is `day`, a sea green that stays clear of the other five and of the dive's pale water.
 - `shop` is the only colour dark enough to need white words. In lists and on buttons it swaps to `shop-pale`, so all five carry `ink`.
 - In level 2 the claim sits on plain `paper`, because nobody has said which question it needs.
 - Never tell people something with colour alone. Right and wrong always carry a mark, and a chosen option turns solid.
@@ -111,17 +112,19 @@ Write the way you'd explain it to a friend who has never studied this.
 
 One word for each idea:
 
-| Say                                     | Not                        |
-| --------------------------------------- | -------------------------- |
-| game (the first five)                   | lesson, module, exercise   |
-| round (one turn in practice or level 2) | case, drill, test          |
-| quick rounds                            | practice session           |
-| question (the five you keep)            | tool, framework, technique |
-| trap                                    | trick question, fallacy    |
-| honest, or holds up                     | straight, legit, valid     |
-| your score                              | grade, IQ, level           |
+| Say                                     | Not                              |
+| --------------------------------------- | -------------------------------- |
+| game (the first five)                   | lesson, module, exercise, format |
+| round (one turn in practice or level 2) | case, drill, test                |
+| quick rounds                            | practice session                 |
+| question (the five you keep)            | tool, framework, technique       |
+| trap                                    | trick question, fallacy          |
+| honest, or holds up                     | straight, legit, valid           |
+| your score                              | grade, IQ, level                 |
 
 ## Rules for a game
+
+Each game is built on a format: one question, and one thing you do with your hands to answer it. The formats, the template for new ones and the ideas waiting to be built are in `docs/formats.md`. These rules hold for all of them.
 
 - The player acts with their hands: ask, stretch, dive, pull, cut. Never a page of answers to pick from.
 - They decide before anything is revealed, and no single button solves it.

@@ -794,6 +794,68 @@ try {
     }
   });
 
+  await play("the day out: checking the wrong things costs money, checking the right ones doesn’t", async () => {
+    for (const width of [320, 390, 1280]) {
+      const v = await visitor({ hash: "day", width });
+      const pick = async (...at) => {
+        for (const [i, k] of at.entries()) await v.page.click(`#day [data-i="${i}"][data-k="${k}"]`);
+      };
+      const stops = async () => {
+        await v.look("day-stop");
+        for (const t of ["Next: 2 pm", "Next: 7 pm", "Next: 9:40 pm"]) await v.tap(t);
+        await v.look("day-train");
+        await v.tap("See how her day went");
+      };
+      await v.look("day-start");
+      await v.tap("Yes, have fun!");
+      await v.look("day-morning");
+      await pick(0, 0, 0); // always tapping the first thing runs out of checks
+      await v.sees("only have time for two checks");
+      await v.look("day-full");
+      assert.equal(await v.page.locator("#day .go").count(), 0);
+      await pick(0, 0, 1, 1);
+      await v.tap("Start Mei’s day");
+      await stops();
+      await v.sees("The day cost Mei $140 more than it should");
+      await v.look("day-cost");
+      await v.tap("Go back to this morning");
+      await pick(1, 1, 1, 1);
+      await v.tap("Start Mei’s day");
+      await stops();
+      await v.sees("The day cost Mei $200 more than it should");
+      await v.tap("Go back to this morning");
+      await pick(1, 0, 1, 0);
+      await v.tap("Start Mei’s day");
+      await stops();
+      await v.sees("Mei got home, and lost nothing");
+      await v.tap("Yes, because it was wrong");
+      await v.look("day-cake");
+      await v.tap("No. Being wrong about cake");
+      await v.tap("Try them on my own");
+      await v.look("day-round");
+      await pick(1, 0, 1, 0);
+      await v.tap("That’s my choice");
+      await v.sees("Two lines could really have hurt Priya");
+      await v.look("day-right");
+      await v.tap("Next answer");
+      await pick(0, 1, 1, 1);
+      await v.tap("That’s my choice");
+      await v.sees("This one didn’t need a check");
+      await v.look("day-wrong");
+      await v.tap("Next answer");
+      await pick(1, 1, 0, 1);
+      await v.tap("That’s my choice");
+      await v.tap("See how I did");
+      await v.sees("You got 2 of 3 right");
+      await v.look("day-results");
+      await v.tap("What did I just learn?");
+      await v.look("day-learned");
+      assert.deepEqual(v.sent, [], "a preview counts nothing");
+      assert.equal(await v.page.evaluate(() => localStorage.getItem("tit.v2")), null, "and saves nothing");
+      await v.close();
+    }
+  });
+
   await play("every screen fits small phones and wide screens", async () => {
     for (const [width, height] of [
       [320, 568],

@@ -86,8 +86,8 @@ function askCrowd(c, where, end) {
 
 /* ---------- choices on several lines, used by the sign and the message ---------- */
 // Every line starts with nothing picked, so doing nothing is never the answer.
-const unpicked = (list) => list.map(() => -1);
-const lines = (list, at, { locked, note = () => "" } = {}) =>
+export const unpicked = (list) => list.map(() => -1);
+export const lines = (list, at, { locked, note = () => "" } = {}) =>
   `<div class="good">${list
     .map(
       ({ name, set }, i) =>
@@ -281,7 +281,7 @@ function pullBlocks(c, where, end) {
 }
 
 /* ---------- fix the message: take out the words that push ---------- */
-const FACES = {
+export const FACES = {
   Omar: fig(
     ["#8a4b2d", "#74391f"],
     ["", '<path d="M53 68q-4-36 33-36t33 36q-6-14-14-18H67q-10 4-14 18z" fill="#2a0715"/><path d="M58 88q28 34 56 0-2 22-28 22T58 88z" fill="#2a0715"/>'],
