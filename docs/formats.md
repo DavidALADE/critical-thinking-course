@@ -21,19 +21,7 @@ This page has the five formats that are live, five new ones to choose from, and 
 
 "Keep" is what makes the format work. "Change freely" is everything a new round can alter. The rules marked ✓ are checked by `npm run check` for every round.
 
-### 1. The crowd: What else is different?
-
-- **Skill:** spotting hidden differences.
-- **Use it for:** two groups that got different results.
-- **What you do:** ask the people in both groups about themselves, and find what else sets the groups apart.
-- **What runs out:** you get two questions from a choice of three.
-- **You win a round by:** saying correctly whether the claim looks fair or something else explains it.
-- **In the first game:** you also send people home until both groups match, and watch the gap close.
-- **Keep:** two groups of six. ✓ Exactly one question that matters. ✓ In a trap, that question fully explains the numbers. ✓ In an honest round, all three answers match across the groups.
-- **Change freely:** who the people are, what was measured, the three questions.
-- **It has strayed if:** the hidden difference is something the player couldn't find by asking.
-
-### 2. The shop: What's the least this could mean?
+### 1. The shop: What's the least this could mean?
 
 - **Skill:** reading the exact words.
 - **Use it for:** promises, offers and signs.
@@ -44,6 +32,18 @@ This page has the five formats that are live, five new ones to choose from, and 
 - **Keep:** ✓ two or three lines with two or three settings each. ✓ The best deal never breaks the sign. ✓ On at least one line the worst deal does break it, so "always pick the worst" fails.
 - **Change freely:** what's being sold or promised, the settings, the prices.
 - **It has strayed if:** the trick depends on small print the player can't see.
+
+### 2. The crowd: What else is different?
+
+- **Skill:** spotting hidden differences.
+- **Use it for:** two groups that got different results.
+- **What you do:** pick a question, have everyone in both groups answer it at once, and find what else sets the groups apart.
+- **What runs out:** in rounds you get two questions from a choice of three. In the first game you can ask all three.
+- **You win a round by:** saying correctly whether the claim looks fair or something else explains it.
+- **In the first game:** you also send people home until both groups match, and watch the gap close.
+- **Keep:** two groups of six. ✓ Exactly one question that matters. ✓ In a trap, that question fully explains the numbers. ✓ In an honest round, all three answers match across the groups.
+- **Change freely:** who the people are, what was measured, the three questions.
+- **It has strayed if:** the hidden difference is something the player couldn't find by asking.
 
 ### 3. The dive: How would they know?
 
@@ -87,7 +87,7 @@ Writing this down showed four places where the live games don't meet our own rul
 
 | Where | What's off | The fix I'd make |
 | --- | --- | --- |
-| The end of games 2, 4 and 5 | The last three claims are answered from a list. Our rule says never a page of answers. | End on three rounds in the game's own format. They already exist for practice. |
+| The end of games 1, 4 and 5 | The last three claims are answered from a list. Our rule says never a page of answers. | End on three rounds in the game's own format. They already exist for practice. |
 | Crowd rounds | The verdict is one of two answers, so a guess is right half the time. Always saying "something else" gets 8 of the 12 right. | After the verdict, make the player tap the question that showed it. |
 | AI in the rounds | Outside game 5, none of the 48 practice rounds is about an AI. Level 2 has three in 15. | Write AI rounds for the other four formats. |
 | Tower rounds | When the tower falls, the round ends before "How sure are you?", so those misses are missing from the sureness results. | Ask before the first pull. |
