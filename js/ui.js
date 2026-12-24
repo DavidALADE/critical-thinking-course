@@ -161,7 +161,7 @@ export function results(id, list, said, how, to, label, again) {
   }
 }
 // Someone in the crowd. Their shirt shows their answer, once they've been asked.
-const HAIR = ["#4b1c14", "#7c4527", "#b87446", "#e9b98f"];
+export const HAIR = ["#4b1c14", "#7c4527", "#b87446", "#e9b98f"];
 export const person = (label, answer, i) =>
   `<svg viewBox="0 0 48 62" aria-hidden="true"><ellipse cx="28" cy="58" rx="18" ry="3.6"/><rect class="shirt ${answer}" x="10" y="22" width="28" height="36" rx="12"/><circle cx="24" cy="14" r="11" fill="${HAIR[i % 4]}"/><text x="24" y="46">${label}</text></svg>`;
 export function fig(skin, hair, shirt, cls = "") {
