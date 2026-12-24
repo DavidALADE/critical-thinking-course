@@ -687,7 +687,7 @@ a {
   font-weight: 600;
 }
 
-/* ---------- 1. the crowd ---------- */
+/* ---------- 2. the crowd ---------- */
 #crowd .mid {
   flex: 1;
   display: flex;
@@ -836,7 +836,7 @@ a {
   line-height: 1.25;
 }
 
-/* ---------- 2. the shop ---------- */
+/* ---------- 1. the shop ---------- */
 #shop .mid {
   flex: 1;
   display: flex;

@@ -2,7 +2,7 @@ import { $, ask, frame, next, person, see, endCard, cancelLater } from "../ui.js
 import { finish, played, report, scoreFirstTry, started } from "../store.js";
 import { reached } from "../visit.js";
 
-/* ---------- 1. what else is different? ---------- */
+/* ---------- 2. what else is different? ---------- */
 // The player picks one question and everyone answers it at once. `asks` holds the answers side by side, 1 for yes.
 // The key question is the one that could explain the gap. `values` are the numbers on the shirts.
 const APP = {
@@ -229,8 +229,8 @@ function alone() {
         endCard(
           foot,
           "<strong>The app:</strong> most of its users already studied every day. That’s why they scored higher.</p><p><strong>The tea:</strong> both sides had the same mix of people, so the tea might really help.</p><p>When you hear “people who do this do better”, ask what else is different about them.",
-          "shop",
-          "Next: the sale sign",
+          "dive",
+          "Next: help a friend check a post",
         );
       },
       true,

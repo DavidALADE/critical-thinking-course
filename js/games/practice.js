@@ -1,6 +1,6 @@
 // Practice: a few quick rounds with the question a game teaches, or mixed across the games played.
 import { esc, frame, fromTop, go, next, stage, textButton } from "../ui.js";
-import { GAMES, reminder } from "../questions.js";
+import { FIRST, GAMES, reminder } from "../questions.js";
 import { played, report, save, scoreFirstTry, state } from "../store.js";
 import { loadRounds } from "../content.js";
 import { pickRound, SIZES } from "../practice-picker.js";
@@ -87,7 +87,7 @@ function done(round, said, { game, pool, friend, size }) {
     result.secs,
   )}`;
   body.querySelector(".took").after(shareButton({ hint: `Same ${result.n} rounds. See if they do better.`, text: setText(result), url, item: "cases" }));
-  if (friend && !played("crowd")) next(foot, "", "Play the first game", () => go("crowd"));
+  if (friend && !played(FIRST)) next(foot, "", "Play the first game", () => go(FIRST));
   else {
     const all = more ? "" : "<p>You’ve played every round here. You can go again to make it stick.</p>";
     next(foot, all, more ? `Play ${friend ? "" : WORDS[size] + " "}more` : "Play them again", () => (friend ? go("practice") : practice(game, size)));
