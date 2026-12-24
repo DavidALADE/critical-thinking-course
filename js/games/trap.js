@@ -3,7 +3,7 @@
 import { $, ask, frame, go, next, textButton } from "../ui.js";
 import { report, save, state } from "../store.js";
 import { decode, encode } from "../trap-code.js";
-import { GAMES, SKILLS } from "../questions.js";
+import { FIRST, SKILLS } from "../questions.js";
 
 const THINGS = ["headphones", "running shoes", "notebooks"];
 const CLAIMS = [
@@ -11,7 +11,7 @@ const CLAIMS = [
     about: "The price",
     trap: (x) => `Up to 60% off ${x}`,
     straight: (x) => `All ${x} $30 today, every size and colour`,
-    question: 1,
+    question: "shop",
     whyTrap: "“Up to” means one item could be 60% off and the rest 1%.",
     whyStraight: "“All” and “every” leave no room to wriggle.",
   },
@@ -19,7 +19,7 @@ const CLAIMS = [
     about: "The results",
     trap: (x) => `People who own our ${x} get more done`,
     straight: (x) => `A coin toss decided who got our ${x}. That group got more done`,
-    question: 0,
+    question: "crowd",
     whyTrap: "People who buy them may already be the busy, organised ones.",
     whyStraight: "A coin toss makes the two groups alike, so it’s a fair test.",
   },
@@ -27,7 +27,7 @@ const CLAIMS = [
     about: "The experts",
     trap: (x) => `Experts agree: ours are the best ${x}`,
     straight: (x) => `A lab tested 40 brands of ${x} and published every score. Ours came third`,
-    question: 2,
+    question: "dive",
     whyTrap: "Which experts? Nobody can check.",
     whyStraight: "You could look up the lab and read every score. And “third” isn’t much of a boast.",
   },
@@ -117,7 +117,7 @@ function play(sign, preview) {
       if (!preview) report({ source: "friend", item: `trap-${sign[1] + 1}-${sign[2] ? "straight" : "trap"}`, chosen: "AB"[v], correct: ok });
       body.insertAdjacentHTML(
         "beforeend",
-        `<div class="lrn"><div><small>${sign[2] ? "It’s honest" : "It’s a trap"}</small>${sign[2] ? claim.whyStraight : claim.whyTrap}</div>${sign[2] ? "" : `<div><small>The question that catches it</small>${SKILLS[GAMES[claim.question]].question}</div>`}</div>`,
+        `<div class="lrn"><div><small>${sign[2] ? "It’s honest" : "It’s a trap"}</small>${sign[2] ? claim.whyStraight : claim.whyTrap}</div>${sign[2] ? "" : `<div><small>The question that catches it</small>${SKILLS[claim.question].question}</div>`}</div>`,
       );
       if (preview) return next(foot, "<p>They’ll see this after they answer.</p>", "Go back and send it", () => make(sign));
       next(
@@ -126,7 +126,7 @@ function play(sign, preview) {
         "Make one for them",
         () => go("trap"),
       );
-      foot.append(textButton("Get harder to fool: play the first game", () => go("crowd")));
+      foot.append(textButton("Get harder to fool: play the first game", () => go(FIRST)));
     },
     true,
   );

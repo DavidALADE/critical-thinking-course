@@ -1,7 +1,7 @@
 import { ask, frame, next, see, rounds, results, endCard, $ } from "../ui.js";
 import { report, started, finish } from "../store.js";
 
-/* ---------- 2. what exactly is being said? ---------- */
+/* ---------- 1. what exactly is being said? ---------- */
 const PIC = [
   '<path d="M46 8h28l16 14 6 34-12 2-4-18v28H40V40l-4 18-12-2 6-34z" fill="#8c1f3c"/><path d="M46 8l14 16L74 8z" fill="#ff9dc0"/><path d="M60 24v44" stroke="#ff9dc0" stroke-width="2"/>',
   '<path d="M44 8h32l14 30H30z" fill="#ffc400"/><path d="M57 38h6v24h-6zM42 61h36v7H42z" fill="#3a0a1e"/>',
@@ -121,8 +121,8 @@ function signs() {
         S,
         said,
         "“Up to 70% off” can mean 1% off the coat you want. Ask this before you get excited by an advert or a promise.",
-        "dive",
-        "Next: help a friend check a post",
+        "crowd",
+        "Next: is this app worth $40?",
         signs,
       ),
     "Sign",

@@ -8,6 +8,9 @@ import { gameUrl, shareButton } from "../send.js";
 import { TOOLS } from "./tools.js";
 import { scoreStrip } from "./score.js";
 
+// Fixed letters for the counts, so they mean the same whatever order the games are in.
+const LETTER = { crowd: "A", shop: "B", dive: "C", gap: "D", ask: "E" };
+
 const SET = 5; // cases played in one go
 const HINT = {
   crowd: "This compares two groups of people. Which question checks who’s in them?",
@@ -66,7 +69,7 @@ function choose(set, i, said) {
     if (first === null) {
       first = k === want;
       if (!i && !from) started("mix"); // the results page counts finishes on the first set
-      report({ source: "mixed", item: `tool-${from + i + 1}`, chosen: "ABCDE"[k], correct: first });
+      report({ source: "mixed", item: `tool-${from + i + 1}`, chosen: LETTER[GAMES[k]], correct: first });
     }
     if (k !== want) {
       const p = foot.querySelector(".say");

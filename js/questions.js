@@ -2,15 +2,6 @@
 // each. Every screen takes its wording from here, so the question and skill someone is given after a
 // game are the ones they meet again in practice and level 2.
 export const SKILLS = {
-  crowd: {
-    question: "What else is different?",
-    name: "Spotting hidden differences",
-    why: "When two groups get different results, something else about the people may be the real reason. Researchers call that a <strong>confounder</strong>.",
-    example: "“Children who have music lessons get better grades.” Their families may also be paying for tutors. The lessons might not be the reason.",
-    hear: "“People who do this do better”",
-    remind: "Two groups got different results. Before you believe the reason you’re given, look for something else that’s different about them.",
-    holds: "If the two groups are alike in the ways that matter, it’s fair to give the claim some trust.",
-  },
   shop: {
     question: "What’s the least this could mean?",
     name: "Reading the exact words",
@@ -19,6 +10,15 @@ export const SKILLS = {
     hear: "“up to”, “from”, “can”, “as little as”",
     remind: "Find the worst deal the words still allow. That’s all they promise.",
     holds: "Some promises are exact, and there’s nothing left to stretch. You can take those at their word.",
+  },
+  crowd: {
+    question: "What else is different?",
+    name: "Spotting hidden differences",
+    why: "When two groups get different results, something else about the people may be the real reason. Researchers call that a <strong>confounder</strong>.",
+    example: "“Children who have music lessons get better grades.” Their families may also be paying for tutors. The lessons might not be the reason.",
+    hear: "“People who do this do better”",
+    remind: "Two groups got different results. Before you believe the reason you’re given, look for something else that’s different about them.",
+    holds: "If the two groups are alike in the ways that matter, it’s fair to give the claim some trust.",
   },
   dive: {
     question: "How would they know?",
@@ -49,6 +49,7 @@ export const SKILLS = {
   },
 };
 export const GAMES = Object.keys(SKILLS);
+export const FIRST = GAMES[0];
 
 // The five questions as buttons, each in its game's colour. `data-k` is the question's place in GAMES.
 export const questionButtons = () => GAMES.map((g, k) => `<button type="button" class="on-ink c-${g}" data-k="${k}">${SKILLS[g].question}</button>`).join("");

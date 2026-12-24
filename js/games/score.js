@@ -5,6 +5,7 @@ import { shareText, tally, TOTAL } from "../score.js";
 import { duration } from "../timer.js";
 import { gameUrl, shareButton } from "../send.js";
 import { SURE } from "./tools.js";
+import { FIRST } from "../questions.js";
 
 const KINDS = [
   { key: "traps", trap: true, name: "Traps caught", missed: "missed", none: "No traps met yet." },
@@ -44,10 +45,10 @@ export default function score() {
   stage("score");
   const [body, , foot] = frame("score", "Your score");
   const list = state.score;
-  const playOn = () => go(played("crowd") ? "practice" : "crowd");
+  const playOn = () => go(played(FIRST) ? "practice" : FIRST);
   if (!list.length) {
     body.innerHTML = `<h1 class="got">Your score starts with your next new round</h1><p class="job">You’ll get two numbers: the traps you catch, and the honest claims you trust.</p>`;
-    return next(foot, "", played("crowd") ? "Play quick rounds" : "Play the first game", playOn);
+    return next(foot, "", played(FIRST) ? "Play quick rounds" : "Play the first game", playOn);
   }
   const t = tally(list);
   const [title, text] = LEANS[t.lean];
