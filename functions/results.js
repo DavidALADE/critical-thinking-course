@@ -14,8 +14,8 @@ const BUTTONS = [
 
 // Each game, with the item recorded when someone answers its last case.
 const GAMES = [
-  ["crowd", "1. What else is different?", "crowd-tea"],
-  ["shop", "2. What's the least this could mean?", "shop-3"],
+  ["shop", "1. What's the least this could mean?", "shop-3"],
+  ["crowd", "2. What else is different?", "crowd-tea"],
   ["dive", "3. How would they know?", "dive-bus"],
   ["gap", "4. What has to be true?", "gap-3"],
   ["ask", "5. Did the question pick the answer?", "ask-3"],
@@ -56,7 +56,7 @@ export async function onRequestGet({ request, env }) {
     "SELECT item, chosen, COUNT(*) n FROM answers WHERE correct = 0 AND source NOT IN ('start', 'share') AND chosen IS NOT NULL GROUP BY item, chosen",
   );
   const days = await q(
-    "SELECT day, SUM(source = 'start' AND item = 'crowd') s, SUM(source NOT IN ('start', 'share')) n FROM answers GROUP BY day ORDER BY day DESC LIMIT 14",
+    "SELECT day, SUM(source = 'start') s, SUM(source NOT IN ('start', 'share')) n FROM answers GROUP BY day ORDER BY day DESC LIMIT 14",
   );
   const counts = await q(
     "SELECT source, item, COUNT(*) n, SUM(correct) r FROM answers WHERE source IN ('start', 'game', 'mixed', 'share', 'friend') GROUP BY source, item",
@@ -126,7 +126,7 @@ ${paired && paired.n ? `<table><tr><th>People</th><th>Start avg</th><th>End avg<
 ${items.map((i) => `<tr><td>${esc(i.item)}</td><td>${esc(i.source)}</td><td>${i.n}</td><td class="${i.n >= 5 && i.r / i.n < 0.5 ? "low" : ""}">${pct(i.r, i.n)}</td><td>${wrongPick[i.item] ? esc(wrongPick[i.item].chosen) + " (" + wrongPick[i.item].n + ")" : "–"}</td></tr>`).join("") || `<tr><td colspan="5" class="muted">No answers yet.</td></tr>`}
 </table>
 <h2>Answers per day</h2>
-<table><tr><th>Day</th><th>Game 1 started</th><th>Answers</th></tr>${days.map((d) => `<tr><td>${esc(d.day)}</td><td>${d.s}</td><td>${d.n}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">None yet.</td></tr>`}</table>
+<table><tr><th>Day</th><th>Games started</th><th>Answers</th></tr>${days.map((d) => `<tr><td>${esc(d.day)}</td><td>${d.s}</td><td>${d.n}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">None yet.</td></tr>`}</table>
 </body></html>`;
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }

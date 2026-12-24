@@ -198,25 +198,7 @@ try {
     await v.page.click(".first");
     await v.page.click("#home .go");
     const { page, tap, taps, people, look, sees, sent } = v;
-    await look("crowd-start");
-    await tap("Buy it");
-    await people(0, 1, 2, 3, 4);
-    await taps("Ask the rest", "already");
-    await look("crowd-fair");
-    await people(2, 4, 6, 8, 9, 11);
-    await taps("Skip", "on my own");
-    await people(0, 1, 2, 3, 4);
-    await taps("Ask the rest", /^Yes$/);
-    await look("crowd-end");
-    await tap("Challenge a friend");
-    await sees("Copied.");
-    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^I just played this critical thinking game\. .* How will you do\? http[^?]*\/friend#crowd$/);
-    assert.ok(sent.some((s) => s.source === "share" && s.item === "game"));
-    await tap("What did I");
-    await sees("confounder");
-    await look("crowd-learned");
-    await tap("Next: the sale sign");
-
+    await look("shop-start");
     await taps("$54", /^Yes$/);
     await page.click('[data-i="2"][data-v="70"]');
     for (const i of [0, 1]) await page.click(`[data-i="${i}"][data-v="1"]`);
@@ -226,7 +208,33 @@ try {
     await tap("Challenge a friend");
     await sees("Copied.");
     assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^I got 3 of 3 rounds right in this critical thinking game\. How will you do\? http[^?]*\/friend#shop$/);
-    await taps("What did I", "Next: help a friend");
+    await taps("What did I", "Next: is this app");
+
+    await look("crowd-start");
+    await tap("Buy it");
+    await look("crowd-ask");
+    await tap("football");
+    await sees("Three on each side play football");
+    await look("crowd-asked");
+    await tap("study every day");
+    await look("crowd-fair");
+    await people(2, 4, 6, 8, 9, 11);
+    await taps("Skip", "on my own");
+    await look("crowd-alone");
+    await taps("have a cat", "ready to decide");
+    await sees("Would anything you’ve asked change");
+    await taps("phone out of bed", "ready to decide");
+    await look("crowd-decide");
+    await tap(/^Yes$/);
+    await look("crowd-end");
+    await tap("Challenge a friend");
+    await sees("Copied.");
+    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^I just played this critical thinking game\. .* How will you do\? http[^?]*\/friend#crowd$/);
+    assert.ok(sent.some((s) => s.source === "share" && s.item === "game"));
+    await tap("What did I");
+    await sees("confounder");
+    await look("crowd-learned");
+    await tap("Next: help a friend");
 
     await tap("Let me check");
     for (const w of [4, 2, 1]) {
@@ -287,7 +295,7 @@ try {
 
     assert.deepEqual(
       sent.filter((s) => s.source === "start").map((s) => s.item),
-      ["crowd", "shop", "dive", "gap", "ask", "mix"],
+      ["shop", "crowd", "dive", "gap", "ask", "mix"],
     );
     for (const last of ["crowd-tea", "shop-3", "dive-bus", "gap-3", "ask-3", "mix-5"])
       assert.equal(sent.filter((s) => s.item === last && s.correct).length, 1, last);
@@ -315,7 +323,7 @@ try {
     await v.sees(SKILLS.dive.question);
     await v.look("mix-early");
     assert.equal(await v.page.locator("#mix", { hasText: SKILLS.shop.question }).count(), 0);
-    await v.tap("Play game 2");
+    await v.tap("Play game 1");
     await v.sees("Up to 70% off");
     await v.page.goBack();
     await v.tap("Start level 2 anyway");
@@ -566,7 +574,7 @@ try {
     await f.sees(/You took .* Your friend got 3 of 3 in/);
     await f.look("challenge-end");
     await f.tap("Play the first game");
-    assert.equal(await f.screen(), "#crowd");
+    assert.equal(await f.screen(), "#shop");
     await f.close();
     const junk = await visitor({ hash: "c=crowd-99~1~5" });
     await junk.sees("Critical thinking is a skill");
@@ -688,8 +696,8 @@ try {
 
   await play("the homepage leads a new and a returning visitor to the right game", async () => {
     for (const [saved, to] of [
-      [{}, "#crowd"],
-      [{ "tit.v2": { ...allPlayed, games: { crowd: allPlayed.games.crowd } } }, "#shop"],
+      [{}, "#shop"],
+      [{ "tit.v2": { ...allPlayed, games: { shop: allPlayed.games.shop } } }, "#crowd"],
       [{ "tit.v2": allPlayed }, "#mix"],
     ]) {
       const v = await visitor({ saved });
@@ -731,15 +739,15 @@ try {
   await play("a visit says how far it got, without saying who, and stops when asked", async () => {
     const v = await visitor({ query: "?from=linkedin" });
     await v.page.locator("#home .go").first().click();
-    await v.page.locator("#crowd").waitFor();
+    await v.page.locator("#shop").waitFor();
     await v.hide();
     await expectVisits(v, 1);
     assert.deepEqual(
       { ...v.visits[0], id: 0, seconds: 0, step: 0 },
-      { type: "visit", id: 0, from: "linkedin", first: "home", screen: "crowd", step: 0, games: [], answers: 0, seconds: 0 },
+      { type: "visit", id: 0, from: "linkedin", first: "home", screen: "shop", step: 0, games: [], answers: 0, seconds: 0 },
     );
     assert.match(v.visits[0].step, /^[a-z0-9-]{1,40}$/);
-    await v.page.goto(v.page.url().replace("#crowd", "#about"));
+    await v.page.goto(v.page.url().replace("#shop", "#about"));
     await v.page.locator("#about").waitFor();
     await v.hide();
     await expectVisits(v, 2);

@@ -27,8 +27,8 @@ Each game has a poster colour and a pale partner. The pale one is for things to 
 
 | Game         | Question                          | Poster  | Pale         |
 | ------------ | --------------------------------- | ------- | ------------ |
-| 1. The crowd | What else is different?           | `crowd` | `crowd-pale` |
-| 2. The shop  | What's the least this could mean? | `shop`  | `shop-pale`  |
+| 1. The shop  | What's the least this could mean? | `shop`  | `shop-pale`  |
+| 2. The crowd | What else is different?           | `crowd` | `crowd-pale` |
 | 3. The dive  | How would they know?              | `dive`  | `dive-pale`  |
 | 4. The tower | What has to be true?              | `gap`   | `gap-pale`   |
 | 5. The AI    | Did the question pick the answer? | `ask`   | `ask-pale`   |
@@ -105,7 +105,7 @@ Write the way you'd explain it to a friend who has never studied this.
 
 - Short, everyday words. Give the proper name for an idea only after someone has used it, once, in bold ("Researchers call that a **confounder**").
 - Say what was right and why. "✗ Not quite" is fine. Never tease and never scold.
-- Buttons say what happens: "Ask the AI", "Pull it out", "Next: the sale sign". Not "Submit" or "OK".
+- Buttons say what happens: "Ask the AI", "Pull it out", "Next: ask an AI". Not "Submit" or "OK".
 - Nothing that needs knowledge of one country. Prices are in dollars.
 - Use curly quotes, contractions and ✓ or ✗. No emoji and no exclamation marks, except when a character is talking.
 - Never claim more than we know. No invented player numbers, reviews or badges.

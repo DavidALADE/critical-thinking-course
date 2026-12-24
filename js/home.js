@@ -9,14 +9,14 @@ import { ABOUT, socialRow, socialTaps } from "./social.js";
 // A game's question is only shown after playing, because finding the question is the game.
 const GAMES = [
   {
-    id: "crowd",
-    claim: "Students who use our app score 20% higher",
-    title: "Should Maya buy this app?",
-  },
-  {
     id: "shop",
     claim: "Up to 70% off everything",
     title: "What will the coat cost you?",
+  },
+  {
+    id: "crowd",
+    claim: "Students who use our app score 20% higher",
+    title: "Should Maya buy this app?",
   },
   {
     id: "dive",
@@ -59,8 +59,8 @@ try {
 // The big button always leads to the one thing to do next.
 function next() {
   const i = GAMES.findIndex((g) => !played(g.id));
-  if (i === 0) return ["crowd", "Play the first game"];
-  if (i > 0) return [GAMES[i].id, `Play game ${i + 1}`];
+  if (!doneCount()) return [GAMES[0].id, "Play the first game"];
+  if (i >= 0) return [GAMES[i].id, `Play game ${i + 1}`];
   return played("mix") ? ["practice", "Play quick rounds"] : ["mix", "Try level 2"];
 }
 const startButton = () => `<a class="go" href="#${next()[0]}"><span>${next()[1]}</span></a>`;

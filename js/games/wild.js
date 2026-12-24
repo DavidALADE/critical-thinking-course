@@ -11,9 +11,10 @@ const WX = [
   "My friend’s boss says this job won’t exist in two years.",
   "People who get up at 5 are more successful.",
 ];
+// In the same order as GAMES.
 const FIND = [
-  "Compare people who are alike in every other way.",
   "Ask for the typical result, not the best one.",
+  "Compare people who are alike in every other way.",
   "Follow it back to whoever measured it or decided it.",
   "Find the step nobody mentioned, and check that first.",
   "Ask again without hinting at an answer.",
