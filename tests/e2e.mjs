@@ -288,10 +288,10 @@ try {
     await look("share");
 
     await page.goto(URL_ + "#home");
-    assert.equal(await page.locator(".wall .open").count(), 5);
+    assert.equal(await page.locator(".wall .done").count(), 5);
     await look("home");
     await page.reload();
-    assert.equal(await page.locator(".wall .open").count(), 5, "progress survives a reload");
+    assert.equal(await page.locator(".wall .done").count(), 5, "progress survives a reload");
 
     assert.deepEqual(
       sent.filter((s) => s.source === "start").map((s) => s.item),
@@ -702,6 +702,11 @@ try {
     ]) {
       const v = await visitor({ saved });
       await v.look(`home-${to.slice(1)}`);
+      // The big poster and the yellow button agree on what's next, and every game stays on the wall.
+      const big = v.page.locator(".wall .next");
+      if (to === "#mix") assert.equal(await big.count(), 0);
+      else assert.equal(await big.getAttribute("href"), to);
+      assert.equal(new Set(await v.page.locator(".wall a").evaluateAll((all) => all.map((a) => a.hash))).size, 5);
       await v.tap(/^Share$/);
       await v.sees("Copied.");
       assert.match(await v.page.evaluate(() => navigator.clipboard.readText()), /^Can you tell an honest claim from a trap\? .* http[^ ]*\/shared$/);

@@ -87,6 +87,13 @@ Sentence case everywhere, and never all capitals.
 
 The sheet is always where the next step is, so a thumb never has to look for it. It keeps 40px clear at the bottom for Safari's floating bar.
 
+## The games on the homepage
+
+- The next game to play is one big poster. The others are small, two to a row, and any of them can be opened.
+- A folded corner means "peel this". Only the first poster on the page has one.
+- A play triangle means "this opens a game". The big poster adds what you do there, in two to four words ("Run the shop"). It is `ink`, or `paper` on `shop`, never yellow, so the page still has one yellow button.
+- A played game turns to `paper`, moves to the end, keeps a corner of its colour and shows its question.
+
 ## Movement
 
 | Speed | Use                                        |
@@ -138,6 +145,7 @@ One word for each idea:
 - Use the friends we have before drawing someone new: Maya, Sam, Leo and Priya in the games, and Omar, Mei, Lena and Kofi in the rounds. Lena and Kofi share Priya's and Leo's drawings.
 - Skin and hair vary across the group, and nobody's look is tied to being right or wrong.
 - Icons are simple shapes in `ink`, 2.4 to 3px thick with round ends. The share sign always goes with the pink button.
+- A poster on the homepage shows what you handle in that game: the things on sale, the crowd, the diver, the tower, the chat. It never gives away the question. The drawings are in `js/games/pictures.js`.
 - There is no logo. The name is set in plain Sofia Sans 800. The icon is a "?" on `go`.
 - Link pictures are 1200 by 630: the name and title on `wall`, a stack of posters beside them.
 

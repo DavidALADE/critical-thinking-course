@@ -2,7 +2,7 @@ import { $, ask, frame, next, see, endCard, stand, talkTo, SAM } from "../ui.js"
 import { report, started, finish } from "../store.js";
 
 /* ---------- 3. how would they know? ---------- */
-const DV =
+export const DIVER =
   '<svg viewBox="0 0 62 88" aria-hidden="true"><path d="M22 60l-8 22 12 4 6-20zM38 60l8 22-12 4-4-20z" fill="#ffd23f"/><rect x="40" y="30" width="14" height="32" rx="7" fill="#e3203a"/><rect x="15" y="28" width="30" height="38" rx="13" fill="#04223f"/><circle cx="30" cy="18" r="15" fill="#8a4b2d"/><rect x="17" y="10" width="26" height="14" rx="7" fill="#c9f1ff" stroke="#04223f" stroke-width="3"/><path d="M18 36Q4 42 8 54" fill="none" stroke="#04223f" stroke-width="8" stroke-linecap="round"/></svg>';
 const W = ["Cold showers", "boost", "your immune system.", "Scientists have", "proved it!"];
 const L = [
@@ -60,7 +60,7 @@ function lvl(i, cut, said) {
   const [b, m, f] = frame("dive", `Level ${i + 1} of 3`),
     l = L[i];
   depth(i + 1);
-  b.innerHTML = post(W, cut, true) + `<div class="lvl">${DV}<div><small>${l[0]}</small><h2 class="big">${l[1]}</h2>${l[2] ? `<p>${l[2]}</p>` : ""}</div></div>`;
+  b.innerHTML = post(W, cut, true) + `<div class="lvl">${DIVER}<div><small>${l[0]}</small><h2 class="big">${l[1]}</h2>${l[2] ? `<p>${l[2]}</p>` : ""}</div></div>`;
   f.innerHTML = `<h2 class="alone">${i === 0 ? (said === "Let me check first" ? "Good. The post links to this story. " : "Before he does anything, check. The post links to this story. ") : "One link deeper. "}Tap the part of the post that this doesn’t back up.</h2><p class="say" role="status" hidden></p>`;
   b.onclick = (e) => {
     const x = e.target.closest("[data-w]");
@@ -112,7 +112,7 @@ function bus(i, msg) {
   depth([0, 1, 3][i]);
   b.innerHTML =
     post([BP], []).replace("Sam is about to share this", "Another post") +
-    (i ? `<div class="lvl">${DV}<div><small>${B[i][0]}</small><h2 class="big">${B[i][1]}</h2>${B[i][2] ? `<p>${B[i][2]}</p>` : ""}</div></div>` : "");
+    (i ? `<div class="lvl">${DIVER}<div><small>${B[i][0]}</small><h2 class="big">${B[i][1]}</h2>${B[i][2] ? `<p>${B[i][2]}</p>` : ""}</div></div>` : "");
   const ops = [
     {
       t: "Don’t share it",

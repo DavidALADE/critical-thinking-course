@@ -1,5 +1,6 @@
-// The homepage: what this is, one thing to do first, the five games in order, then what comes after.
+// The homepage: what this is, one thing to do first, the five games, then what comes after.
 import { $ } from "./ui.js";
+import { BIG, SMALL } from "./games/pictures.js";
 import { SKILLS } from "./questions.js";
 import { played, state } from "./store.js";
 import { tally } from "./score.js";
@@ -12,26 +13,31 @@ const GAMES = [
     id: "shop",
     claim: "Up to 70% off everything",
     title: "What will the coat cost you?",
+    act: "Run the shop",
   },
   {
     id: "crowd",
     claim: "Students who use our app score 20% higher",
     title: "Should Maya buy this app?",
+    act: "Quiz the crowd",
   },
   {
     id: "dive",
     claim: "Cold showers work. Scientists have proved it!",
     title: "Should Sam share this post?",
+    act: "Dive for proof",
   },
   {
     id: "gap",
     claim: "My own shop will pay my bills",
     title: "Should Leo quit his job?",
+    act: "Test the tower",
   },
   {
     id: "ask",
     claim: "The AI says get a dog",
     title: "Should Priya get a dog?",
+    act: "Take over the chat",
   },
 ];
 
@@ -89,12 +95,18 @@ function hero() {
   return `<h1>${n === 5 ? "You’ve played all five" : `Welcome back. ${n} of 5 played.`}</h1><p class="lead">${lead}</p>${startButton()}${scoreLine()}`;
 }
 
-// Every game is a poster. Once played, it stays peeled and shows its question.
-const wall = () =>
-  `<ol class="wall">${GAMES.map((g, i) => {
-    const name = `${i + 1}. ${g.title}`;
-    return `<li><a class="poster c-${g.id} ${played(g.id) ? "open" : ""}" href="#${g.id}"><span class="under"><span>✓ ${name}</span><b class="big">${SKILLS[g.id].question}</b></span><span class="paper"><span>${name}</span><span class="big">${g.claim}</span></span></a></li>`;
-  }).join("")}</ol>`;
+// Every game is a poster. The next one to play is big and says what you do in it, the others are small, and the ones
+// already played move to the end and show their question.
+const upNext = (g) => `<a class="game next c-${g.id}" href="#${g.id}"><span class="kick">${doneCount() ? "Play next" : "Start here"}</span><b class="big">${g.claim}</b>${BIG[g.id]}<span class="do">${g.act}</span></a>`;
+const waiting = (g) => `<a class="game c-${g.id}" href="#${g.id}"><b class="big">${g.claim}</b>${SMALL[g.id]}<span class="do"></span></a>`;
+const checked = (g) => `<a class="game done c-${g.id}" href="#${g.id}"><span>✓ ${g.title}</span><b class="big">${SKILLS[g.id].question}</b></a>`;
+const wall = () => {
+  const [next, ...rest] = GAMES.filter((g) => !played(g.id));
+  return `<ol class="wall">${[next && upNext(next), ...rest.map(waiting), ...GAMES.filter((g) => played(g.id)).map(checked)]
+    .filter(Boolean)
+    .map((a) => `<li>${a}</li>`)
+    .join("")}</ol>`;
+};
 
 const after = () => `<section><h2>After the games</h2><div class="after">${[
   doneCount() && ["questions", "Your questions", "Why each one works, with an example. Come back whenever you need them."],
@@ -112,7 +124,7 @@ export default function home() {
   const screen = $("home");
   const n = doneCount();
   screen.innerHTML = `<header><div class="mast"><p>Think It Through</p><button type="button" class="send">Share</button></div><div class="sent"></div>${hero()}</header>
-    <section><h2>${n ? "Your wall" : "Five posters, five games"}</h2><p class="sub">${n ? "Each poster you’ve checked shows the question that got behind it." : "Each game gives you one question to keep. Play them in order, or start with any one."}</p>${wall()}</section>${after()}`;
+    <section><h2>${n ? "Your wall" : "Would you believe these?"}</h2><p class="sub">${n ? "Each poster you’ve checked shows the question that got behind it." : "Play to find out. Start with the first, or pick any one."}</p>${wall()}</section>${after()}`;
   // The course itself, for someone who has never seen it. Its own ending keeps these visits apart from friends' challenges.
   screen.querySelector(".send").onclick = () =>
     sendText({

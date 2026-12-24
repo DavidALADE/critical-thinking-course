@@ -2,15 +2,15 @@ import { ask, frame, next, see, rounds, results, endCard, $ } from "../ui.js";
 import { report, started, finish } from "../store.js";
 
 /* ---------- 1. what exactly is being said? ---------- */
-const PIC = [
-  '<path d="M46 8h28l16 14 6 34-12 2-4-18v28H40V40l-4 18-12-2 6-34z" fill="#8c1f3c"/><path d="M46 8l14 16L74 8z" fill="#ff9dc0"/><path d="M60 24v44" stroke="#ff9dc0" stroke-width="2"/>',
-  '<path d="M44 8h32l14 30H30z" fill="#ffc400"/><path d="M57 38h6v24h-6zM42 61h36v7H42z" fill="#3a0a1e"/>',
-  '<path d="M36 6h20v32c0 6 14 8 14 18s-10 12-18 10-16-8-16-18z" fill="#e3203a"/><path d="M36 6h20v9H36z" fill="#fff"/><path d="M62 6h20v32c0 6 12 8 12 18s-8 11-16 10c4-14-16-14-16-26z" fill="#b01229"/><path d="M62 6h20v9H62z" fill="#fff"/>',
-];
+export const COAT =
+    '<path d="M46 8h28l16 14 6 34-12 2-4-18v28H40V40l-4 18-12-2 6-34z" fill="#8c1f3c"/><path d="M46 8l14 16L74 8z" fill="#ff9dc0"/><path d="M60 24v44" stroke="#ff9dc0" stroke-width="2"/>',
+  LAMP = '<path d="M44 8h32l14 30H30z" fill="#ffc400"/><path d="M57 38h6v24h-6zM42 61h36v7H42z" fill="#3a0a1e"/>',
+  SOCKS =
+    '<path d="M36 6h20v32c0 6 14 8 14 18s-10 12-18 10-16-8-16-18z" fill="#e3203a"/><path d="M36 6h20v9H36z" fill="#fff"/><path d="M62 6h20v32c0 6 12 8 12 18s-8 11-16 10c4-14-16-14-16-26z" fill="#b01229"/><path d="M62 6h20v9H62z" fill="#fff"/>';
 const ITEMS = [
-  ["Coat", 180, PIC[0]],
-  ["Lamp", 60, PIC[1]],
-  ["Socks", 5, PIC[2]],
+  ["Coat", 180, COAT],
+  ["Lamp", 60, LAMP],
+  ["Socks", 5, SOCKS],
 ];
 const sv = (p) => `<svg viewBox="0 0 120 70" aria-hidden="true">${p}</svg>`,
   SIGN = '<div class="sign"><h1 class="big">Up to 70% off everything</h1></div>';
@@ -18,7 +18,7 @@ export default function shop() {
   let [b, m, f] = frame("shop", "You’re the shopper");
   b.innerHTML =
     SIGN +
-    `<p class="job">You’ve wanted this coat for weeks. Today the shop has this sign in the window.</p><div class="good one">${sv(PIC[0])}<div>Usual price<div class="big">$180</div></div></div>`;
+    `<p class="job">You’ve wanted this coat for weeks. Today the shop has this sign in the window.</p><div class="good one">${sv(COAT)}<div>Usual price<div class="big">$180</div></div></div>`;
   ask(f, "What do you expect to pay?", [{ t: "$54" }, { t: "About $120" }, { t: "Could be almost $180" }], (a) => {
     started("shop");
     b.querySelector(".job").textContent = a.t.startsWith("Could")

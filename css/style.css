@@ -1781,20 +1781,17 @@ a {
 .first small {
   font-size: var(--support);
 }
+/* the games: the next one big, the others small, the played ones white */
 .wall {
   list-style: none;
   margin: 16px 0 0;
   padding: 0;
   display: grid;
-  gap: 16px;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
-.wall .poster {
-  height: 100%;
-  min-height: 148px;
-}
-.wall .big {
-  font-size: var(--d-poster);
-  padding-right: 24px;
+.wall li:first-child {
+  grid-column: 1/-1;
 }
 .wall li:nth-child(odd) {
   transform: rotate(calc(-1 * var(--tilt)));
@@ -1802,13 +1799,115 @@ a {
 .wall li:nth-child(even) {
   transform: rotate(var(--tilt));
 }
+.game {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--poster);
+  color: var(--on-poster, var(--ink));
+  filter: var(--lift);
+  transition: transform var(--press);
+}
+.game:active {
+  transform: scale(0.985);
+}
+.game .big {
+  padding: 12px 12px 8px 16px;
+  font-size: var(--d-card);
+}
+/* pictures run past their frame, and the poster's edge cuts them */
+.game svg {
+  display: block;
+  width: 100%;
+  height: 124px;
+  margin-top: auto;
+  overflow: visible;
+}
+/* the play mark: with words on the big poster, alone on the small ones */
+.game .do {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--r-pill);
+  background: var(--on-poster, var(--ink));
+  color: var(--paper);
+  font-size: var(--lead);
+  font-weight: 800;
+}
+.c-shop .do {
+  color: var(--ink);
+}
+.game .do::before {
+  content: "";
+  width: 16px;
+  height: 18px;
+  background: currentColor;
+  clip-path: polygon(8% 0, 100% 50%, 8% 100%);
+}
+.game .do:empty::before {
+  margin-left: 4px;
+}
+.next .kick {
+  margin: 0;
+  padding: 16px 20px 0;
+}
+.next .big {
+  padding: 8px 20px 12px;
+  font-size: var(--d-title);
+}
+.next svg {
+  height: auto;
+  max-height: 250px;
+}
+.next .do {
+  right: auto;
+  left: 20px;
+  bottom: 20px;
+  min-height: 52px;
+  padding: 4px 20px 4px 16px;
+}
+.game.done {
+  padding: 12px 20px 16px 16px;
+  gap: 8px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.done .big {
+  padding: 0;
+}
+/* a corner of the poster it used to be */
+.done::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, transparent 50%, var(--poster) 50%);
+}
+@media (max-width: 350px) {
+  .next {
+    padding-bottom: 24px;
+  }
+  .game:not(.next) svg {
+    width: 80%;
+  }
+}
 @media (min-width: 760px) {
   .wall {
-    grid-template-columns: 1fr 1fr;
     gap: 20px;
   }
-  .wall li:last-child {
-    grid-column: 1/-1;
+  .game:not(.next) svg {
+    height: 150px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
