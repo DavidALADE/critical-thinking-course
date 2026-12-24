@@ -40,6 +40,7 @@ GitHub runs all three on every pull request (`.github/workflows/test.yml`). Merg
 - `functions/` the score counter and the private results page (Cloudflare Pages Functions)
 - `css/style.css` every style, built on the named values at the top
 - `docs/design.md` the design standard. Read it before changing how anything looks or reads.
+- `docs/formats.md` what makes each game work, ideas for new ones, and the template. Read it before adding a game or a round.
 - `scripts/check-design.mjs` fails when the styles leave the standard; `tests/e2e.mjs` measures contrast and tap sizes on every screen
 - `scripts/make-images.mjs` redraws the link picture and icon
 

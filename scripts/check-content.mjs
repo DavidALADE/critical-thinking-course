@@ -1,6 +1,7 @@
 // Fails if a practice or level 2 case can't be played, or gives its answer away.
 // Run: node scripts/check-content.mjs [file]
 import { readFileSync } from "node:fs";
+import { SKILLS } from "../js/questions.js";
 
 const content = JSON.parse(readFileSync(process.argv[2] || new URL("../content/rounds.json", import.meta.url), "utf8"));
 const GAMES = ["crowd", "shop", "dive", "gap", "ask"];
@@ -76,6 +77,12 @@ for (const game of [...GAMES, "mix"]) {
     }
   console.log(`${game}: ${list.length} cases, ${sound} hold up`);
 }
+
+// docs/formats.md says what each game is built on, so its wording has to match the game's.
+const plain = (t) => t.toLowerCase().replaceAll("’", "'");
+const formats = plain(readFileSync(new URL("../docs/formats.md", import.meta.url), "utf8"));
+for (const { question, name } of Object.values(SKILLS))
+  for (const words of [`: ${question}\n`, `**Skill:** ${name}.`]) if (!formats.includes(plain(words))) errors.push(`docs/formats.md doesn't have "${words.trim()}"`);
 
 if (errors.length) {
   console.error(`\n${errors.length} problem(s):\n- ${errors.join("\n- ")}`);

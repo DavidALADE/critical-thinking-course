@@ -111,17 +111,19 @@ Write the way you'd explain it to a friend who has never studied this.
 
 One word for each idea:
 
-| Say                                     | Not                        |
-| --------------------------------------- | -------------------------- |
-| game (the first five)                   | lesson, module, exercise   |
-| round (one turn in practice or level 2) | case, drill, test          |
-| quick rounds                            | practice session           |
-| question (the five you keep)            | tool, framework, technique |
-| trap                                    | trick question, fallacy    |
-| honest, or holds up                     | straight, legit, valid     |
-| your score                              | grade, IQ, level           |
+| Say                                     | Not                              |
+| --------------------------------------- | -------------------------------- |
+| game (the first five)                   | lesson, module, exercise, format |
+| round (one turn in practice or level 2) | case, drill, test                |
+| quick rounds                            | practice session                 |
+| question (the five you keep)            | tool, framework, technique       |
+| trap                                    | trick question, fallacy          |
+| honest, or holds up                     | straight, legit, valid           |
+| your score                              | grade, IQ, level                 |
 
 ## Rules for a game
+
+Each game is built on a format: one question, and one thing you do with your hands to answer it. The formats, the template for new ones and the ideas waiting to be built are in `docs/formats.md`. These rules hold for all of them.
 
 - The player acts with their hands: ask, stretch, dive, pull, cut. Never a page of answers to pick from.
 - They decide before anything is revealed, and no single button solves it.
