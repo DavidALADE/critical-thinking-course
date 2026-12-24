@@ -61,7 +61,7 @@ const ratio = (a, b) => {
   return (x + 0.05) / (y + 0.05);
 };
 const PAIRS = [
-  ["ink", ["wall", "paper", "off", "go", "send", "crowd", "crowd-pale", "shop-pale", "dive", "dive-pale", "gap", "gap-pale", "ask", "ask-pale", "holds"], 7],
+  ["ink", ["wall", "paper", "off", "go", "send", "crowd", "crowd-pale", "shop-pale", "dive", "dive-pale", "gap", "gap-pale", "ask", "ask-pale", "day", "holds"], 7],
   ["ink", ["water-1", "water-2", "water-3", "water-4"], 7],
   ["paper", ["ink", "shop", "right", "wrong"], 7],
   ["ink-soft", ["wall", "paper"], 7],

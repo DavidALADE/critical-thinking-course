@@ -10,7 +10,7 @@ const SOURCES = new Set([
   "cold", "guided", "review", "capstone", "check-start", "check-end", // the first version, for pages still open
 ]);
 const GAMES = ["crowd", "shop", "dive", "gap", "ask", "mix"];
-const SCREENS = new Set([...GAMES, "home", "practice", "questions", "trap", "share", "wild", "about", "score", "challenge"]);
+const SCREENS = new Set([...GAMES, "day", "home", "practice", "questions", "trap", "share", "wild", "about", "score", "challenge"]);
 const ok = () => new Response(null, { status: 204 });
 
 export async function onRequestPost({ request, env }) {

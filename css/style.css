@@ -25,6 +25,7 @@
   --gap-pale: #dcb88f;
   --ask: #a5c97b;
   --ask-pale: #d3e6bb;
+  --day: #62cfd0;
   --holds: #a8e0bf;
   /* right and wrong, always beside a ✓ or ✗ */
   --right: #07633f;
@@ -172,6 +173,9 @@ a {
 #ask,
 .c-ask {
   --poster: var(--ask);
+}
+#day {
+  --poster: var(--day);
 }
 #trap,
 .c-send {

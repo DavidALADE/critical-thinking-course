@@ -8,6 +8,7 @@ import shop from "./games/shop.js";
 import dive from "./games/dive.js";
 import gap from "./games/gap.js";
 import askAi from "./games/ask-ai.js";
+import day from "./games/day.js";
 import mix from "./games/mix.js";
 import practice, { fromChallenge } from "./games/practice.js";
 import questions from "./games/questions.js";
@@ -24,6 +25,7 @@ const SCREENS = {
   dive: [SKILLS.dive.question, dive],
   gap: [SKILLS.gap.question, gap],
   ask: [SKILLS.ask.question, askAi],
+  day: ["A day out", day], // a preview: nothing links to it yet
   mix: ["Level 2", mix],
   practice: ["Practice", practice],
   questions: ["Your questions", questions],

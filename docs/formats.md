@@ -94,7 +94,7 @@ Writing this down showed four places where the live games don't meet our own rul
 
 ## Five new formats
 
-These are ideas, and nothing here is built. Each one teaches a question the first five don't. The research behind each says why the skill is worth teaching. It doesn't prove that our game teaches it.
+These are ideas. The first has a preview at `#day` that nothing links to, and the rest aren't built. Each one teaches a question the first five don't. The research behind each says why the skill is worth teaching. It doesn't prove that our game teaches it.
 
 They're in the order I'd build them.
 
